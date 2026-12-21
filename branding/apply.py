@@ -34,7 +34,7 @@ edit(pbx, {
     'com.usagenow.UsageNowTests': identifier + 'Tests',
     'group.com.usagenow.UsageNow': 'group.' + identifier,
     'Helpers/usagenow': 'Helpers/tokenlens',
-    'CURRENT_PROJECT_VERSION = 18;': 'CURRENT_PROJECT_VERSION = 27;',
+    'CURRENT_PROJECT_VERSION = 18;': 'CURRENT_PROJECT_VERSION = 28;',
 })
 text = pbx.read_text()
 name = 'PRODUCT_NAME = "$(TARGET_NAME)";'
