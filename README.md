@@ -25,6 +25,12 @@ For the desktop widget, copy `upstream/Config/Local.xcconfig.example` to `upstre
 
 The script downloads [one pinned revision](https://github.com/usagenow/usagenow/commit/d0bfdb2a04c6d417d8febe94207232a78d48bfa9), checks its commit ID, applies [the patch](changes.patch) and copies [new Swift files, tests and notices](additions/) into the checkout. The [branding scripts](branding/) replace the upstream artwork and generate the app icon locally. Updates from the upstream app are disabled. It stops if `upstream/` already exists. Move that directory aside before preparing another build.
 
+## All Time
+
+Choose **All Time** in the menu bar popover or switch periods in **Overview**. The first scan reads dated activity retained on this Mac, including archived Codex JSONL sessions. When the Codex thread index retains a larger total than the readable logs, that counter supplies the token total. Charts, requests, models and costs use detailed logs only. Compressed sessions are not decompressed. Select an account or provider to narrow the totals. Each card shows the first and last recorded days, activity chart, model breakdown and estimated cost when available. A ≥ sign means some usage could not be priced.
+
+Use **Refresh** to rescan. Deleted sessions and usage on other machines are unavailable. The regular menu bar and widgets keep their rolling 30-day window.
+
 ## How it works
 
 | Feature | What changes |
@@ -43,6 +49,8 @@ From the repository root after setup, run the focused Swift tests with synthetic
 ```bash
 cd upstream
 xcodebuild -project UsageNow.xcodeproj -scheme UsageNow -destination 'platform=macOS' test \
+  -only-testing:UsageNowTests/AllTimeTests \
+  -only-testing:UsageNowTests/OverviewReadingTests \
   -only-testing:UsageNowTests/AntigravityActivityTests \
   -only-testing:UsageNowTests/ModelPricingTests \
   -only-testing:UsageNowTests/WidgetSnapshotWriterTests \
