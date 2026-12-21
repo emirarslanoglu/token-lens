@@ -1,0 +1,47 @@
+import Foundation
+import Testing
+@testable import UsageNow
+
+struct CodexArchiveTests {
+    @Test func archiveAndTruncation() throws {
+        let temp = try TemporaryDirectory()
+        let url = temp.url.appending(path: "session.jsonl.zst")
+        let bytes = try #require(Data(base64Encoded: "KLUv/SDdfQQA8kcaGnBpHYi9xQ7TDS1UruT/qkIZMW+x4Sf977oigGVZVI+233980oK0+KBWpSl0YFB6+gQ+1ni1e+dPlthfQ+eYCYNybTdlYQGpEpBjBNRAjh7o9p0d+zRFrtiKY2LDepIeI/rToGSofCYCDgBHWAUWw3kOBIJPL8FrVVWADRegydoo02ZaI2WXrlXMqso="))
+        try bytes.write(to: url)
+        let records = try CodexArchive.read(url)
+        #expect(records.count == 1)
+        #expect(records.first?.tokens == 100)
+        #expect(records.first?.breakdown?.cacheRead == 80)
+        try bytes.dropLast().write(to: url)
+        #expect(throws: (any Error).self) { try CodexArchive.read(url) }
+    }
+
+    @Test func pricesNetGapOnceWithTargetRates() {
+        let now = TestDates.noon
+        let rates = ModelPriceTable(generated: nil, prices: [
+            "test": ModelPrice(input: 2, output: 5, cacheWrite: nil, cacheRead: 1),
+            "old": ModelPrice(input: 4, output: 10, cacheWrite: nil, cacheRead: 2)
+        ])
+        let record = ActivityRecord(key: "a", timestamp: now, tokens: 100, model: "test",
+                                    breakdown: .init(input: 10, output: 10, cacheRead: 80))
+        let index = [CodexArchive.Thread(id: "a", date: now, model: "test", tokens: 90),
+                     CodexArchive.Thread(id: "b", date: now, model: "old", tokens: 110)]
+        let history = CodexArchive.reconcile(records: [record], counted: ["a":100], index: index,
+                                             period: .allTime(now: now), prices: rates)
+        #expect(history.tokens == 200)
+        #expect(history.coverage?.inferredTokens == 100)
+        #expect(history.estimatedCost == Decimal(450) / 1_000_000)
+        #expect(history.days.count == 1)
+        #expect(history.days.first?.tokens == 100)
+        #expect(history.coverage?.models.count == 2)
+    }
+
+    @Test func noSampleDoesNotInventPrice() {
+        let now = TestDates.noon
+        let result = CodexArchive.reconcile(records: [], counted: [:],
+            index: [.init(id: "x", date: now, model: "unknown", tokens: 200)], period: .allTime(now: now))
+        #expect(result.estimatedCost == nil)
+        #expect(result.coverage?.unpriced == 200)
+        #expect(!result.isCostComplete)
+    }
+}

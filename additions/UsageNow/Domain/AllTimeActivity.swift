@@ -8,11 +8,7 @@ enum AllTimeActivity {
         switch source.provider {
         case .codex:
             let env = folder.map { CodexEnvironment.discover(environment: ["CODEX_HOME": $0]) } ?? .discover()
-            var history = await CodexSessionReader().activity(roots: env.sessionRoots, period: period).history
-            if let index = try? threadTotal(home: env.home, now: now) {
-                include(index, in: &history)
-            }
-            return history
+            return try CodexArchive.load(env, period: period, now: now)
         case .claudeCode:
             let env = folder.map { ClaudeCodeEnvironment.discover(environment: ["CLAUDE_CONFIG_DIR": $0]) } ?? .discover()
             return await ClaudeSessionReader().activity(roots: env.sessionRoots, period: period).history
@@ -56,18 +52,5 @@ enum AllTimeActivity {
         history.indexedSince = index.since
         history.tokens = index.tokens
         history.isCostComplete = false
-    }
-
-    private static func threadTotal(home: URL, now: Date) throws -> IndexTotal? {
-        let db = try ReadOnlyDatabase(url: home.appending(path: "state_5.sqlite"))
-        let sql = """
-            SELECT MIN(created_at), SUM(tokens_used) FROM threads
-            WHERE tokens_used > 0 AND created_at BETWEEN 1 AND ?
-            """
-        let totals: [IndexTotal?] = try db.rows(sql, values: [.integer(Int64(now.timeIntervalSince1970))]) { row in
-            guard let start = row.integer(0), let tokens = row.integer(1) else { return nil }
-            return IndexTotal(since: Date(timeIntervalSince1970: Double(start)), tokens: tokens)
-        }
-        return totals.first ?? nil
     }
 }
