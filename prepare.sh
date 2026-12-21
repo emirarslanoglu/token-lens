@@ -16,5 +16,7 @@ git -C upstream apply ../changes.patch
 cp -R additions/. upstream/
 python3 branding/apply.py
 git -C upstream apply ../all-time.patch
+git -C upstream apply ../codex-cost.patch
+bash decoder/install.sh
 xcrun swift branding/icon.swift upstream/Shared/Resources/Assets.xcassets/AppIcon.appiconset
 echo "Ready. Run open upstream/UsageNow.xcodeproj"

@@ -34,12 +34,12 @@ edit(pbx, {
     'com.usagenow.UsageNowTests': identifier + 'Tests',
     'group.com.usagenow.UsageNow': 'group.' + identifier,
     'Helpers/usagenow': 'Helpers/tokenlens',
-    'CURRENT_PROJECT_VERSION = 18;': 'CURRENT_PROJECT_VERSION = 26;',
+    'CURRENT_PROJECT_VERSION = 18;': 'CURRENT_PROJECT_VERSION = 27;',
 })
 text = pbx.read_text()
 name = 'PRODUCT_NAME = "$(TARGET_NAME)";'
 assert text.count(name) == 6
-text = text.replace(name, 'PRODUCT_NAME = "Token Lens";\n\t\t\t\tPRODUCT_MODULE_NAME = UsageNow;', 2)
+text = text.replace(name, 'PRODUCT_NAME = "Token Lens";\n\t\t\t\tPRODUCT_MODULE_NAME = UsageNow;\n\t\t\t\tSWIFT_OBJC_BRIDGING_HEADER = "Config/LensArchive.h";', 2)
 pbx.write_text(text)
 edit(root / 'Config/Base.xcconfig', {'#include?': 'LENS_APP_ID = ' + identifier + '\n#include?'})
 edit(root / 'Config/Local.xcconfig.example', {'group.com.usagenow.UsageNow': 'group.' + identifier})

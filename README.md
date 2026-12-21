@@ -27,9 +27,15 @@ The script downloads [one pinned revision](https://github.com/usagenow/usagenow/
 
 ## All Time
 
-Choose **All Time** in the menu bar popover or switch periods in **Overview**. The first scan reads dated activity retained on this Mac, including archived Codex JSONL sessions. When the Codex thread index retains a larger total than the readable logs, that counter supplies the token total. Charts, requests, models and costs use detailed logs only. Compressed sessions are not decompressed. Select an account or provider to narrow the totals. Each card shows the first and last recorded days, activity chart, model breakdown and estimated cost when available. A ≥ sign means some usage could not be priced.
+Choose **All Time** in the menu bar popover or switch periods in **Overview**. The first scan reads dated activity retained on this Mac, including compressed Codex sessions. Select an account or provider to narrow the totals. Each card shows the first and last recorded days, activity chart, model breakdown and estimated cost when available. A ≥ sign means some usage could not be priced.
 
-Use **Refresh** to rescan. Deleted sessions and usage on other machines are unavailable. The regular menu bar and widgets keep their rolling 30-day window.
+### Codex pricing coverage
+
+Token Lens streams JSONL and Zstandard archives locally. It deduplicates responses and applies the bundled price schedule to each request, including cache reads and long-context pricing. The daily chart and request count cover readable logs.
+
+The thread index can reach further back. If it contains more tokens, only the net difference is allocated across threads with missing data, in proportion to each shortfall. For those tokens the app estimates cost at the thread model's rate on its start date using the observed token mix for that model (at least 20 requests) or the pooled Codex mix. This is a separate estimate. Unpriced models are excluded. The start-month table groups whole thread lifetimes and can differ from actual monthly consumption.
+
+Use **Refresh** to rescan. Deleted logs cannot supply request details. The regular menu bar and widgets keep their rolling 30-day window.
 
 ## How it works
 
@@ -49,6 +55,7 @@ From the repository root after setup, run the focused Swift tests with synthetic
 ```bash
 cd upstream
 xcodebuild -project UsageNow.xcodeproj -scheme UsageNow -destination 'platform=macOS' test \
+  -only-testing:UsageNowTests/CodexArchiveTests \
   -only-testing:UsageNowTests/AllTimeTests \
   -only-testing:UsageNowTests/OverviewReadingTests \
   -only-testing:UsageNowTests/AntigravityActivityTests \
@@ -62,5 +69,7 @@ xcodebuild -project UsageNow.xcodeproj -scheme UsageNow -destination 'platform=m
 ## License and credits
 
 Source changes are distributed under the [MIT License](LICENSE). The base application is by [UsageNow](https://github.com/usagenow/usagenow). The Antigravity metadata mapping adapts work from [T3 Code v0.1.11](https://github.com/pingdotgg/t3code/tree/v0.1.11) under its [MIT license](additions/UsageNow/Resources/T3-Code-LICENSE.txt).
+
+Setup builds a local decoder from [Zstandard 1.5.7](https://github.com/facebook/zstd/tree/f8745da6ff1ad1e7bab384bd1f9d742439278e99) and bundles its [BSD license](https://github.com/facebook/zstd/blob/v1.5.7/LICENSE).
 
 Token Lens is independent of UsageNow and the providers listed above. UsageNow retains its [name, logo, icon and brand assets](https://github.com/usagenow/usagenow/blob/v1.1.2/CONTRIBUTING.md#brand-assets). Those assets are excluded from this repository and its license.
