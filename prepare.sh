@@ -14,4 +14,6 @@ fi
 git -C upstream apply --check ../changes.patch
 git -C upstream apply ../changes.patch
 cp -R additions/. upstream/
+python3 branding/apply.py
+xcrun swift branding/icon.swift upstream/Shared/Resources/Assets.xcassets/AppIcon.appiconset
 echo "Ready. Run open upstream/UsageNow.xcodeproj"
