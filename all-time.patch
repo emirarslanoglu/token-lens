@@ -1,0 +1,342 @@
+diff --git a/UsageNow/Domain/ActivityHistory.swift b/UsageNow/Domain/ActivityHistory.swift
+index f0d7659..5cb6fa9 100644
+--- a/UsageNow/Domain/ActivityHistory.swift
++++ b/UsageNow/Domain/ActivityHistory.swift
+@@ -17,6 +17,19 @@ struct ActivityPeriod: Sendable, Equatable {
+     /// Midnight at the start of the first day in the history.
+     var start: Date
+     var dayCount: Int
++    private(set) var isAllTime = false
++
++    static func allTime(now: Date, calendar: Calendar = .autoupdatingCurrent) -> Self {
++        var period = Self(now: now, calendar: calendar, days: 1)
++        period.start = Date(timeIntervalSince1970: 0)
++        period.isAllTime = true
++        return period
++    }
++
++    /// Avoid allocating empty days back to 1970 for sparse archives.
++    func chartDays(_ recorded: some Sequence<Date>) -> [Date] {
++        isAllTime ? recorded.filter { $0 <= today }.sorted() : dayStarts
++    }
+
+     init(now: Date, calendar: Calendar, days: Int = ActivityPeriod.historyDays) {
+         self.calendar = calendar
+@@ -75,10 +88,12 @@ struct ActivityHistory: Sendable, Equatable {
+     var credits: Decimal?
+     /// The model with the most tokens over the period.
+     var topModel: String?
++    // The local thread index can outlive individual session logs.
++    var indexedSince: Date? = nil
+
+     /// True when any day has something to show.
+     var hasActivity: Bool {
+-        days.contains { $0.tokens > 0 || $0.requests > 0 || ($0.credits ?? 0) > 0 }
++        indexedSince != nil || days.contains { $0.tokens > 0 || $0.requests > 0 || ($0.credits ?? 0) > 0 }
+     }
+
+     /// The bar height for `day`, in the chart's metric.
+@@ -95,9 +110,13 @@ extension ActivityHistory {
+     /// Token history from model responses, priced per day the same way as
+     /// today's estimate.
+     init(records: [ActivityRecord], period: ActivityPeriod, prices: ModelPriceTable = .bundled) {
+-        let inPeriod = records.filter { $0.timestamp >= period.start }
++        var seen = Set<String>()
++        let inPeriod = records.filter {
++            $0.timestamp >= period.start && (!period.isAllTime ||
++                (period.dayStart(for: $0.timestamp) <= period.today && seen.insert($0.key).inserted))
++        }
+         let byDay = Dictionary(grouping: inPeriod) { period.dayStart(for: $0.timestamp) }
+-        let days = period.dayStarts.map { start in
++        let days = period.chartDays(byDay.keys).map { start in
+             let summary = ActivitySummary(records: byDay[start] ?? [], since: start, prices: prices)
+             return Day(
+                 start: start,
+@@ -129,7 +148,7 @@ extension ActivityHistory {
+             byDay[start, default: (0, 0)].credits += entry.credits
+             byDay[start, default: (0, 0)].requests += 1
+         }
+-        let days = period.dayStarts.map { start in
++        let days = period.chartDays(byDay.keys).map { start in
+             Day(start: start, requests: byDay[start]?.requests ?? 0, credits: byDay[start]?.credits ?? 0)
+         }
+         self.init(
+@@ -151,7 +170,7 @@ extension ActivityHistory {
+         for date in dates where date >= period.start {
+             byDay[period.dayStart(for: date), default: 0] += 1
+         }
+-        let days = period.dayStarts.map { Day(start: $0, requests: byDay[$0] ?? 0) }
++        let days = period.chartDays(byDay.keys).map { Day(start: $0, requests: byDay[$0] ?? 0) }
+         self.init(
+             metric: .requests,
+             days: days,
+diff --git a/UsageNow/Domain/OverviewReading.swift b/UsageNow/Domain/OverviewReading.swift
+index 5aee349..f0fae0d 100644
+--- a/UsageNow/Domain/OverviewReading.swift
++++ b/UsageNow/Domain/OverviewReading.swift
+@@ -1,10 +1,10 @@
+ import Foundation
+
+ enum OverviewPeriod: Int, CaseIterable, Identifiable {
+-    case today = 1, week = 7, month = 30
++    case today = 1, week = 7, month = 30, allTime = 0
+     var id: Int { rawValue }
+     var title: LocalizedStringResource {
+-        switch self { case .today: "Today"; case .week: "7 days"; case .month: "30 days" }
++        switch self { case .today: "Today"; case .week: "7 days"; case .month: "30 days"; case .allTime: "All Time" }
+     }
+ }
+
+@@ -22,18 +22,23 @@ struct OverviewReading: Equatable {
+
+     init(snapshot: ProviderSnapshot, period: OverviewPeriod, now: Date, calendar: Calendar = .autoupdatingCurrent) {
+         let today = calendar.startOfDay(for: now)
+-        let start = calendar.date(byAdding: .day, value: 1 - period.rawValue, to: today) ?? today
++        let start: Date = period == .allTime ? .distantPast : calendar.date(byAdding: .day, value: 1 - period.rawValue, to: today) ?? today
+         if let history = snapshot.activity.history {
+             days = history.days.filter { $0.start >= start && $0.start <= today }
++            let indexed = period == .allTime && history.indexedSince != nil
++            if indexed {
++                tokens = history.tokens
++                isCostComplete = false
++            }
+             guard !days.isEmpty else { return }
+             metric = history.metric
+             requests = days.reduce(0) { $0 + $1.requests }
+-            if history.metric == .tokens { tokens = days.reduce(0) { $0 + $1.tokens } }
++            if history.metric == .tokens && !indexed { tokens = days.reduce(0) { $0 + $1.tokens } }
+             if days.contains(where: { $0.credits != nil }) { credits = days.reduce(0) { $0 + ($1.credits ?? 0) } }
+             if days.contains(where: { $0.estimatedCost != nil }) {
+                 estimatedCost = days.reduce(0) { $0 + ($1.estimatedCost ?? 0) }
+             }
+-            isCostComplete = days.allSatisfy(\.isCostComplete)
++            isCostComplete = !indexed && days.allSatisfy(\.isCostComplete)
+             models = Self.models(from: days.flatMap(\.models))
+         } else if period == .today, calendar.isDate(snapshot.updatedAt, inSameDayAs: now) {
+             tokens = snapshot.activity.tokensToday
+diff --git a/UsageNow/Features/MenuBar/MenuBarContentView.swift b/UsageNow/Features/MenuBar/MenuBarContentView.swift
+index 2de2d99..eb328fc 100644
+--- a/UsageNow/Features/MenuBar/MenuBarContentView.swift
++++ b/UsageNow/Features/MenuBar/MenuBarContentView.swift
+@@ -19,6 +19,7 @@ struct MenuBarContentView: View {
+
+     /// The providers' natural height, measured outside the scroll view so
+     /// the popover can match it exactly while it fits on screen.
++    @AppStorage("lens.overview.period") private var overviewPeriod: OverviewPeriod = .week
+     @State private var providersHeight: CGFloat?
+
+     @Environment(\.openSettings) private var openSettings
+@@ -35,10 +36,10 @@ struct MenuBarContentView: View {
+                 HStack {
+                     if let accountSets { AccountSetsPicker(sets: accountSets).controlSize(.small) }
+                     Spacer()
+-                    Button("Overview") {
+-                        NSApplication.shared.activate()
+-                        if let openOverviewOverride { openOverviewOverride() } else { openWindow(id: "overview") }
+-                    }.buttonStyle(.borderless)
++                    Button("All Time") { showOverview(.allTime) }
++                        .buttonStyle(.borderless)
++                    Button("Overview") { showOverview(overviewPeriod == .allTime ? .month : overviewPeriod) }
++                        .buttonStyle(.borderless)
+                 }.padding(.horizontal, 14).padding(.bottom, 8)
+                 Divider()
+                 content(now: context.date)
+@@ -101,6 +102,12 @@ struct MenuBarContentView: View {
+         }
+     }
+
++    private func showOverview(_ period: OverviewPeriod) {
++        overviewPeriod = period
++        NSApplication.shared.activate()
++        if let openOverviewOverride { openOverviewOverride() } else { openWindow(id: "overview") }
++    }
++
+     private func refresh() {
+         Task { await store.refresh(trigger: .manual) }
+     }
+diff --git a/UsageNow/Features/Overview/OverviewView.swift b/UsageNow/Features/Overview/OverviewView.swift
+index 3bf20bb..dda83e8 100644
+--- a/UsageNow/Features/Overview/OverviewView.swift
++++ b/UsageNow/Features/Overview/OverviewView.swift
+@@ -4,15 +4,65 @@ import SwiftUI
+ struct OverviewView: View {
+     let store: UsageStore
+     let accountSets: AccountSets
+-    @State private var period: OverviewPeriod = .week
++    @AppStorage("lens.overview.period") private var period: OverviewPeriod = .week
+     @State private var selectedSource: SourceKey?
+     @State private var selectedProvider: ProviderID?
+
++    @State private var revision = 0
++    @State private var results: [SourceKey: Result<ActivityHistory?, Error>] = [:]
++
++    private struct Scan: Equatable {
++        var sources: [SourceKey]
++        var revision: Int
++    }
++
++    private var scan: Scan {
++        Scan(sources: period == .allTime ? states.map(\.id) : [], revision: revision)
++    }
++
+     private var states: [ProviderState] {
+         accountSets.displaying(store.states, enabled: store.enabledProviders).filter(\.isVisible)
+     }
+     private var filteredStates: [ProviderState] { states.filter { selectedProvider == nil || $0.provider == selectedProvider } }
+
++    private var visible: [ProviderState] {
++        filteredStates.filter { selectedSource == nil || $0.id == selectedSource }
++    }
++
++    @ViewBuilder private var totals: some View {
++        let histories = visible.compactMap { state -> ActivityHistory? in
++            guard case .success(let history) = results[state.id] else { return nil }
++            return history
++        }.filter { $0.metric == .tokens && $0.hasActivity }
++        if visible.contains(where: { results[$0.id] == nil }) {
++            ProgressView(value: Double(visible.filter { results[$0.id] != nil }.count),
++                         total: Double(visible.count))
++                .accessibilityLabel("Reading local history")
++        } else if !histories.isEmpty {
++            let tokens = histories.reduce(Int64.zero) { $0 + $1.tokens }
++            let costs = histories.compactMap(\.estimatedCost)
++            let complete = histories.allSatisfy(\.isCostComplete)
++            HStack(spacing: 16) {
++                VStack(alignment: .leading, spacing: 4) {
++                    Text("All Time · Tokens").font(.caption).foregroundStyle(.secondary)
++                    Text(verbatim: UsageFormatter.tokens(tokens)).font(.title.bold())
++                        .help(tokens.formatted())
++                }
++                Spacer()
++                if !costs.isEmpty {
++                    VStack(alignment: .trailing, spacing: 4) {
++                        Text("API price estimate").font(.caption).foregroundStyle(.secondary)
++                        Text(verbatim: (complete ? "" : "≥ ") + UsageFormatter.money(costs.reduce(0, +)))
++                            .font(.title2.weight(.semibold))
++                    }
++                }
++            }
++            .monospacedDigit()
++            .padding(16)
++            .background(Color.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
++        }
++    }
++
+     var body: some View {
+         NavigationSplitView {
+             List {
+@@ -47,16 +97,32 @@ struct OverviewView: View {
+                 ScrollView {
+                     LazyVStack(alignment: .leading, spacing: 18) {
+                         VStack(alignment: .leading, spacing: 6) {
+-                            Text("Overview").font(.largeTitle.bold())
++                            Text(period == .allTime ? "All Time" : "Overview").font(.largeTitle.bold())
+                             Text("Local activity recorded on this Mac. History may be incomplete.")
+                                 .foregroundStyle(.secondary)
+                         }
++                        if period == .allTime { totals }
+                         if states.isEmpty {
+                             ContentUnavailableView("No accounts in this set", systemImage: "square.stack.3d.up")
+                         }
+-                        ForEach(filteredStates.filter { selectedSource == nil || $0.id == selectedSource }) { state in
++                        ForEach(visible) { state in
+                             if let snapshot = state.snapshot {
+-                                OverviewAccountCard(state: state, snapshot: snapshot, period: period, now: context.date)
++                                if period != .allTime {
++                                    OverviewAccountCard(state: state, snapshot: snapshot, period: period, now: context.date)
++                                } else {
++                                    switch results[state.id] {
++                                    case .none:
++                                        HStack {
++                                            ProgressView().controlSize(.small)
++                                            Text("Reading local history · \(state.displayName)")
++                                        }
++                                    case .failure:
++                                        Text("Could not read local history · \(state.displayName)")
++                                    case .success(let history):
++                                        OverviewAccountCard(state: state, snapshot: withHistory(snapshot, history),
++                                                            period: period, now: context.date)
++                                    }
++                                }
+                             }
+                         }
+                     }.padding(24)
+@@ -69,20 +135,44 @@ struct OverviewView: View {
+             ToolbarItem {
+                 Picker("Period", selection: $period) {
+                     ForEach(OverviewPeriod.allCases) { Text($0.title).tag($0) }
+-                }.pickerStyle(.segmented).frame(width: 240)
++                }.pickerStyle(.segmented).frame(width: 320)
+             }
+             ToolbarItem {
+-                Button { Task { await store.refresh(trigger: .manual) } } label: {
++                Button {
++                    if period == .allTime { revision += 1 }
++                    Task { await store.refresh(trigger: .manual) }
++                } label: {
+                     Label("Refresh", systemImage: "arrow.clockwise")
+                 }.disabled(store.isRefreshing)
+             }
+         }
++        .task(id: scan, priority: .utility) {
++            results.removeAll()
++            for source in scan.sources {
++                guard !Task.isCancelled else { return }
++                let folder = store.historyFolder(for: source)
++                do {
++                    let history = try await AllTimeActivity.load(source, folder: folder)
++                    guard !Task.isCancelled else { return }
++                    results[source] = .success(history)
++                } catch {
++                    guard !Task.isCancelled else { return }
++                    results[source] = .failure(error)
++                }
++            }
++        }
+         .onChange(of: states.map(\.id)) {
+             if let selectedSource, !states.contains(where: { $0.id == selectedSource }) { self.selectedSource = nil }
+             if let selectedProvider, !states.contains(where: { $0.provider == selectedProvider }) { self.selectedProvider = nil }
+         }
+         .onChange(of: selectedProvider) { selectedSource = nil }
+-        .frame(minWidth: 740, minHeight: 500)
++        .frame(minWidth: 800, minHeight: 500)
++    }
++
++    private func withHistory(_ snapshot: ProviderSnapshot, _ history: ActivityHistory?) -> ProviderSnapshot {
++        var copy = snapshot
++        copy.activity.history = history
++        return copy
+     }
+ }
+
+@@ -108,6 +198,15 @@ private struct OverviewAccountCard: View {
+                 Text(ResetTimeFormatter().updatedDescription(snapshot.dataDate, now: now))
+                     .font(.caption).foregroundStyle(.secondary)
+             }
++            if period == .allTime, let since = snapshot.activity.history?.indexedSince {
++                Text("Codex thread total since \(since.formatted(date: .abbreviated, time: .omitted)). Requests, chart, models and prices cover detailed logs only.")
++                    .font(.subheadline).foregroundStyle(.secondary)
++            }
++            if period == .allTime, let first = reading.days.first, let last = reading.days.last {
++                Text(verbatim: "Recorded days · " + first.start.formatted(date: .abbreviated, time: .omitted)
++                    + " – " + last.start.formatted(date: .abbreviated, time: .omitted))
++                    .font(.subheadline).foregroundStyle(.secondary)
++            }
+             if reading.hasActivity {
+                 ViewThatFits(in: .horizontal) {
+                     HStack(alignment: .top, spacing: 26) { activityMetrics }
+diff --git a/UsageNow/Services/UsageStore.swift b/UsageNow/Services/UsageStore.swift
+index 0600567..9558794 100644
+--- a/UsageNow/Services/UsageStore.swift
++++ b/UsageNow/Services/UsageStore.swift
+@@ -25,6 +25,10 @@ final class UsageStore {
+     /// When the last refresh attempt finished.
+     private(set) var lastRefreshAt: Date?
+
++    func historyFolder(for source: SourceKey) -> String? {
++        providers.first { $0.sourceKey == source }?.account?.folder
++    }
++
+     @ObservationIgnored private var providers: [any UsageProvider]
+     @ObservationIgnored private var order: [ProviderID]
+     @ObservationIgnored private let now: @Sendable () -> Date
