@@ -45,7 +45,9 @@ cd upstream
 xcodebuild -project UsageNow.xcodeproj -scheme UsageNow -destination 'platform=macOS' test \
   -only-testing:UsageNowTests/AntigravityActivityTests \
   -only-testing:UsageNowTests/ModelPricingTests \
-  -only-testing:UsageNowTests/WidgetSnapshotTests \
+  -only-testing:UsageNowTests/WidgetSnapshotWriterTests \
+  -only-testing:UsageNowTests/WidgetSnapshotStoreTests \
+  -only-testing:UsageNowTests/WidgetTimelineTests \
   -only-testing:UsageNowTests/WidgetUpgradeRecoveryTests
 ```
 
