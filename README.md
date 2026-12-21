@@ -2,7 +2,7 @@
 
 # Token Lens
 
-See how many tokens you used today and over the past 30 days alongside your remaining quota. This unofficial extension for [UsageNow v1.1.2](https://github.com/usagenow/usagenow/tree/v1.1.2) adds local Antigravity history and brings token totals to macOS widgets for Codex, Claude Code and Antigravity.
+See how many tokens you used today and over the past 30 days alongside your remaining quota. This independent macOS app based on [UsageNow v1.1.2](https://github.com/usagenow/usagenow/tree/v1.1.2) adds local Antigravity history and brings token totals to macOS widgets for Codex, Claude Code and Antigravity.
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Tests](#tests) · [License](#license-and-credits)
 
@@ -10,7 +10,7 @@ The illustration uses sample data. This repository distributes source changes on
 
 ## Quick start
 
-You'll need macOS 15 or later, Xcode 26 or later and Git.
+You'll need macOS 15 or later, Xcode 26 or later, Git and Python 3.
 
 ```bash
 git clone https://github.com/emirarslanoglu/token-lens.git
@@ -19,11 +19,11 @@ cd token-lens
 open upstream/UsageNow.xcodeproj
 ```
 
-Select the **UsageNow** scheme and **My Mac**, then press **⌘R**. Enable your providers in Settings. If you already run UsageNow, quit it first. The local build retains the original app's identifiers.
+Select the **UsageNow** scheme and **My Mac**, then press **⌘R**. Enable your providers in Settings. The scheme keeps its upstream name for build compatibility. It produces **Token Lens.app** with a separate bundle identifier, a custom icon and a **Token Lens** widget. The optional CLI is called `tokenlens`.
 
 For the desktop widget, copy `upstream/Config/Local.xcconfig.example` to `upstream/Config/Local.xcconfig` and configure your signing team and identity before building. The app and widget need a shared App Group. The default ad-hoc build is enough to explore the menu bar.
 
-The script downloads [one pinned revision](https://github.com/usagenow/usagenow/commit/d0bfdb2a04c6d417d8febe94207232a78d48bfa9), checks its commit ID, applies [the patch](changes.patch) and copies [new Swift files, tests and notices](additions/) into the checkout. It stops if `upstream/` already exists. Move that directory aside before preparing another build.
+The script downloads [one pinned revision](https://github.com/usagenow/usagenow/commit/d0bfdb2a04c6d417d8febe94207232a78d48bfa9), checks its commit ID, applies [the patch](changes.patch) and copies [new Swift files, tests and notices](additions/) into the checkout. The [branding scripts](branding/) replace the upstream artwork and generate the app icon locally. Updates from the upstream app are disabled. It stops if `upstream/` already exists. Move that directory aside before preparing another build.
 
 ## How it works
 
