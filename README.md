@@ -1,0 +1,56 @@
+![Token Lens — illustrative token counts for today and the last 30 days](overview.svg)
+
+# Token Lens
+
+See how many tokens you used today and over the past 30 days alongside your remaining quota. This unofficial extension for [UsageNow v1.1.2](https://github.com/usagenow/usagenow/tree/v1.1.2) adds local Antigravity history and brings token totals to macOS widgets for Codex, Claude Code and Antigravity.
+
+[Quick start](#quick-start) · [How it works](#how-it-works) · [Tests](#tests) · [License](#license-and-credits)
+
+The illustration uses sample data. This repository distributes source changes only.
+
+## Quick start
+
+You'll need macOS 15 or later, Xcode 26 or later and Git.
+
+```bash
+git clone https://github.com/emirarslanoglu/token-lens.git
+cd token-lens
+./prepare.sh
+open upstream/UsageNow.xcodeproj
+```
+
+Select the **UsageNow** scheme and **My Mac**, then press **⌘R**. Enable your providers in Settings. If you already run UsageNow, quit it first. The local build retains the original app's identifiers.
+
+For the desktop widget, copy `upstream/Config/Local.xcconfig.example` to `upstream/Config/Local.xcconfig` and configure your signing team and identity before building. The app and widget need a shared App Group. The default ad-hoc build is enough to explore the menu bar.
+
+The script downloads [one pinned revision](https://github.com/usagenow/usagenow/commit/d0bfdb2a04c6d417d8febe94207232a78d48bfa9), checks its commit ID, applies [the patch](changes.patch) and copies [new Swift files, tests and notices](additions/) into the checkout. It stops if `upstream/` already exists. Move that directory aside before preparing another build.
+
+## How it works
+
+| Feature | What changes |
+| --- | --- |
+| Antigravity history | The [reader](additions/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift) scans local IDE and CLI databases in read-only mode and reconciles duplicate request records. |
+| Widget | Larger layouts show today's tokens and a rolling 30-day count when available. Compact rows prioritize the 30-day total. |
+| Cost estimates | Model aliases, cache pricing and long-context thresholds feed into API-equivalent estimates. Subscription charges and quota resets are separate. |
+| Refresh | The menu bar spinner animates only during refresh. Widget recovery handles registration after upgrades. |
+
+The history reader works independently of live quota checks. Missing local records can leave gaps in the totals. Provider connections may still use the network as described in the [upstream guide](https://github.com/usagenow/usagenow/blob/v1.1.2/docs/provider-connections.md).
+
+## Tests
+
+From the repository root after setup, run the focused Swift tests with synthetic usage records and widget fixtures.
+
+```bash
+cd upstream
+xcodebuild -project UsageNow.xcodeproj -scheme UsageNow -destination 'platform=macOS' test \
+  -only-testing:UsageNowTests/AntigravityActivityTests \
+  -only-testing:UsageNowTests/ModelPricingTests \
+  -only-testing:UsageNowTests/WidgetSnapshotTests \
+  -only-testing:UsageNowTests/WidgetUpgradeRecoveryTests
+```
+
+## License and credits
+
+Source changes are distributed under the [MIT License](LICENSE). The base application is by [UsageNow](https://github.com/usagenow/usagenow). The Antigravity metadata mapping adapts work from [T3 Code v0.1.11](https://github.com/pingdotgg/t3code/tree/v0.1.11) under its [MIT license](additions/UsageNow/Resources/T3-Code-LICENSE.txt).
+
+Token Lens is independent of UsageNow and the providers listed above. UsageNow retains its [name, logo, icon and brand assets](https://github.com/usagenow/usagenow/blob/v1.1.2/CONTRIBUTING.md#brand-assets). Those assets are excluded from this repository and its license.

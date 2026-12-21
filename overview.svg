@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="288" viewBox="0 0 1000 288" role="img" aria-label="Token Lens. Illustrative token activity for a single day and 30 days.">
+<defs><linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#101829"/><stop offset="1" stop-color="#143a44"/></linearGradient></defs>
+<rect width="1000" height="288" rx="22" fill="url(#bg)"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="#f3f8ff">
+<text x="50" y="66" font-size="15" font-weight="bold" letter-spacing="3" fill="#77ebca">macOS   /   SWIFTUI</text>
+<text x="46" y="150" font-size="72" font-weight="bold" letter-spacing="-3">Token Lens</text>
+<text x="50" y="204" font-size="23" fill="#c6d6e8">Your coding activity at a glance.</text>
+<rect x="520" y="36" width="435" height="216" rx="20" fill="#0b1826" stroke="#39616b"/>
+<g font-size="15" fill="#adbfda" letter-spacing="1"><text x="550" y="76">TODAY</text><text x="748" y="76">LAST 30 DAYS</text></g>
+<g font-size="32" font-weight="bold"><text x="549" y="115">84.2K</text><text x="747" y="115">1.76M</text></g>
+<path stroke="#78eacb" stroke-width="8" stroke-linecap="round" d="M550 220v-21 M563 220v-30 M576 220v-16 M589 220v-11 M602 220v-45 M615 220v-33 M628 220v-40 M641 220v-58 M654 220v-27 M667 220v-18 M680 220v-38 M693 220v-53 M706 220v-66 M719 220v-34 M732 220v-32 M745 220v-12 M758 220v-23 M771 220v-41 M784 220v-38 M797 220v-52 M810 220v-24 M823 220v-44 M836 220v-68 M849 220v-76 M862 220v-45 M875 220v-30 M888 220v-22 M901 220v-44 M914 220v-54 M927 220v-71"/>
+</g></svg>
