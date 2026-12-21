@@ -1,0 +1,5 @@
+upstream/
+.DS_Store
+*.xcconfig
+.test-build/
+.test-log
