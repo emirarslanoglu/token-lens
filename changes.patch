@@ -1,5 +1,5 @@
 diff --git a/Shared/Domain/ModelPricing.swift b/Shared/Domain/ModelPricing.swift
-index dae5b69..1ebcfc5 100644
+index dae5b69..48a5d05 100644
 --- a/Shared/Domain/ModelPricing.swift
 +++ b/Shared/Domain/ModelPricing.swift
 @@ -36,6 +36,9 @@ struct ModelPrice: Sendable, Equatable {
@@ -37,7 +37,7 @@ index dae5b69..1ebcfc5 100644
              if name.hasSuffix("-latest") { forms.append(String(name.dropLast("-latest".count))) }
              for form in forms where form.count > 9 {
                  // A date stamp the vendor appends to a released model:
-@@ -129,6 +141,21 @@ struct ModelPriceTable: Sendable {
+@@ -129,6 +141,22 @@ struct ModelPriceTable: Sendable {
          }
      }
  
@@ -50,7 +50,8 @@ index dae5b69..1ebcfc5 100644
 +        case "gemini-pro-orchestrator-argon": return "gemini-4-argon"
 +        default: break
 +        }
-+        let bases = ["gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen", "claude-opus-5-5", "claude-sonnet-5-5"]
++        let bases = ["gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen", "claude-opus-5-5", "claude-sonnet-5-5",
++                     "claude-opus-5-6", "claude-sonnet-5-6"]
 +        guard let suffix = ["-xhigh", "-high", "-medium", "-low"].first(where: name.hasSuffix) else { return nil }
 +        let base = String(name.dropLast(suffix.count))
 +        return bases.contains(base) ? base : nil
@@ -59,7 +60,7 @@ index dae5b69..1ebcfc5 100644
      private struct PriceSchedule: Sendable {
          struct Change: Sendable {
              var effectiveFrom: Date
-@@ -150,13 +177,18 @@ struct ModelPriceTable: Sendable {
+@@ -150,13 +178,18 @@ struct ModelPriceTable: Sendable {
              var output: String
              var cacheWrite: String?
              var cacheRead: String?
@@ -123,13 +124,13 @@ index 41b0e17..c3293f0 100644
        "localizations" : {
          "kk" : {
 diff --git a/Shared/Resources/ModelPrices.json b/Shared/Resources/ModelPrices.json
-index 08af8b7..f24a569 100644
+index 08af8b7..e40d9e1 100644
 --- a/Shared/Resources/ModelPrices.json
 +++ b/Shared/Resources/ModelPrices.json
 @@ -1,5 +1,5 @@
  {
 -  "generated": "2026-10-18",
-+  "generated": "2026-12-12",
++  "generated": "2026-12-21",
    "source": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
    "unit": "USD per million tokens",
    "models": {
@@ -226,7 +227,7 @@ index 08af8b7..f24a569 100644
      },
      "claude-opus-4-7-20260416": {
        "input": "5",
-@@ -133,19 +168,25 @@
+@@ -133,19 +168,33 @@
        "input": "5",
        "output": "25",
        "cacheWrite": "6.25",
@@ -252,10 +253,18 @@ index 08af8b7..f24a569 100644
 +      "cacheRead": "0.20",
 +      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
 +      "verified": "2026-12-02"
++    },
++    "claude-opus-5-6": {
++      "input": "4",
++      "output": "20",
++      "cacheWrite": "5",
++      "cacheRead": "0.20",
++      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
++      "verified": "2026-12-21"
      },
      "claude-sonnet-4-20250514": {
        "input": "3",
-@@ -175,19 +216,25 @@
+@@ -175,19 +224,33 @@
        "input": "3",
        "output": "15",
        "cacheWrite": "3.75",
@@ -283,10 +292,18 @@ index 08af8b7..f24a569 100644
 +      "cacheRead": "0.10",
 +      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
 +      "verified": "2026-12-02"
++    },
++    "claude-sonnet-5-6": {
++      "input": "2",
++      "output": "10",
++      "cacheWrite": "2.50",
++      "cacheRead": "0.10",
++      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
++      "verified": "2026-12-21"
      },
      "codestral-2508": {
        "input": "0.3",
-@@ -209,6 +256,18 @@
+@@ -209,6 +272,18 @@
        "output": "6",
        "cacheRead": "0.375"
      },
@@ -305,7 +322,7 @@ index 08af8b7..f24a569 100644
      "deepseek-chat": {
        "input": "0.28",
        "output": "0.42",
-@@ -247,6 +306,11 @@
+@@ -247,6 +322,11 @@
        "output": "0.4",
        "cacheRead": "0.028"
      },
@@ -317,7 +334,7 @@ index 08af8b7..f24a569 100644
      "deepseek-v4-flash": {
        "input": "0.3",
        "output": "1.2",
-@@ -416,6 +480,41 @@
+@@ -416,6 +496,41 @@
          }
        ]
      },
@@ -359,7 +376,7 @@ index 08af8b7..f24a569 100644
      "gemini-exp-1206": {
        "input": "0.3",
        "output": "2.5",
-@@ -431,6 +530,22 @@
+@@ -431,6 +546,22 @@
        "output": "2.5",
        "cacheRead": "0.03"
      },
@@ -382,7 +399,7 @@ index 08af8b7..f24a569 100644
      "gemini-omni-flash-preview": {
        "input": "1.5",
        "output": "9"
-@@ -445,11 +560,41 @@
+@@ -445,11 +576,41 @@
        "output": "2.5",
        "cacheRead": "0"
      },
@@ -424,7 +441,7 @@ index 08af8b7..f24a569 100644
      "gpt-4.1": {
        "input": "2",
        "output": "8",
-@@ -664,6 +809,11 @@
+@@ -664,6 +825,11 @@
        "output": "75",
        "cacheRead": "1.25"
      },
@@ -436,7 +453,7 @@ index 08af8b7..f24a569 100644
      "gpt-5.5-pro": {
        "input": "30",
        "output": "180"
-@@ -673,10 +823,10 @@
+@@ -673,10 +839,10 @@
        "output": "180"
      },
      "gpt-5.6": {
@@ -451,7 +468,7 @@ index 08af8b7..f24a569 100644
      },
      "gpt-5.6-cyber": {
        "input": "12.5",
-@@ -687,45 +837,195 @@
+@@ -687,45 +853,195 @@
      "gpt-5.6-luna": {
        "input": "0.2",
        "output": "1.2",
@@ -531,13 +548,13 @@ index 08af8b7..f24a569 100644
 +    "gpt-6-astra-healthcare": {
 +      "input": "10",
 +      "output": "50",
-       "cacheRead": "1"
-     },
++      "cacheRead": "1"
++    },
 +    "gpt-6-astra-law": {
 +      "input": "10",
 +      "output": "50",
-+      "cacheRead": "1"
-+    },
+       "cacheRead": "1"
+     },
 +    "gpt-6-cyber": {
 +      "input": "20",
 +      "output": "100",
@@ -655,7 +672,7 @@ index 08af8b7..f24a569 100644
      "grok-4.20": {
        "input": "1.25",
        "output": "2.5",
-@@ -911,11 +1211,21 @@
+@@ -911,11 +1227,21 @@
        "output": "6",
        "cacheRead": "0.5"
      },
@@ -677,7 +694,7 @@ index 08af8b7..f24a569 100644
      "grok-build-0.1": {
        "input": "1",
        "output": "2",
-@@ -959,8 +1269,21 @@
+@@ -959,8 +1285,21 @@
      "kimi-k3": {
        "input": "3",
        "output": "15",
@@ -699,7 +716,7 @@ index 08af8b7..f24a569 100644
      "labs-leanstral-1-5": {
        "input": "0",
        "output": "0"
-@@ -969,6 +1292,34 @@
+@@ -969,6 +1308,34 @@
        "input": "0",
        "output": "0"
      },
@@ -734,7 +751,7 @@ index 08af8b7..f24a569 100644
      "magistral-medium-latest": {
        "input": "1.5",
        "output": "7.5",
-@@ -1049,10 +1400,20 @@
+@@ -1049,10 +1416,20 @@
        "output": "1.5",
        "cacheRead": "0.05"
      },
@@ -758,7 +775,7 @@ index 08af8b7..f24a569 100644
      },
      "mistral-medium": {
        "input": "1.5",
-@@ -1217,12 +1578,12 @@
+@@ -1217,12 +1594,12 @@
      },
      "voxtral-small-2507": {
        "input": "0.1",
@@ -773,7 +790,7 @@ index 08af8b7..f24a569 100644
        "cacheRead": "0.01"
      },
      "zai-glm-5": {
-@@ -1240,6 +1601,11 @@
+@@ -1240,6 +1617,11 @@
        "output": "4.4",
        "cacheRead": "0.14"
      },
@@ -1456,16 +1473,17 @@ index 053b128..cf2f26f 100644
          #expect(snapshot.quotaUnavailableReason == .toolNotRunning, "The way to update stays visible under stale limits")
      }
 diff --git a/UsageNowTests/ModelPricingTests.swift b/UsageNowTests/ModelPricingTests.swift
-index 9cf774f..1cfd333 100644
+index 9cf774f..c7a6ef6 100644
 --- a/UsageNowTests/ModelPricingTests.swift
 +++ b/UsageNowTests/ModelPricingTests.swift
-@@ -87,6 +87,61 @@ struct ModelPricingTests {
+@@ -87,6 +87,64 @@ struct ModelPricingTests {
          #expect(opus.output == 25)
      }
  
 +    @Test(arguments: [
 +        "gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-astra",
 +        "gpt-6-sol", "gpt-6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna",
++        "claude-opus-5-6", "claude-sonnet-5-6",
 +        "claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-haiku-5-5",
 +        "claude-fable-5-1", "claude-haiku-4-5", "claude-sonnet-5", "claude-opus-5", "claude-fable-5",
 +        "claude-opus-4-8", "claude-opus-4-7", "claude-opus-4-6", "claude-sonnet-4-6",
@@ -1482,6 +1500,8 @@ index 9cf774f..1cfd333 100644
 +            ("gemini-4-neon", ["low", "medium", "high", "xhigh"]),
 +            ("gemini-4-carbon", ["low", "medium", "high"]),
 +            ("gemini-4-hydrogen", ["low", "medium", "high", "xhigh"]),
++            ("claude-opus-5-6", ["low", "medium", "high", "xhigh"]),
++            ("claude-sonnet-5-6", ["low", "medium", "high", "xhigh"]),
 +            ("claude-opus-5-5", ["low", "medium", "high"]),
 +            ("claude-sonnet-5-5", ["low", "medium", "high"]),
 +        ]
@@ -1598,10 +1618,10 @@ index b4e6530..1591fbd 100644
          --entitlements "$cli_entitlements" --sign "$EXPANDED_CODE_SIGN_IDENTITY" "$cli_output"
  fi
 diff --git a/scripts/model-price-overrides.json b/scripts/model-price-overrides.json
-index c2d74a6..1266092 100644
+index c2d74a6..e87eb1c 100644
 --- a/scripts/model-price-overrides.json
 +++ b/scripts/model-price-overrides.json
-@@ -1,4 +1,111 @@
+@@ -1,4 +1,127 @@
  {
 +  "claude-fable-5": {
 +    "input": "10",
@@ -1686,6 +1706,14 @@ index c2d74a6..1266092 100644
 +    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
 +    "verified": "2026-12-02"
 +  },
++  "claude-opus-5-6": {
++    "input": "4",
++    "output": "20",
++    "cacheWrite": "5",
++    "cacheRead": "0.20",
++    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
++    "verified": "2026-12-21"
++  },
 +  "claude-sonnet-4-6": {
 +    "input": "3",
 +    "output": "15",
@@ -1710,10 +1738,18 @@ index c2d74a6..1266092 100644
 +    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
 +    "verified": "2026-12-02"
 +  },
++  "claude-sonnet-5-6": {
++    "input": "2",
++    "output": "10",
++    "cacheWrite": "2.50",
++    "cacheRead": "0.10",
++    "source": "https://platform.claude.com/docs/en/about-claude/pricing",
++    "verified": "2026-12-21"
++  },
    "gemini-4-argon": {
      "input": "2",
      "output": "10",
-@@ -15,5 +122,183 @@
+@@ -15,5 +138,183 @@
          }
        }
      ]
