@@ -90,8 +90,8 @@ edit(root / 'UsageNowTests/DiagnosticReportTests.swift', {'UsageNow 0.6.0': 'Tok
 edit(root / 'UsageNowTests/ConnectedProviderTests.swift', {'UsageNow/': 'TokenLens/', 'AsUsageNow': 'AsTokenLens'})
 edit(root / 'Config/UsageNow-Info.plist', {'https://usagenow.com/appcast.xml': '', '$(USAGENOW_SPARKLE_PUBLIC_KEY)': ''})
 edit(root / 'UsageNowTests/WidgetUpgradeRecoveryTests.swift', {'UsageNow.app': 'Token Lens.app'})
-for name in ['UsageNowLogo', 'UsageNowSymbol']:
-    shutil.rmtree(assets / (name + '.imageset'))
+for asset in ['UsageNowLogo', 'UsageNowSymbol']:
+    shutil.rmtree(assets / (asset + '.imageset'))
 shutil.copyfile(here / 'BrandLogo.swift', root / 'Shared/Components/BrandLogo.swift')
 shutil.copyfile(here / 'MenuBarIcon.svg', assets / 'MenuBarIcon.imageset/MenuBarIcon.svg')
 
