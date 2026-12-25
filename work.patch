@@ -1113,7 +1113,7 @@ index eb49ba0bde3e73b89bb62a854daf3da195b3ed4d..e8d749db3113a620271e466be2287451
                  await self?.tick()
              }
 diff --git a/UsageNow/Services/AutoRefreshScheduler.swift b/UsageNow/Services/AutoRefreshScheduler.swift
-index 6640d1434470b8373f46e3c33161748776262f89..579d1f287e1899e6018c5be2cb356dcce7517d74 100644
+index 6640d1434470b8373f46e3c33161748776262f89..748f4ab1ee7441970f16c266216611eb681b3f12 100644
 --- a/UsageNow/Services/AutoRefreshScheduler.swift
 +++ b/UsageNow/Services/AutoRefreshScheduler.swift
 @@ -19,9 +19,11 @@ final class AutoRefreshScheduler {
@@ -1122,7 +1122,7 @@ index 6640d1434470b8373f46e3c33161748776262f89..579d1f287e1899e6018c5be2cb356dcc
  
 -        task = Task { [action] in
 +        // Nobody is waiting for a scheduled refresh. At this priority macOS
-+        // keeps it off the performance cores; opening the popover raises it.
++        // favors the efficiency cores and lets other work go first.
 +        task = Task(priority: .utility) { [action] in
              while !Task.isCancelled {
 -                try? await Task.sleep(for: interval)
