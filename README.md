@@ -23,7 +23,7 @@ Select the **UsageNow** scheme and **My Mac**, then press **⌘R**. Enable your 
 
 For the desktop widget, copy `upstream/Config/Local.xcconfig.example` to `upstream/Config/Local.xcconfig` and configure your signing team and identity before building. The app and widget need a shared App Group. The default ad-hoc build is enough to explore the menu bar.
 
-The script downloads [one pinned revision](https://github.com/usagenow/usagenow/commit/d0bfdb2a04c6d417d8febe94207232a78d48bfa9), checks its commit ID, applies [the patch](changes.patch) and copies [new Swift files, tests and notices](additions/) into the checkout. The [branding scripts](branding/) replace the upstream artwork and generate the app icon locally. Updates from the upstream app are disabled. It stops if `upstream/` already exists. Move that directory aside before preparing another build.
+The script downloads [one pinned revision](https://github.com/usagenow/usagenow/commit/d0bfdb2a04c6d417d8febe94207232a78d48bfa9), checks its commit ID, applies [the patch](changes.patch) and copies [new Swift files, tests and notices](additions/) into the checkout. The [branding scripts](branding/) replace the upstream artwork and generate the app icon locally. Updates from the upstream app are disabled. It stops if `upstream/` already exists.
 
 ## All Time
 
@@ -50,21 +50,19 @@ The history reader works independently of live quota checks. Missing local recor
 
 ## Tests
 
-From the repository root after setup, run the focused Swift tests with synthetic usage records and widget fixtures.
+From the repository root after setup, run the focused Swift tests with synthetic usage records and widget fixtures. Add `--all` for every test.
 
 ```bash
-cd upstream
-xcodebuild -project UsageNow.xcodeproj -scheme UsageNow -destination 'platform=macOS' test \
-  -only-testing:UsageNowTests/CodexArchiveTests \
-  -only-testing:UsageNowTests/AllTimeTests \
-  -only-testing:UsageNowTests/OverviewReadingTests \
-  -only-testing:UsageNowTests/AntigravityActivityTests \
-  -only-testing:UsageNowTests/ModelPricingTests \
-  -only-testing:UsageNowTests/WidgetSnapshotWriterTests \
-  -only-testing:UsageNowTests/WidgetSnapshotStoreTests \
-  -only-testing:UsageNowTests/WidgetTimelineTests \
-  -only-testing:UsageNowTests/WidgetUpgradeRecoveryTests
+./test.sh
 ```
+
+GitHub Actions prepares the sources, builds the app and runs every test on macOS for each pull request.
+
+## Development
+
+Edit the sources in `upstream/`, then run `./save.sh`. It writes your changes to `work.patch`, which `prepare.sh` applies last. Commit that file. `./sync.sh` pulls new commits and rebuilds `upstream/`, keeping your `Local.xcconfig`.
+
+You can edit on any system with Git and Python 3. Building needs a Mac. [AGENTS.md](AGENTS.md) has the instructions for coding agents, and Claude Code cloud sessions prepare the sources at startup.
 
 ## License and credits
 

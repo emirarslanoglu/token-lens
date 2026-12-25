@@ -17,6 +17,23 @@ cp -R additions/. upstream/
 python3 branding/apply.py
 git -C upstream apply ../all-time.patch
 git -C upstream apply ../codex-cost.patch
-bash decoder/install.sh
-xcrun swift branding/icon.swift upstream/Shared/Resources/Assets.xcassets/AppIcon.appiconset
-echo "Ready. Run open upstream/UsageNow.xcodeproj"
+# The decoder and icon are only needed to build, which requires a Mac.
+if [[ "$(uname)" == Darwin ]]; then
+    bash decoder/install.sh
+    xcrun swift branding/icon.swift upstream/Shared/Resources/Assets.xcassets/AppIcon.appiconset
+fi
+# Everything after this commit is what save.sh writes to work.patch.
+git -C upstream add -A
+git -C upstream -c user.name="Token Lens" -c user.email=token-lens@localhost -c commit.gpgsign=false \
+    commit --quiet --no-verify -m "Token Lens baseline"
+git -C upstream tag token-lens-base
+if [[ -s work.patch ]]; then
+    git -C upstream apply --whitespace=nowarn ../work.patch
+    cp work.patch upstream/.git/token-lens-saved
+else
+    : > upstream/.git/token-lens-saved
+fi
+echo "Ready. Edit the sources in upstream/, then run ./save.sh"
+if [[ "$(uname)" == Darwin ]]; then
+    echo "To build, run open upstream/UsageNow.xcodeproj"
+fi
