@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  patches:
+    name: Patches (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./prepare.sh
+      - name: Saving again gives the same patch
+        run: |
+          ./save.sh --check
+          ./save.sh
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+      - name: Price script tests
+        working-directory: upstream/scripts
+        run: python3 -m unittest test_update_model_prices
+
+  test:
+    name: Build and test (macOS)
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./prepare.sh
+      - name: Test
+        run: ./test.sh --all -resultBundlePath "$RUNNER_TEMP/tests.xcresult"
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: ${{ runner.temp }}/tests.xcresult
+          retention-days: 7

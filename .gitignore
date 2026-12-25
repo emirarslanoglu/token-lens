@@ -3,3 +3,4 @@ upstream/
 *.xcconfig
 .test-build/
 .test-log
+.previous/
