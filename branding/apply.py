@@ -86,6 +86,8 @@ for key, value in data["strings"].items():
     strings[key] = value
 data["strings"] = strings
 catalog.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+# This list names catalog keys, so it needs the same replacement.
+edit(root / 'scripts/translations-1.1.json', {'UsageNow': 'Token Lens'})
 edit(root / 'UsageNowTests/DiagnosticReportTests.swift', {'UsageNow 0.6.0': 'Token Lens 0.6.0'})
 edit(root / 'UsageNowTests/ConnectedProviderTests.swift', {'UsageNow/': 'TokenLens/', 'AsUsageNow': 'AsTokenLens'})
 edit(root / 'Config/UsageNow-Info.plist', {'https://usagenow.com/appcast.xml': '', '$(USAGENOW_SPARKLE_PUBLIC_KEY)': ''})
