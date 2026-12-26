@@ -1,8 +1,724 @@
 diff --git a/Shared/Resources/Localizable.xcstrings b/Shared/Resources/Localizable.xcstrings
-index 1a0b3e908a45ec8fd42738b945ccea9c59690136..ae98366b9ebd66591e85ff55069ef0549d11b8a5 100644
+index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251abf761dd 100644
 --- a/Shared/Resources/Localizable.xcstrings
 +++ b/Shared/Resources/Localizable.xcstrings
-@@ -917,6 +917,82 @@
+@@ -1,10 +1,238 @@
+ {
+   "sourceLanguage": "en",
+   "strings": {
++    "%@ a month": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ im Monat"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ al mes"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ par mois"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ לחודש"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "月額%@"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "айына %@"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "월 %@"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ per maand"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ por mês"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ в месяц"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ayda %@"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "oyiga %@"
++          }
++        }
++      }
++    },
++    "%@ compared with the week before": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ gegenüber der Vorwoche"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ respecto a la semana anterior"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ par rapport à la semaine précédente"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ לעומת השבוע שלפניו"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "前の週と比べて%@"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "алдыңғы аптамен салыстырғанда %@"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "전주 대비 %@"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ vergeleken met de week ervoor"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ em relação à semana anterior"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ к предыдущей неделе"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "önceki haftaya göre %@"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "oldingi haftaga nisbatan %@"
++          }
++        }
++      }
++    },
+     "%@ · %@": {
+       "comment": "Date and amount in the activity calendar",
+       "shouldTranslate": false
+     },
++    "%@× your price": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@× Ihr Preis"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@× lo que pagas"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@× votre prix"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "פי %@ מהמחיר"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "料金の%@倍"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "бағаңыздан %@×"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "요금의 %@배"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@× je prijs"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@× o que você paga"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@× к цене"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ücretin %@ katı"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "narxingizdan %@×"
++          }
++        }
++      }
++    },
+     "5h + weekly": {
+       "localizations": {
+         "de": {
+@@ -81,6 +309,158 @@
+         }
+       }
+     },
++    "Add price…": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Preis eingeben …"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Añadir precio…"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Ajouter le prix…"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "הוספת מחיר…"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "料金を入力…"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Бағаны қосу…"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "가격 추가…"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Prijs toevoegen…"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Adicionar preço…"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Указать цену…"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Ücreti gir…"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Narxni kiritish…"
++          }
++        }
++      }
++    },
++    "At the start of each week, how many tokens you used the week before and what they would have cost.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Zu Beginn jeder Woche: wie viele Tokens Sie in der Vorwoche genutzt haben und was sie gekostet hätten."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Al comenzar cada semana, cuántos tokens usaste la semana anterior y cuánto habrían costado."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Au début de chaque semaine, le nombre de tokens utilisés la semaine précédente et ce qu’ils auraient coûté."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "בתחילת כל שבוע, כמה טוקנים השתמשתם בשבוע הקודם וכמה הם היו עולים."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "毎週の始めに、前の週に使ったトークン数と、API料金で計算した費用を通知します。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Әр аптаның басында алдыңғы аптада қанша токен пайдаланғаныңыз және олардың қанша тұратыны."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "매주 초에 지난주에 사용한 토큰 수와 예상 비용을 알려 줍니다."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Aan het begin van elke week: hoeveel tokens je de week ervoor hebt gebruikt en wat ze hadden gekost."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "No início de cada semana, quantos tokens você usou na semana anterior e quanto teriam custado."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "В начале каждой недели: сколько токенов использовано за прошлую и во сколько они обошлись бы."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Her hafta başında, önceki hafta kaç token kullandığın ve bunların kaça geleceği."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Har hafta boshida: oldingi haftada qancha token ishlatganingiz va ular qancha turishi."
++          }
++        }
++      }
++    },
+     "Automatic": {
+       "localizations": {
+         "de": {
+@@ -385,6 +765,82 @@
+         }
+       }
+     },
++    "Enter what you pay to see how much your usage would have cost at API prices.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Geben Sie ein, was Sie zahlen, um zu sehen, was Ihre Nutzung zu API-Preisen gekostet hätte."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Escribe lo que pagas para ver cuánto habría costado tu uso a precios de API."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Indiquez ce que vous payez pour voir ce que votre utilisation aurait coûté aux prix de l’API."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "הזינו כמה אתם משלמים כדי לראות כמה השימוש היה עולה לפי מחירי API."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "支払っている料金を入力すると、API料金で計算した場合の費用と比べられます。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Пайдалануыңыз API бағасымен қанша тұратынын көру үшін төлейтін сомаңызды енгізіңіз."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "지불하는 금액을 입력하면 API 요금으로 계산한 비용과 비교할 수 있습니다."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Vul in wat je betaalt om te zien wat je gebruik tegen API-prijzen had gekost."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Informe quanto você paga para ver quanto seu uso teria custado a preços de API."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Укажите, сколько вы платите, чтобы увидеть, во сколько обошлось бы использование по ценам API."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Aynı kullanımın API’de kaça geleceğini görmek için ödediğin ücreti yaz."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Foydalanishingiz API narxlarida qancha turishini ko‘rish uchun to‘laydigan summangizni kiriting."
++          }
++        }
++      }
++    },
+     "Get remaining usage": {
+       "localizations": {
+         "de": {
+@@ -613,6 +1069,234 @@
+         }
+       }
+     },
++    "Last week: %@ tokens": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Letzte Woche: %@ Tokens"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "La semana pasada: %@ tokens"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "La semaine dernière : %@ tokens"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "בשבוע שעבר: %@ טוקנים"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "先週: %@ トークン"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Өткен апта: %@ токен"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "지난주: %@ 토큰"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Vorige week: %@ tokens"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Semana passada: %@ tokens"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Прошлая неделя: %@ токенов"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Geçen hafta: %@ token"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "O‘tgan hafta: %@ token"
++          }
++        }
++      }
++    },
++    "Last week: %@ tokens, %@ at API prices": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Letzte Woche: %1$@ Tokens, %2$@ zu API-Preisen"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "La semana pasada: %1$@ tokens, %2$@ a precios de API"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "La semaine dernière : %1$@ tokens, %2$@ aux prix de l’API"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "בשבוע שעבר: %1$@ טוקנים, %2$@ לפי מחירי API"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "先週: %1$@ トークン、API料金で%2$@"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Өткен апта: %1$@ токен, API бағасымен %2$@"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "지난주: %1$@ 토큰, API 요금 기준 %2$@"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Vorige week: %1$@ tokens, %2$@ tegen API-prijzen"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Semana passada: %1$@ tokens, %2$@ a preços de API"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Прошлая неделя: %1$@ токенов, %2$@ по ценам API"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Geçen hafta: %1$@ token, API fiyatıyla %2$@"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "O‘tgan hafta: %1$@ token, API narxlarida %2$@"
++          }
++        }
++      }
++    },
++    "Monthly price in US dollars": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Monatspreis in US-Dollar"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Precio mensual en dólares"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Prix mensuel en dollars américains"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "מחיר חודשי בדולרים"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "月額料金（米ドル）"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Айлық баға, АҚШ доллары"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "월 요금(미국 달러)"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Maandprijs in Amerikaanse dollars"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Preço mensal em dólares"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Цена в месяц в долларах США"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Aylık ücret (ABD doları)"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Oylik narx, AQSH dollarida"
++          }
++        }
++      }
++    },
+     "No costs reported for this period": {
+       "localizations": {
+         "de": {
+@@ -917,6 +1601,82 @@
          }
        }
      },
@@ -85,7 +801,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..ae98366b9ebd66591e85ff55069ef054
      "Previous 7 days": {
        "localizations": {
          "de": {
-@@ -1069,6 +1145,82 @@
+@@ -1069,6 +1829,82 @@
          }
        }
      },
@@ -168,7 +884,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..ae98366b9ebd66591e85ff55069ef054
      "Refresh usage": {
        "localizations": {
          "de": {
-@@ -1525,6 +1677,158 @@
+@@ -1525,6 +2361,234 @@
          }
        }
      },
@@ -324,10 +1040,361 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..ae98366b9ebd66591e85ff55069ef054
 +        }
 +      }
 +    },
++    "Subscription value": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Wert der Abos"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Valor de las suscripciones"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Valeur des abonnements"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "שווי המינויים"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "サブスクリプションの価値"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Жазылым құны"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "구독 가치"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Waarde van abonnementen"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Valor das assinaturas"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Выгода подписок"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Aboneliğin karşılığı"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Obuna qiymati"
++          }
++        }
++      }
++    },
      "Switch account set": {
        "localizations": {
          "de": {
-@@ -28428,6 +28732,82 @@
+@@ -1753,6 +2817,158 @@
+         }
+       }
+     },
++    "Top project": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Top-Projekt"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Proyecto principal"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Projet principal"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "הפרויקט המוביל"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "最も使ったプロジェクト"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Негізгі жоба"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "가장 많이 쓴 프로젝트"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Belangrijkste project"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Projeto principal"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Главный проект"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "En çok çalışılan proje"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Eng ko‘p ishlangan loyiha"
++          }
++        }
++      }
++    },
++    "Total": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Gesamt"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Total"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Total"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "סך הכול"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "合計"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Барлығы"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "합계"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Totaal"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Total"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Итого"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Toplam"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Jami"
++          }
++        }
++      }
++    },
+     "Track organization API costs in USD.": {
+       "localizations": {
+         "de": {
+@@ -20865,7 +22081,6 @@
+       }
+     },
+     "Save": {
+-      "extractionState": "stale",
+       "localizations": {
+         "de": {
+           "stringUnit": {
+@@ -20920,6 +22135,24 @@
+             "state": "translated",
+             "value": "Сохранить"
+           }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Сақтау"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Kaydet"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Saqlash"
++          }
+         }
+       }
+     },
+@@ -27591,6 +28824,82 @@
+         }
+       }
+     },
++    "Weekly summary": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Wochenübersicht"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Resumen semanal"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Résumé de la semaine"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "סיכום שבועי"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "週間まとめ"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Апталық қорытынды"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "주간 요약"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Weekoverzicht"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Resumo semanal"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Итоги недели"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Haftalık özet"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Haftalik xulosa"
++          }
++        }
++      }
++    },
+     "Welcome to Token Lens": {
+       "localizations": {
+         "de": {
+@@ -28428,6 +29737,82 @@
          }
        }
      },
@@ -410,7 +1477,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..ae98366b9ebd66591e85ff55069ef054
      "You choose which providers to enable. Connect accounts later in Settings › Providers.": {
        "localizations": {
          "de": {
-@@ -38607,6 +38987,310 @@
+@@ -38607,6 +39992,310 @@
            }
          }
        }
@@ -721,6 +1788,93 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..ae98366b9ebd66591e85ff55069ef054
      }
    },
    "version": "1.0"
+diff --git a/UsageNow/App/AppState.swift b/UsageNow/App/AppState.swift
+index 559938edb46776f887c65d8b6676e189a5e27ff0..a011454331022cd00d0b9942aca93c828b13ee36 100644
+--- a/UsageNow/App/AppState.swift
++++ b/UsageNow/App/AppState.swift
+@@ -23,6 +23,7 @@ final class AppState {
+     let settingsNavigation = SettingsNavigation()
+     let limitNotifier: LimitNotifier
+     let financialNotifier: FinancialNotifier
++    let weeklySummaryNotifier: WeeklySummaryNotifier
+     let hotKey = GlobalHotKey.shared
+     /// SwiftUI's action for opening Settings, handed over by the menu bar
+     /// label, which lives in a scene. The shortcut's panel doesn't.
+@@ -106,6 +107,7 @@ final class AppState {
+         self.connections = ProviderConnections(keys: apiKeys, defaults: defaults, enabled: providerPreferences.enabledProviders)
+         self.limitNotifier = limitNotifier ?? LimitNotifier(defaults: defaults)
+         self.financialNotifier = FinancialNotifier(defaults: defaults)
++        self.weeklySummaryNotifier = WeeklySummaryNotifier(defaults: defaults)
+         self.telemetry = TelemetryReporter(client: client, preferences: analyticsPreferences, identity: identity, defaults: defaults)
+         self.claudeLimits = claudeLimits
+         self.claudeAccountLimits = claudeAccountLimits
+@@ -245,6 +247,7 @@ final class AppState {
+         applyAppearance()
+         if preferences.privacyMode { publishWidget() }
+         applyLimitNotifications()
++        applyWeeklySummary()
+         applyServiceStatusPreference()
+         hotKey.action = { [weak self] in self?.toggleShortcutPanel() }
+         applyPopoverShortcut()
+@@ -272,6 +275,10 @@ final class AppState {
+             self?.publishWidget()
+         })
+         observe({ [preferences] in _ = preferences.notifiesAboutLimits }, apply: { [weak self] in self?.applyLimitNotifications() })
++        observe({ [preferences] in _ = preferences.sendsWeeklySummary }, apply: { [weak self] in
++            if self?.preferences.sendsWeeklySummary == true { self?.weeklySummaryNotifier.start() }
++            self?.applyWeeklySummary()
++        })
+         observe({ [limitNotifier] in _ = limitNotifier.permission }, apply: { [weak self] in self?.notifyAboutLimits() })
+         observe({ [preferences] in _ = preferences.notificationPolicy }, apply: { [weak self] in self?.notifyAboutLimits() })
+         observe({ [preferences] in _ = preferences.financialPolicy }, apply: { [weak self] in self?.notifyAboutLimits() })
+@@ -373,6 +380,8 @@ final class AppState {
+             + accounts.map { SourceKey(provider: $0.provider, account: $0.id).description })
+         let keptRules = preferences.financialPolicy.rules.filter { valid.contains($0.key) }
+         if keptRules != preferences.financialPolicy.rules { preferences.financialPolicy.rules = keptRules }
++        let keptPrices = preferences.subscriptionPrices.filter { valid.contains($0.key) }
++        if keptPrices != preferences.subscriptionPrices { preferences.subscriptionPrices = keptPrices }
+         // A removed account's menu bar choice falls back to the provider's own.
+         let choice = preferences.menuBarChoice.validated(against: accounts)
+         if choice != preferences.menuBarChoice { preferences.menuBarChoice = choice }
+@@ -495,8 +504,24 @@ final class AppState {
+         }
+     }
+ 
++    /// Turning the summary on asks macOS for permission too. Clicking one
++    /// opens Overview, where the same numbers are.
++    private func applyWeeklySummary() {
++        guard preferences.sendsWeeklySummary, !preferences.privacyMode else { return }
++        SystemNoticeDelivery.openWeeklySummary = { [weak self] in self?.openOverview?() }
++        SystemNoticeDelivery.receiveClicks()
++        Task { [weak self] in
++            await self?.limitNotifier.requestPermission()
++            self?.notifyAboutLimits()
++        }
++    }
++
+     private func notifyAboutLimits() {
+         guard !preferences.privacyMode else { return }
++        if preferences.sendsWeeklySummary, limitNotifier.permission == .allowed, !store.isRefreshing {
++            weeklySummaryNotifier.update(states: store.states.filter { store.enabledProviders.contains($0.provider) },
++                                         quietHours: preferences.notificationPolicy)
++        }
+         if !preferences.notifiesAboutLimits || limitNotifier.permission == .allowed {
+             financialNotifier.update(states: store.states, enabledProviders: store.enabledProviders,
+                 enabled: preferences.notifiesAboutLimits,
+diff --git a/UsageNow/App/UsageNowApp.swift b/UsageNow/App/UsageNowApp.swift
+index 2e7c53d6dbed4a1bf34be681cb3ac53a834239c8..829f42c251b6d815fc5600788f1b7b627efffd46 100644
+--- a/UsageNow/App/UsageNowApp.swift
++++ b/UsageNow/App/UsageNowApp.swift
+@@ -63,7 +63,8 @@ struct UsageNowApp: App {
+         providerMenuBarExtra(slot: 3)
+ 
+         Window("Overview", id: "overview") {
+-            OverviewView(store: appState.store, accountSets: appState.accountSets, privacyMode: appState.preferences.privacyMode)
++            OverviewView(store: appState.store, accountSets: appState.accountSets, privacyMode: appState.preferences.privacyMode,
++                         subscriptionPrices: Bindable(appState.preferences).subscriptionPrices)
+                 .appLanguage(appState.preferences.languageAtLaunch)
+                 .environment(\.usageAmountStyle, appState.preferences.usageAmountStyle)
+         }
 diff --git a/UsageNow/Components/ActivityTotalView.swift b/UsageNow/Components/ActivityTotalView.swift
 new file mode 100644
 index 0000000000000000000000000000000000000000..b5ce6f0b113aafc911da4e4c0836e98c3eb44297
@@ -1035,10 +2189,10 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..d7448c149c23b7261e4bfee06bd760be
          history.isCostComplete = coverage.unpriced == 0
 diff --git a/UsageNow/Domain/ProjectBreakdown.swift b/UsageNow/Domain/ProjectBreakdown.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..a75bc7243f86c37aa40d2b79b04930ffbeb41b72
+index 0000000000000000000000000000000000000000..a1eecd3ce04449df843a34b6cca8e85a2bf0164d
 --- /dev/null
 +++ b/UsageNow/Domain/ProjectBreakdown.swift
-@@ -0,0 +1,162 @@
+@@ -0,0 +1,175 @@
 +import Foundation
 +
 +/// What was used in one folder, as the tool recorded the folder.
@@ -1162,7 +2316,7 @@ index 0000000000000000000000000000000000000000..a75bc7243f86c37aa40d2b79b04930ff
 +
 +    init(states: [ProviderState], period: OverviewPeriod, now: Date, calendar: Calendar = .autoupdatingCurrent,
 +         home: String = NSHomeDirectory()) {
-+        var activity: [(provider: ProviderID, root: String?, value: FolderActivity)] = []
++        var sources: [Source] = []
 +        for state in states where !state.isMasked {
 +            guard let snapshot = state.snapshot, snapshot.status == .available else { continue }
 +            let reading = OverviewReading(snapshot: snapshot, period: period, now: now, calendar: calendar)
@@ -1176,8 +2330,21 @@ index 0000000000000000000000000000000000000000..a75bc7243f86c37aa40d2b79b04930ff
 +            // adds up to the total.
 +            let missing = tokens - folders.values.reduce(0) { $0 + $1.tokens }
 +            if missing > 0 { folders[nil, default: FolderActivity()].add(tokens: missing, cost: nil) }
-+            for item in folders.values where item.tokens > 0 {
-+                activity.append((state.provider, item.folder.flatMap { ProjectFolder.root(of: $0, home: home) }, item))
++            sources.append(Source(provider: state.provider, folders: Array(folders.values)))
++        }
++        self.init(sources: sources, home: home)
++    }
++
++    /// What one account used in each folder.
++    struct Source {
++        var provider: ProviderID
++        var folders: [FolderActivity]
++    }
++
++    init(sources: [Source], home: String = NSHomeDirectory()) {
++        let activity = sources.flatMap { source in
++            source.folders.filter { $0.tokens > 0 }.map { item in
++                (provider: source.provider, root: item.folder.flatMap { ProjectFolder.root(of: $0, home: home) }, value: item)
 +            }
 +        }
 +        let roots = Set(activity.compactMap(\.root))
@@ -1199,6 +2366,193 @@ index 0000000000000000000000000000000000000000..a75bc7243f86c37aa40d2b79b04930ff
 +            if ($0.name == nil) != ($1.name == nil) { return $1.name == nil }
 +            return $0.tokens == $1.tokens ? ($0.name ?? "") < ($1.name ?? "") : $0.tokens > $1.tokens
 +        }
++    }
++}
+diff --git a/UsageNow/Domain/SubscriptionValue.swift b/UsageNow/Domain/SubscriptionValue.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..79e37587dbca238cd5dbce0ff911ecb4218696d3
+--- /dev/null
++++ b/UsageNow/Domain/SubscriptionValue.swift
+@@ -0,0 +1,53 @@
++import Foundation
++
++/// What the last 30 days would have cost at API prices, next to what the
++/// person pays for their subscriptions.
++///
++/// The person enters the price: a plan's name doesn't tell what it costs them.
++/// It's in US dollars, like the API prices, so nothing has to be converted.
++struct SubscriptionValue: Equatable {
++    struct Row: Equatable, Identifiable {
++        let id: SourceKey
++        let name: String
++        /// The estimate at API prices, in USD.
++        let value: Decimal
++        let isComplete: Bool
++        /// The monthly price in USD; `nil` until entered.
++        let price: Decimal?
++
++        /// How many times the price the usage would have cost.
++        var multiple: Double? { SubscriptionValue.multiple(value, price) }
++    }
++
++    /// One per account with a cost estimate, in the order given.
++    let rows: [Row]
++
++    /// The accounts with a price together, when there are several.
++    var total: (value: Decimal, price: Decimal, multiple: Double, isComplete: Bool)? {
++        let priced = rows.filter { $0.price != nil }
++        let value = priced.reduce(Decimal(0)) { $0 + $1.value }
++        let price = priced.reduce(Decimal(0)) { $0 + ($1.price ?? 0) }
++        guard priced.count > 1, let multiple = Self.multiple(value, price) else { return nil }
++        return (value, price, multiple, priced.allSatisfy(\.isComplete))
++    }
++
++    /// - Parameter prices: Monthly prices in USD, by `SourceKey.description`.
++    init(states: [ProviderState], prices: [String: Decimal], now: Date, calendar: Calendar = .autoupdatingCurrent) {
++        rows = states.compactMap { state in
++            guard !state.isMasked, let snapshot = state.snapshot, snapshot.status == .available,
++                  // An API key is billed by use, not by subscription.
++                  snapshot.reportedCosts == nil, ProviderCatalog.definition(for: state.provider).apiKey == nil else { return nil }
++            let reading = OverviewReading(snapshot: snapshot, period: .month, now: now, calendar: calendar)
++            guard let value = reading.estimatedCost, value > 0 else { return nil }
++            return Row(id: state.id, name: state.displayName, value: value, isComplete: reading.isCostComplete,
++                       price: Self.valid(prices[state.id.description]))
++        }
++    }
++
++    static func valid(_ price: Decimal?) -> Decimal? { FinancialPolicy.valid(price) }
++
++    private static func multiple(_ value: Decimal, _ price: Decimal?) -> Double? {
++        guard let price, price > 0 else { return nil }
++        return NSDecimalNumber(decimal: value / price).doubleValue
++    }
++}
+diff --git a/UsageNow/Domain/WeeklySummary.swift b/UsageNow/Domain/WeeklySummary.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..54fc9c42dcdfc6ef370399313692892a8573e57d
+--- /dev/null
++++ b/UsageNow/Domain/WeeklySummary.swift
+@@ -0,0 +1,122 @@
++import Foundation
++
++/// The last complete calendar week, compared with the one before it.
++struct WeeklySummary: Equatable {
++    /// Midnight at the start of the week, and at the start of the next one.
++    let start: Date
++    let end: Date
++    private(set) var tokens: Int64 = 0
++    private(set) var cost: Decimal?
++    private(set) var isCostComplete = true
++    /// Relative to the week before; `nil` when nothing was recorded then.
++    private(set) var change: Double?
++    private(set) var busiestDay: Date?
++    private(set) var topModel: String?
++    private(set) var topProject: String?
++
++    /// The last day of the week.
++    func lastDay(calendar: Calendar = .autoupdatingCurrent) -> Date {
++        calendar.date(byAdding: .day, value: -1, to: end) ?? end
++    }
++
++    /// Midnight at the start of the current week.
++    static func currentWeek(at now: Date, calendar: Calendar = .autoupdatingCurrent) -> Date? {
++        calendar.dateInterval(of: .weekOfYear, for: now)?.start
++    }
++
++    /// `nil` when no tokens were recorded last week. Tools that meter in
++    /// credits or requests are left out, so units never mix.
++    init?(states: [ProviderState], now: Date, calendar: Calendar = .autoupdatingCurrent, home: String = NSHomeDirectory()) {
++        guard let end = Self.currentWeek(at: now, calendar: calendar),
++              let start = calendar.date(byAdding: .weekOfYear, value: -1, to: end),
++              let earlier = calendar.date(byAdding: .weekOfYear, value: -1, to: start) else { return nil }
++        self.start = start
++        self.end = end
++        var before: Int64 = 0
++        var byDay: [Date: Int64] = [:]
++        var byModel: [String: Int64] = [:]
++        var folders: [ProjectBreakdown.Source] = []
++        for state in states {
++            guard let snapshot = state.snapshot, snapshot.status == .available,
++                  let history = snapshot.activity.history, history.metric == .tokens else { continue }
++            let days = history.days.filter { $0.start >= start && $0.start < end && $0.tokens > 0 }
++            before += history.days.filter { $0.start >= earlier && $0.start < start }.reduce(0) { $0 + $1.tokens }
++            for day in days {
++                tokens += day.tokens
++                byDay[day.start, default: 0] += day.tokens
++                if let value = day.estimatedCost { cost = (cost ?? 0) + value }
++                isCostComplete = isCostComplete && day.isCostComplete && day.estimatedCost != nil
++                for model in day.models { byModel[model.displayName, default: 0] += model.totalTokens }
++            }
++            folders.append(.init(provider: state.provider, folders: days.flatMap(\.folders)))
++        }
++        guard tokens > 0 else { return nil }
++        if before > 0 { change = Double(tokens - before) / Double(before) }
++        busiestDay = byDay.max { $0.value == $1.value ? $0.key > $1.key : $0.value < $1.value }?.key
++        topModel = byModel.max { $0.value == $1.value ? $0.key > $1.key : $0.value < $1.value }?.key
++        topProject = ProjectBreakdown(sources: folders, home: home).projects.first?.name
++    }
++}
++
++/// Says once a week how much was used the week before.
++@MainActor
++final class WeeklySummaryNotifier {
++    nonisolated static let identifier = "weekly.summary"
++    /// Not at midnight, when the week turns.
++    static let earliestHour = 9
++    private static let memoryKey = "weeklySummary.lastWeek"
++
++    private let defaults: UserDefaults
++    private let delivery: any LimitNoticeDelivering
++
++    init(defaults: UserDefaults = .standard, delivery: any LimitNoticeDelivering = SystemNoticeDelivery()) {
++        self.defaults = defaults
++        self.delivery = delivery
++    }
++
++    /// Turned on in the middle of a week, it starts with the next one.
++    func start(now: Date = .now, calendar: Calendar = .autoupdatingCurrent) {
++        defaults.set(WeeklySummary.currentWeek(at: now, calendar: calendar), forKey: Self.memoryKey)
++    }
++
++    /// - Parameter states: The enabled sources, unmasked.
++    func update(states: [ProviderState], quietHours: NotificationPolicy, now: Date = .now,
++                calendar: Calendar = .autoupdatingCurrent) {
++        guard let week = WeeklySummary.currentWeek(at: now, calendar: calendar),
++              let earliest = calendar.date(bySettingHour: Self.earliestHour, minute: 0, second: 0, of: week), now >= earliest,
++              // Waits for quiet hours to end rather than skipping the week.
++              !quietHours.isQuiet(at: now, calendar: calendar) else { return }
++        guard let announced = defaults.object(forKey: Self.memoryKey) as? Date else { return start(now: now, calendar: calendar) }
++        guard announced < week else { return }
++        // A source not read since the week ended may miss its last hours.
++        let isWaiting = states.contains { state in
++            state.failure == nil && (state.isRefreshing || (state.snapshot?.updatedAt ?? .distantPast) < week)
++        }
++        guard !isWaiting else { return }
++        defaults.set(week, forKey: Self.memoryKey)
++        guard let summary = WeeklySummary(states: states, now: now, calendar: calendar) else { return }
++        delivery.deliver(identifier: Self.identifier, title: String(localized: "Weekly summary"), body: Self.body(summary), at: nil)
++    }
++
++    /// Numbers only. A project's name could show on the lock screen.
++    static func body(_ summary: WeeklySummary, locale: Locale = AppLocale.current) -> String {
++        let tokens = UsageFormatter.tokens(summary.tokens, locale: locale)
++        var lines: [String] = []
++        if let cost = summary.cost {
++            let amount = (summary.isCostComplete ? "≈ " : "≥ ") + UsageFormatter.money(cost, locale: locale)
++            lines.append(String(localized: "Last week: \(tokens) tokens, \(amount) at API prices"))
++        } else {
++            lines.append(String(localized: "Last week: \(tokens) tokens"))
++        }
++        if let change = summary.change {
++            lines.append(String(localized: "\(WeeklySummary.percent(change, locale: locale)) compared with the week before"))
++        }
++        return lines.joined(separator: "\n")
++    }
++}
++
++extension WeeklySummary {
++    static func percent(_ change: Double, locale: Locale) -> String {
++        change.formatted(.percent.precision(.fractionLength(0)).sign(strategy: .always(includingZero: false)).locale(locale))
 +    }
 +}
 diff --git a/UsageNow/Features/MenuBar/ActivityHistoryView.swift b/UsageNow/Features/MenuBar/ActivityHistoryView.swift
@@ -1373,18 +2727,41 @@ index ce04f81ebbed4318d7c61a7540654a8b58662213..01e1a2ec936bae97224bc3b3e35f8002
                      }
                      .help(Text("\(date) · \(detail)", comment: "Date and amount in the activity calendar"))
 diff --git a/UsageNow/Features/Overview/OverviewView.swift b/UsageNow/Features/Overview/OverviewView.swift
-index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..5301a830afab513e5f5f5df79c60d27131476c2b 100644
+index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e79cec1059 100644
 --- a/UsageNow/Features/Overview/OverviewView.swift
 +++ b/UsageNow/Features/Overview/OverviewView.swift
-@@ -5,7 +5,6 @@ struct OverviewView: View {
+@@ -5,7 +5,8 @@ struct OverviewView: View {
      let store: UsageStore
      let accountSets: AccountSets
      var privacyMode = false
 -    @Environment(\.locale) private var locale
++    /// `nil` leaves out the subscription card.
++    var subscriptionPrices: Binding<[String: Decimal]>?
      @State private var comparing = false
      @AppStorage("lens.overview.period") private var period: OverviewPeriod = .week
      @State private var manualSource: SourceKey?
-@@ -67,38 +66,26 @@ struct OverviewView: View {
+@@ -42,7 +43,10 @@ struct OverviewView: View {
+         manualSource = source
+     }
+ 
+-    private var states: [ProviderState] {
++    private var states: [ProviderState] { recentStates(withAllTime) }
++
++    /// The accounts on show, with the regular 30-day history unless changed.
++    private func recentStates(_ change: (ProviderState) -> ProviderState = { $0 }) -> [ProviderState] {
+         var displayed = accountSets.displaying(store.states, enabled: store.enabledProviders)
+         // A personalized widget can show an account outside the current set.
+         // This temporary selection must not switch the user's menu or widgets.
+@@ -51,7 +55,7 @@ struct OverviewView: View {
+         }
+         return displayed
+             .filter { $0.snapshot?.status != .notInstalled }
+-            .map { withAllTime($0).presented(privacyMode: privacyMode, among: store.states) }
++            .map { change($0).presented(privacyMode: privacyMode, among: store.states) }
+     }
+ 
+     /// Swaps in the full history before Privacy Mode masks its costs.
+@@ -67,41 +71,51 @@ struct OverviewView: View {
          filteredStates.filter { (selectedSource == nil && linkedID == nil) || $0.id == selectedSource }
      }
  
@@ -1422,15 +2799,31 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..5301a830afab513e5f5f5df79c60d271
 +            let total = ActivityTotal(states: shown, period: period, now: now)
 +            // One source's own card already says the same.
 +            if total.sourceCount > 1 {
-+                ActivityTotalView(total: total, period: period)
-+                    .background(.background, in: RoundedRectangle(cornerRadius: 14))
-+                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(.quaternary))
++                card(ActivityTotalView(total: total, period: period))
 +            }
 +            let projects = ProjectBreakdown(states: shown, period: period, now: now)
 +            if projects.hasProjects {
-+                ProjectsView(breakdown: projects)
-+                    .background(.background, in: RoundedRectangle(cornerRadius: 14))
-+                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(.quaternary))
++                card(ProjectsView(breakdown: projects))
++            }
++        }
++    }
++
++    /// Last week and the subscriptions, side by side where there's room.
++    @ViewBuilder private func highlights(at now: Date) -> some View {
++        let shown = Set(visibleStates.map(\.id))
++        let recent = recentStates().filter { shown.contains($0.id) }
++        let summary = WeeklySummary(states: recent, now: now)
++        let value = SubscriptionValue(states: recent, prices: subscriptionPrices?.wrappedValue ?? [:], now: now)
++        let cards = Group {
++            if let summary { card(WeeklySummaryView(summary: summary)) }
++            if let subscriptionPrices, !value.rows.isEmpty {
++                card(SubscriptionValueView(value: value, prices: subscriptionPrices))
++            }
++        }
++        if summary != nil || (subscriptionPrices != nil && !value.rows.isEmpty) {
++            ViewThatFits(in: .horizontal) {
++                HStack(alignment: .top, spacing: 18) { cards.frame(minWidth: 285, idealWidth: 285) }.fixedSize(horizontal: false, vertical: true)
++                VStack(spacing: 18) { cards }
              }
 -            .monospacedDigit()
 -            .padding(16)
@@ -1438,7 +2831,16 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..5301a830afab513e5f5f5df79c60d271
          }
      }
  
-@@ -167,7 +154,7 @@ struct OverviewView: View {
++    private func card(_ content: some View) -> some View {
++        content
++            .background(.background, in: RoundedRectangle(cornerRadius: 14))
++            .overlay(RoundedRectangle(cornerRadius: 14).stroke(.quaternary))
++    }
++
+     var body: some View {
+         NavigationSplitView {
+             List {
+@@ -167,7 +181,7 @@ struct OverviewView: View {
                  ToolbarItem {
                      Picker("Period", selection: $period) {
                          ForEach(OverviewPeriod.allCases) { Text($0.title).tag($0) }
@@ -1447,16 +2849,17 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..5301a830afab513e5f5f5df79c60d271
                  }
              }
              ToolbarItem {
-@@ -227,7 +214,7 @@ struct OverviewView: View {
+@@ -227,7 +241,8 @@ struct OverviewView: View {
                  Text("Local activity recorded on this Mac. History may be incomplete.")
                      .foregroundStyle(.secondary)
              }
 -            if period == .allTime { totals }
 +            totals(at: now)
++            highlights(at: now)
              if linkedID != nil && linkedState == nil {
                  ContentUnavailableView("Selected account unavailable", systemImage: "person.crop.circle.badge.questionmark")
              } else if states.isEmpty {
-@@ -327,8 +314,7 @@ private struct OverviewAccountCard: View {
+@@ -327,8 +342,7 @@ private struct OverviewAccountCard: View {
          if period == .allTime, let history = snapshot.activity.history, let coverage = history.coverage {
              CodexCostDetails(history: history, coverage: coverage)
          } else if period == .allTime, let first = reading.days.first, let last = reading.days.last {
@@ -1466,7 +2869,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..5301a830afab513e5f5f5df79c60d271
                  .font(.subheadline).foregroundStyle(.secondary)
          }
          if let costs = snapshot.reportedCosts {
-@@ -345,12 +331,19 @@ private struct OverviewAccountCard: View {
+@@ -345,12 +359,19 @@ private struct OverviewAccountCard: View {
              if let metric = reading.metric, !reading.days.isEmpty {
                  Chart(reading.days) { day in
                      BarMark(x: .value("Day", day.start, unit: .day), y: .value(metricName(metric), value(day, metric: metric)))
@@ -1490,7 +2893,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..5301a830afab513e5f5f5df79c60d271
                  .chartXAxis { AxisMarks(values: .automatic(desiredCount: 5)) }
                  .frame(height: 110)
              }
-@@ -361,7 +354,7 @@ private struct OverviewAccountCard: View {
+@@ -361,7 +382,7 @@ private struct OverviewAccountCard: View {
          }
          if period != .allTime, let history = snapshot.activity.history, history.hasActivity {
              OverviewInsightsView(insights: OverviewInsights(history: history, reading: reading, period: period, now: now),
@@ -1499,7 +2902,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..5301a830afab513e5f5f5df79c60d271
          }
          if !reading.models.isEmpty {
              VStack(alignment: .leading, spacing: 8) {
-@@ -419,7 +412,7 @@ private struct OverviewAccountCard: View {
+@@ -419,7 +440,7 @@ private struct OverviewAccountCard: View {
          if let credits = reading.credits { metric("Credits", UsageFormatter.credits(credits, locale: locale)) }
          if let cost = reading.estimatedCost {
              let inferred = period == .allTime && (snapshot.activity.history?.coverage?.inferredTokens ?? 0) > 0
@@ -1508,7 +2911,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..5301a830afab513e5f5f5df79c60d271
          }
      }
  
-@@ -430,6 +423,15 @@ private struct OverviewAccountCard: View {
+@@ -430,6 +451,15 @@ private struct OverviewAccountCard: View {
          }
      }
  
@@ -1607,6 +3010,245 @@ index 0000000000000000000000000000000000000000..b14393d854ca15cf5596b3bff2b1f23d
 +        return (project.isCostComplete ? "≈ " : "≥ ") + UsageFormatter.money(cost, locale: locale)
 +    }
 +}
+diff --git a/UsageNow/Features/Overview/SubscriptionValueView.swift b/UsageNow/Features/Overview/SubscriptionValueView.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..a41d8fa1c6d38e228506b4baf75f4af1cd024df1
+--- /dev/null
++++ b/UsageNow/Features/Overview/SubscriptionValueView.swift
+@@ -0,0 +1,113 @@
++import SwiftUI
++
++/// Each account's usage at API prices next to its monthly price, which is
++/// entered right here.
++struct SubscriptionValueView: View {
++    let value: SubscriptionValue
++    @Binding var prices: [String: Decimal]
++    @State private var editing: SourceKey?
++    @Environment(\.locale) private var locale
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 12) {
++            VStack(alignment: .leading, spacing: 2) {
++                Text("Subscription value").font(.headline)
++                Text("Last 30 days").font(.caption).foregroundStyle(.secondary)
++            }
++            ForEach(value.rows) { row in
++                HStack(alignment: .firstTextBaseline, spacing: 10) {
++                    VStack(alignment: .leading, spacing: 2) {
++                        Text(verbatim: row.name).lineLimit(1)
++                        Text(verbatim: estimate(row.value, row.isComplete)).font(.caption).foregroundStyle(.secondary)
++                            .help(Text("API price estimate"))
++                    }
++                    Spacer(minLength: 0)
++                    VStack(alignment: .trailing, spacing: 2) {
++                        if let multiple = row.multiple { times(multiple, row.isComplete) }
++                        Button { editing = row.id } label: {
++                            if let price = row.price {
++                                Text("\(UsageFormatter.money(price, locale: locale)) a month")
++                            } else {
++                                Text("Add price…")
++                            }
++                        }
++                        .buttonStyle(.link).font(row.price == nil ? .callout : .caption)
++                        .popover(isPresented: Binding(get: { editing == row.id }, set: { if !$0 { editing = nil } }), arrowEdge: .bottom) {
++                            SubscriptionPriceEditor(price: row.price) { price in
++                                prices[row.id.description] = price
++                                editing = nil
++                            }
++                        }
++                    }
++                }
++                .font(.callout).monospacedDigit()
++            }
++            if let total = value.total {
++                Divider()
++                HStack(alignment: .firstTextBaseline, spacing: 10) {
++                    VStack(alignment: .leading, spacing: 2) {
++                        Text("Total")
++                        Text(verbatim: estimate(total.value, total.isComplete)).font(.caption).foregroundStyle(.secondary)
++                    }
++                    Spacer(minLength: 0)
++                    VStack(alignment: .trailing, spacing: 2) {
++                        times(total.multiple, total.isComplete)
++                        Text("\(UsageFormatter.money(total.price, locale: locale)) a month").font(.caption).foregroundStyle(.secondary)
++                    }
++                }
++                .font(.callout).monospacedDigit()
++            }
++            if !value.rows.contains(where: { $0.price != nil }) {
++                Text("Enter what you pay to see how much your usage would have cost at API prices.")
++                    .font(.caption).foregroundStyle(.secondary)
++                    .fixedSize(horizontal: false, vertical: true)
++            }
++        }
++        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
++        .padding(20)
++    }
++
++    private func estimate(_ value: Decimal, _ isComplete: Bool) -> String {
++        (isComplete ? "≈ " : "≥ ") + UsageFormatter.money(value, locale: locale)
++    }
++
++    private func times(_ multiple: Double, _ isComplete: Bool) -> some View {
++        let number = multiple.formatted(.number.precision(.fractionLength(multiple < 10 ? 1 : 0)).locale(locale))
++        return Text("\((isComplete ? "" : "≥ ") + number)× your price", comment: "How many times the monthly price the usage would have cost")
++            .fontWeight(.semibold)
++    }
++}
++
++private struct SubscriptionPriceEditor: View {
++    @State var price: Decimal?
++    let save: (Decimal?) -> Void
++    private let wasSet: Bool
++    @FocusState private var isFocused: Bool
++
++    init(price: Decimal?, save: @escaping (Decimal?) -> Void) {
++        _price = State(initialValue: price)
++        self.save = save
++        wasSet = price != nil
++    }
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 10) {
++            Text("Monthly price in US dollars").font(.callout)
++            TextField("Amount", value: $price, format: .number)
++                .textFieldStyle(.roundedBorder).focused($isFocused)
++                .onSubmit { commit() }
++                .accessibilityLabel(Text("Monthly price in US dollars"))
++            HStack {
++                if wasSet { Button("Remove", role: .destructive) { save(nil) } }
++                Spacer()
++                Button("Save") { commit() }.keyboardShortcut(.defaultAction)
++            }
++        }
++        .padding(14).frame(width: 230)
++        .onAppear { isFocused = true }
++    }
++
++    private func commit() {
++        save(SubscriptionValue.valid(price))
++    }
++}
+diff --git a/UsageNow/Features/Overview/WeeklySummaryView.swift b/UsageNow/Features/Overview/WeeklySummaryView.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..80df89686c399bc66cfa0482fc4ceb53e2e8d5aa
+--- /dev/null
++++ b/UsageNow/Features/Overview/WeeklySummaryView.swift
+@@ -0,0 +1,47 @@
++import SwiftUI
++
++struct WeeklySummaryView: View {
++    let summary: WeeklySummary
++    @Environment(\.locale) private var locale
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 12) {
++            VStack(alignment: .leading, spacing: 2) {
++                Text("Weekly summary").font(.headline)
++                Text(verbatim: (summary.start..<summary.lastDay()).formatted(
++                    Date.IntervalFormatStyle(date: .abbreviated, time: .omitted, locale: locale)))
++                    .font(.caption).foregroundStyle(.secondary)
++            }
++            VStack(alignment: .leading, spacing: 2) {
++                Text("\(UsageFormatter.tokens(summary.tokens, locale: locale)) tokens", comment: "e.g. 2.18B tokens")
++                    .font(.title3.weight(.semibold)).monospacedDigit()
++                if let change = summary.change {
++                    Text("\(WeeklySummary.percent(change, locale: locale)) compared with the week before")
++                        .font(.callout).foregroundStyle(.secondary)
++                }
++            }
++            Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 6) {
++                if let cost = summary.cost {
++                    row("API price estimate", Text(verbatim: (summary.isCostComplete ? "≈ " : "≥ ") + UsageFormatter.money(cost, locale: locale)))
++                }
++                if let day = summary.busiestDay {
++                    row("Busiest day", Text(day, format: .dateTime.weekday(.wide)))
++                }
++                if let project = summary.topProject { row("Top project", Text(verbatim: project)) }
++                if let model = summary.topModel { row("Top model", Text(verbatim: model)) }
++            }
++            .font(.callout)
++        }
++        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
++        .padding(20)
++    }
++
++    private func row(_ title: LocalizedStringKey, _ value: Text) -> some View {
++        GridRow {
++            Text(title).foregroundStyle(.secondary).fixedSize()
++            value.monospacedDigit().lineLimit(1).truncationMode(.middle).help(value)
++                .frame(maxWidth: .infinity, alignment: .trailing)
++        }
++        .accessibilityElement(children: .combine)
++    }
++}
+diff --git a/UsageNow/Features/Settings/SettingsView.swift b/UsageNow/Features/Settings/SettingsView.swift
+index 1494a7eade2fc2fc1b77f0fa5723c77438bcdc50..e89cc5e62cb50e9510bdb4608aaebbaf366f0731 100644
+--- a/UsageNow/Features/Settings/SettingsView.swift
++++ b/UsageNow/Features/Settings/SettingsView.swift
+@@ -437,7 +437,11 @@ struct NotificationsSettingsView: View {
+                     Text("Notify me about limits")
+                     Text("Choose when each provider warns you about remaining limits.")
+                 }
+-                if preferences.notifiesAboutLimits, notifier.permission == .denied {
++                Toggle(isOn: $preferences.sendsWeeklySummary) {
++                    Text("Weekly summary")
++                    Text("At the start of each week, how many tokens you used the week before and what they would have cost.")
++                }
++                if preferences.notifiesAboutLimits || preferences.sendsWeeklySummary, notifier.permission == .denied {
+                     LabeledContent {
+                         Button("Open Notification Settings…") { notifier.openSystemSettings() }
+                     } label: {
+@@ -490,7 +494,7 @@ struct NotificationsSettingsView: View {
+             }
+         }
+         .formStyle(.grouped)
+-        .frame(height: preferences.notifiesAboutLimits ? 520 : 190)
++        .frame(height: preferences.notifiesAboutLimits ? 580 : 270)
+         .task { await notifier.refreshPermission() }
+     }
+ 
+diff --git a/UsageNow/Preferences/AppPreferences.swift b/UsageNow/Preferences/AppPreferences.swift
+index f9a1fe6f2affdca1f9053204d79848b43ea45e4e..6179c1b98e953429d79818d2e62fdb52790b1c5a 100644
+--- a/UsageNow/Preferences/AppPreferences.swift
++++ b/UsageNow/Preferences/AppPreferences.swift
+@@ -24,6 +24,8 @@ final class AppPreferences {
+         static let notifiesAboutLimits = "notifiesAboutLimits"
+         static let notificationPolicy = "notificationPolicy.v1"
+         static let financialPolicy = "financialPolicy.v1"
++        static let subscriptionPrices = "subscriptionPrices.v1"
++        static let sendsWeeklySummary = "sendsWeeklySummary"
+         static let popoverShortcut = "popoverShortcut"
+         /// macOS's own per-app language list, the one System Settings writes.
+         static let appleLanguages = "AppleLanguages"
+@@ -127,6 +129,17 @@ final class AppPreferences {
+         didSet { defaults.set(try? JSONEncoder().encode(financialPolicy), forKey: Key.financialPolicy) }
+     }
+ 
++    /// What the person pays per month for each account, in USD, by
++    /// `SourceKey.description`. Entered by them and kept on this Mac.
++    var subscriptionPrices: [String: Decimal] {
++        didSet { defaults.set(try? JSONEncoder().encode(subscriptionPrices), forKey: Key.subscriptionPrices) }
++    }
++
++    /// A notification each week about the week before. Off by default.
++    var sendsWeeklySummary: Bool {
++        didSet { defaults.set(sendsWeeklySummary, forKey: Key.sendsWeeklySummary) }
++    }
++
+     /// Opens the menu bar window from any app. None until the person records one.
+     var popoverShortcut: GlobalShortcut? {
+         didSet { defaults.set(popoverShortcut.flatMap { try? JSONEncoder().encode($0) }, forKey: Key.popoverShortcut) }
+@@ -155,6 +168,9 @@ final class AppPreferences {
+             .flatMap { try? JSONDecoder().decode(NotificationPolicy.self, from: $0) } ?? NotificationPolicy()
+         financialPolicy = defaults.data(forKey: Key.financialPolicy)
+             .flatMap { try? JSONDecoder().decode(FinancialPolicy.self, from: $0) } ?? FinancialPolicy()
++        subscriptionPrices = defaults.data(forKey: Key.subscriptionPrices)
++            .flatMap { try? JSONDecoder().decode([String: Decimal].self, from: $0) } ?? [:]
++        sendsWeeklySummary = defaults.bool(forKey: Key.sendsWeeklySummary)
+         popoverShortcut = defaults.data(forKey: Key.popoverShortcut).flatMap { try? JSONDecoder().decode(GlobalShortcut.self, from: $0) }
+         let usedBefore = defaults.bool(forKey: "setup.completed.v1") || ["knownProviders", "enabledProviders", "telemetry.lastReportedVersion", Key.refreshInterval]
+             .contains { defaults.object(forKey: $0) != nil }
 diff --git a/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift b/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift
 index 992735940dad0b7838442873e8ed009f92f4990b..89fd2a42d2fb6cb8abd3f59e9575b9fc5afafc5c 100644
 --- a/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift
@@ -1957,6 +3599,39 @@ index dd21306ff76ee72bdc37fbd2ba16f159558800f9..e76283f2d0970f1494057058bc4443c7
 +        }
 +    }
  }
+diff --git a/UsageNow/Services/LimitNotifier.swift b/UsageNow/Services/LimitNotifier.swift
+index e99fd98fda57b00b660c3f99e936ed6f95f5ed02..6a295f91eb2891d0accd130ab83d1b6c866cfb82 100644
+--- a/UsageNow/Services/LimitNotifier.swift
++++ b/UsageNow/Services/LimitNotifier.swift
+@@ -208,6 +208,13 @@ final class LimitNotifier {
+ final class SystemNoticeDelivery: NSObject, LimitNoticeDelivering, UNUserNotificationCenterDelegate {
+     private var isDelegateSet = false
+ 
++    /// Called when the weekly summary's notification is clicked.
++    static var openWeeklySummary: (@MainActor () -> Void)?
++    private static let clicks = SystemNoticeDelivery()
++
++    /// Lets a click on an earlier notification reach the app after a relaunch.
++    static func receiveClicks() { _ = clicks.center }
++
+     /// Touched only when there's something to deliver, so a build that
+     /// never notifies never talks to the notification center.
+     private var center: UNUserNotificationCenter {
+@@ -240,6 +247,14 @@ final class SystemNoticeDelivery: NSObject, LimitNoticeDelivering, UNUserNotific
+         center.removeAllPendingNotificationRequests()
+     }
+ 
++    nonisolated func userNotificationCenter(
++        _ center: UNUserNotificationCenter,
++        didReceive response: UNNotificationResponse
++    ) async {
++        guard response.notification.request.identifier == WeeklySummaryNotifier.identifier else { return }
++        await MainActor.run { Self.openWeeklySummary?() }
++    }
++
+     /// Token Lens has no windows to be "in front" with, but macOS counts it as
+     /// frontmost while its menu bar window or Settings is open — and hides
+     /// notifications from the frontmost app unless asked not to.
 diff --git a/UsageNow/Services/PrivacyPresentation.swift b/UsageNow/Services/PrivacyPresentation.swift
 index 484b233f6b1c71a2cb217bd858c761be503a4f2f..7cb53eea28d5dfe18ff6b11f0c501171eb20c130 100644
 --- a/UsageNow/Services/PrivacyPresentation.swift
@@ -2243,5 +3918,167 @@ index 0000000000000000000000000000000000000000..f179cff309d3976a351fd11c1fbf06be
 +        #expect(AntigravityUsageMetadata.workspace(Data(workspace("https://example.com/a"))) == nil)
 +        #expect(AntigravityUsageMetadata.workspace(Data([0xFF])) == nil)
 +        #expect(AntigravityUsageMetadata.workspace(nil) == nil)
++    }
++}
+diff --git a/UsageNowTests/WeeklySummaryTests.swift b/UsageNowTests/WeeklySummaryTests.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..e2a033f5fbaeb08905936347e0f905cef95ceb42
+--- /dev/null
++++ b/UsageNowTests/WeeklySummaryTests.swift
+@@ -0,0 +1,156 @@
++import Foundation
++import Testing
++@testable import UsageNow
++
++@MainActor
++struct WeeklySummaryTests {
++    /// Weeks from Monday; noon is Friday, 11 September 2026.
++    private let calendar: Calendar = {
++        var calendar = TestDates.utc
++        calendar.firstWeekday = 2
++        return calendar
++    }()
++    private let now = TestDates.noon
++    private let monday = TestDates.noon.addingTimeInterval(-(4 * 86_400 + 43_200))
++
++    private final class Recorder: LimitNoticeDelivering {
++        var sent: [(identifier: String, title: String, body: String)] = []
++        func deliver(identifier: String, title: String, body: String, at date: Date?) { sent.append((identifier, title, body)) }
++        func cancel(identifiers: [String]) {}
++        func cancelAll() {}
++    }
++
++    private func state(_ provider: ProviderID, updated: Date? = nil,
++                       _ records: [(day: Double, tokens: Int64, cost: Decimal?, folder: String)]) -> ProviderState {
++        var snapshot = Fixtures.snapshot(provider, at: updated ?? now)
++        snapshot.activity.history = ActivityHistory(records: records.enumerated().map { index, record in
++            ActivityRecord(key: "\(index)", timestamp: monday.addingTimeInterval(record.day * 86_400), tokens: record.tokens,
++                           model: "example-model", cost: record.cost, folder: "/Users/example/Code/" + record.folder)
++        }, period: ActivityPeriod(now: now, calendar: calendar))
++        return ProviderState(provider: provider, snapshot: snapshot)
++    }
++
++    private func summary(_ states: [ProviderState]) -> WeeklySummary? {
++        WeeklySummary(states: states, now: now, calendar: calendar, home: "/Users/example")
++    }
++
++    // MARK: The summary
++
++    @Test func coversTheLastCompleteWeek() throws {
++        let result = try #require(summary([
++            // This week, last week's Sunday and Monday, and the Sunday before.
++            state(.codex, [(0, 9_000, 9, "now"), (-0.01, 100, 1, "app"), (-7, 300, 2, "app"), (-7.01, 200, 5, "old")]),
++            state(.claudeCode, [(-3, 200, 3, "site"), (-10, 100, 1, "old")]),
++        ]))
++        #expect(result.start == calendar.date(byAdding: .day, value: -7, to: monday))
++        #expect(result.end == monday)
++        #expect(result.lastDay(calendar: calendar) == calendar.date(byAdding: .day, value: -1, to: monday))
++        #expect(result.tokens == 600)
++        #expect(result.cost == 6)
++        #expect(result.isCostComplete)
++        #expect(result.change == 1, "600 after 300")
++        #expect(result.busiestDay == result.start)
++        #expect(result.topProject == "app")
++        #expect(result.topModel != nil)
++    }
++
++    @Test func saysNothingWithoutActivityAndDoesNotInventAComparison() throws {
++        #expect(summary([]) == nil)
++        #expect(summary([state(.codex, [(0, 10, 1, "app")])]) == nil)
++        let first = try #require(summary([state(.codex, [(-1, 10, nil, "app")])]))
++        #expect(first.change == nil)
++        #expect(first.cost == nil)
++        #expect(!first.isCostComplete)
++    }
++
++    // MARK: The notification
++
++    private func notifier() throws -> (WeeklySummaryNotifier, Recorder) {
++        let defaults = try #require(UserDefaults(suiteName: "WeeklySummaryTests.\(UUID().uuidString)"))
++        let recorder = Recorder()
++        return (WeeklySummaryNotifier(defaults: defaults, delivery: recorder), recorder)
++    }
++
++    @Test func notifiesOncePerWeekFromTheNextOneOn() throws {
++        let (notifier, recorder) = try notifier()
++        let policy = NotificationPolicy()
++        let states = [state(.codex, [(-1, 100, 1, "secret-project")])]
++        func update(_ date: Date) { notifier.update(states: states, quietHours: policy, now: date, calendar: calendar) }
++        notifier.start(now: monday.addingTimeInterval(-86_400), calendar: calendar)
++        update(monday.addingTimeInterval(-3_600))
++        update(monday.addingTimeInterval(8 * 3_600))
++        #expect(recorder.sent.isEmpty, "Not before the week is over, nor at night")
++        update(monday.addingTimeInterval(9 * 3_600))
++        update(now)
++        #expect(recorder.sent.count == 1)
++        #expect(recorder.sent.first?.identifier == WeeklySummaryNotifier.identifier)
++        #expect(recorder.sent.first?.body.contains("secret-project") == false)
++
++        let (fresh, other) = try self.notifier()
++        fresh.update(states: states, quietHours: policy, now: now, calendar: calendar)
++        fresh.update(states: states, quietHours: policy, now: now, calendar: calendar)
++        #expect(other.sent.isEmpty, "Turned on mid-week")
++    }
++
++    @Test func waitsForQuietHoursAndFreshReadings() throws {
++        let (notifier, recorder) = try notifier()
++        notifier.start(now: monday.addingTimeInterval(-86_400), calendar: calendar)
++        let records: [(day: Double, tokens: Int64, cost: Decimal?, folder: String)] = [(-1, 100, 1, "app")]
++        func update(_ state: ProviderState, _ policy: NotificationPolicy = NotificationPolicy()) {
++            notifier.update(states: [state], quietHours: policy, now: now, calendar: calendar)
++        }
++        var quiet = NotificationPolicy()
++        quiet.snoozedUntil = now.addingTimeInterval(60)
++        update(state(.codex, records), quiet)
++        update(state(.codex, updated: monday.addingTimeInterval(-60), records))
++        update(ProviderState(provider: .codex))
++        #expect(recorder.sent.isEmpty)
++        update(state(.codex, records))
++        #expect(recorder.sent.count == 1)
++    }
++
++    @Test func theMessageNamesTokensCostAndChange() throws {
++        let english = Locale(identifier: "en_US")
++        let full = try #require(summary([state(.codex, [(-1, 1_500_000, 12, "app"), (-8, 1_000_000, 1, "app")])]))
++        let body = WeeklySummaryNotifier.body(full, locale: english)
++        #expect(body.contains("1.5M") && body.contains("$12.00") && body.contains("+50%"))
++        let bare = try #require(summary([state(.codex, [(-1, 1_500_000, nil, "app")])]))
++        #expect(!WeeklySummaryNotifier.body(bare, locale: english).contains("$"))
++        #expect(!WeeklySummaryNotifier.body(bare, locale: english).contains("%"))
++    }
++
++    // MARK: Subscriptions
++
++    private func value(_ states: [ProviderState], _ prices: [String: Decimal]) -> SubscriptionValue {
++        SubscriptionValue(states: states, prices: prices, now: now, calendar: calendar)
++    }
++
++    @Test func comparesTheLast30DaysWithTheMonthlyPrice() throws {
++        let states = [state(.codex, [(0, 10, 50, "a"), (-20, 10, 150, "a")]), state(.claudeCode, [(0, 10, 90, "a"), (0, 10, nil, "a")]),
++                      state(.antigravity, [(0, 10, 7, "a")]), state(.gemini, [(0, 10, nil, "a")])]
++        let codex = states[0].id.description, claude = states[1].id.description
++        let result = value(states, [codex: 20, claude: 100, states[2].id.description: 0])
++        #expect(result.rows.map(\.id) == states.prefix(3).map(\.id), "Nothing to compare without an estimate")
++        #expect(result.rows.map(\.value) == [200, 90, 7])
++        #expect(result.rows.map(\.multiple) == [10, 0.9, nil])
++        #expect(result.rows.map(\.isComplete) == [true, false, true])
++        let total = try #require(result.total)
++        #expect(total.value == 290)
++        #expect(total.price == 120)
++        #expect(!total.isComplete)
++        #expect(value(states, [codex: 20]).total == nil, "One price is its own total")
++        #expect(value(states.map { $0.presented(privacyMode: true, among: states) }, [codex: 20]).rows.isEmpty)
++    }
++
++    @Test func remembersPricesAndTheWeeklyChoice() throws {
++        let defaults = try #require(UserDefaults(suiteName: "WeeklySummaryTests.\(UUID().uuidString)"))
++        let preferences = AppPreferences(defaults: defaults, languageDomain: nil)
++        #expect(preferences.subscriptionPrices.isEmpty)
++        #expect(!preferences.sendsWeeklySummary)
++        preferences.subscriptionPrices["codex"] = Decimal(string: "22.99")
++        preferences.sendsWeeklySummary = true
++        let again = AppPreferences(defaults: defaults, languageDomain: nil)
++        #expect(again.subscriptionPrices == ["codex": Decimal(string: "22.99")!])
++        #expect(again.sendsWeeklySummary)
 +    }
 +}

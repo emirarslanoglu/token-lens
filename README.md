@@ -35,6 +35,12 @@ Choose **All Time** in the menu bar popover or switch periods in **Overview**. T
 
 Folder names stay in memory. Privacy Mode hides the list, and it is left out of the CSV export, the widget and diagnostic reports.
 
+### Weekly summary and subscription value
+
+The **Weekly summary** card in **Overview** covers the last complete calendar week and compares it with the one before. Turn on **Weekly summary** in **Settings › Notifications** to also get it as a notification at the start of each week. It names no projects.
+
+**Subscription value** shows what each account's last 30 days would have cost at API prices. Enter your monthly price in US dollars to see how many times over that is. Prices you enter stay in the app's preferences on this Mac.
+
 ### Codex pricing coverage
 
 Token Lens streams JSONL and Zstandard archives locally. It deduplicates responses and applies the bundled price schedule to each request, including cache reads and long-context pricing. The daily chart and request count cover readable logs.
