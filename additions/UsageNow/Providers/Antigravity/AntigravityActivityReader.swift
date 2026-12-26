@@ -5,6 +5,7 @@ import SQLite3
 actor AntigravityActivityReader {
     private struct Observation {
         var ids: [String]
+        /// Stands in when the request recorded no identifier; empty otherwise.
         var key: String
         var modelID: Int64
         var model: String?
@@ -16,7 +17,15 @@ actor AntigravityActivityReader {
         var rows: [Observation] = []
         var names: [Int64: Set<String>] = [:]
     }
+    private struct Reading {
+        var databases: Set<URL>
+        var period: ActivityPeriod
+        var records: [ActivityRecord]
+    }
     private var cache: [URL: DatabaseReadCache<Scan>] = [:]
+    /// Matching every request ever recorded against its copies is slow, and
+    /// gives the same answer until a database changes.
+    private var last: Reading?
 
     func records(in roots: [URL], period: ActivityPeriod) throws -> [ActivityRecord]? {
         let fm = FileManager.default
@@ -35,16 +44,28 @@ actor AntigravityActivityReader {
         }
         guard found else { return nil }
         cache = cache.filter { databases.contains($0.key) }
-        var rows: [Observation] = []
-        var names: [Int64: Set<String>] = [:]
+        let previous = last
+        last = nil
+        var changed = false
+        var scans: [Scan] = []
         for file in databases.sorted(by: { $0.path < $1.path }) {
             let item = cache[file] ?? DatabaseReadCache<Scan>()
-            let scan = try item.value(database: file, period: period) { try Self.read(file) }
+            let scan = try item.value(database: file, period: period) {
+                changed = true
+                return try Self.read(file)
+            }
             cache[file] = item
-            rows += scan.rows
-            names.merge(scan.names) { $0.union($1) }
+            scans.append(scan)
         }
-        return Self.unique(rows, names: names).filter { $0.timestamp >= period.start }
+        if !changed, let previous, previous.databases == databases, previous.period == period {
+            last = previous
+            return previous.records
+        }
+        var names: [Int64: Set<String>] = [:]
+        for scan in scans { names.merge(scan.names) { $0.union($1) } }
+        let records = Self.unique(scans.flatMap(\.rows), names: names).filter { $0.timestamp >= period.start }
+        last = Reading(databases: databases, period: period, records: records)
+        return records
     }
 
     private static func read(_ file: URL) throws -> Scan {
@@ -102,7 +123,7 @@ actor AntigravityActivityReader {
                     let other = generationAt[idx]
                     let model = (entry.modelID == id || id == 0 ? entry.model : nil)
                         ?? (kind == "step" && (other?.modelID == id || id == 0) ? other?.model : nil)
-                    scan.rows.append(Observation(ids: usage.ids, key: "\(file.path):\(kind):\(idx):\(offset)",
+                    scan.rows.append(Observation(ids: usage.ids, key: usage.ids.isEmpty ? "\(file.path):\(kind):\(idx):\(offset)" : "",
                         modelID: id, model: model, date: entry.date ?? trajectory ?? fallback,
                         dateRank: entry.date != nil ? 2 : (trajectory != nil ? 1 : 0), split: usage.tokens))
                 }
