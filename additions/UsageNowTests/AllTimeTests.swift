@@ -46,4 +46,47 @@ struct AllTimeTests {
         #expect(all.days.first?.tokens == 100)
         #expect(OverviewReading(snapshot: snapshot, period: .month, now: now).tokens == 100)
     }
+
+    @Test func copiesOfAResponseCountOnTheirFirstDayOnly() {
+        let now = TestDates.noon
+        let yesterday = now.addingTimeInterval(-86_400)
+        func record(_ key: String, _ date: Date, _ tokens: Int64) -> ActivityRecord {
+            ActivityRecord(key: key, timestamp: date, tokens: tokens, model: "test")
+        }
+        // The later copy comes first, as it does when a resumed session is read first.
+        let records = CanonicalRecords([record("a", now, 900), record("a", yesterday, 40), record("a", yesterday, 50),
+                                        record("b", now, 7), record("b", now, 7)])
+        #expect(records.map(\.tokens) == [50, 7])
+        #expect(Array(records) == Array(records), "Can be read again")
+        #expect(ActivitySummary(records: records, since: TestDates.utc.startOfDay(for: now)).tokens == 7)
+        let period = ActivityPeriod(now: now, calendar: TestDates.utc)
+        let history = ActivityHistory(records: records, period: period)
+        #expect(history.days.suffix(2).map(\.tokens) == [50, 7])
+        #expect(history.requests == 2)
+        // An older copy outside the period doesn't hide the one inside it.
+        let recent = CanonicalRecords([record("a", yesterday, 50), record("a", now, 900)], since: now)
+        #expect(recent.map(\.tokens) == [900])
+    }
+
+    @Test func privacyModeHidesAllTimeCosts() throws {
+        let now = TestDates.noon
+        let record = ActivityRecord(key: "a", timestamp: now, tokens: 100, model: "test", cost: 1)
+        var snapshot = Fixtures.snapshot(.codex, at: now)
+        snapshot.activity.history = CodexArchive.reconcile(records: [record], counted: [:], index: [], period: .allTime(now: now))
+        let state = ProviderState(provider: .codex, snapshot: snapshot)
+        #expect(OverviewReading(snapshot: snapshot, period: .allTime, now: now).estimatedCost == 1)
+        let hidden = try #require(state.presented(privacyMode: true, among: [state]).snapshot)
+        #expect(hidden.activity.history?.coverage == nil)
+        let reading = OverviewReading(snapshot: hidden, period: .allTime, now: now)
+        #expect(reading.tokens == 100)
+        #expect(reading.estimatedCost == nil)
+        #expect(reading.models.allSatisfy { $0.estimatedCost == nil })
+    }
+
+    @Test func reportedCostsCoverEveryDay() {
+        let today = ReportedCosts.utc.startOfDay(for: TestDates.noon)
+        let costs = ReportedCosts(days: [today: 2, today.addingTimeInterval(-90 * 86_400): 5], today: today)
+        #expect(costs.total(period: .month) == 2)
+        #expect(costs.total(period: .allTime) == 7)
+    }
 }
