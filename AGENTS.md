@@ -1,6 +1,6 @@
 # Token Lens
 
-A macOS menu bar app and widget, kept as patches on top of UsageNow v1.1.2.
+A macOS menu bar app and widget, kept as patches on top of UsageNow v1.5.0.
 This repository is public. `upstream/` holds the full sources and is not committed.
 
 ## Changing code
@@ -15,7 +15,7 @@ Never edit a `.patch` file by hand. Edits in `upstream/` that are not saved are 
 
 | Path | Contents |
 | --- | --- |
-| `changes.patch`, `all-time.patch`, `codex-cost.patch`, `additions/` | Earlier work, part of the baseline. Leave as is. |
+| `changes.patch`, `additions/` | Earlier work, part of the baseline. Leave as is. Both are written against the branded sources. |
 | `work.patch` | All newer edits, written by `save.sh` |
 | `branding/` | Name, icon, identifiers and build number, applied by `apply.py` |
 | `decoder/` | Zstandard reader for Codex archives |

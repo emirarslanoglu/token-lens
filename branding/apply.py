@@ -34,7 +34,7 @@ edit(pbx, {
     'com.usagenow.UsageNowTests': identifier + 'Tests',
     'group.com.usagenow.UsageNow': 'group.' + identifier,
     'Helpers/usagenow': 'Helpers/tokenlens',
-    'CURRENT_PROJECT_VERSION = 18;': 'CURRENT_PROJECT_VERSION = 28;',
+    'CURRENT_PROJECT_VERSION = 26;': 'CURRENT_PROJECT_VERSION = 29;',
 })
 text = pbx.read_text()
 name = 'PRODUCT_NAME = "$(TARGET_NAME)";'
@@ -71,14 +71,20 @@ for folder in ['Shared', 'UsageNow', 'UsageNowWidget', 'CLI']:
             text = text.replace('static let supportedAppIDs = [', f'static let supportedAppIDs = ["{identifier}", "{identifier}.Debug", ')
         if path.name == 'PopoverChrome.swift':
             text = text.replace('Image(systemName: "chart.bar.xaxis")', 'LensMark().frame(width: 19, height: 19)').replace('.indigo.gradient', '.teal.gradient')
-        path.write_text(display(text))
+        if path.name == 'WidgetRoute.swift':
+            text = text.replace('"usagenow', '"tokenlens')
+        text = display(text)
+        # These credit or pay the people behind the base app, so they name it.
+        text = text.replace('contributed to Token Lens.', 'contributed to UsageNow.')
+        text = text.replace('Text("Donate via PayPal")', 'Text(verbatim: "UsageNow · PayPal")')
+        path.write_text(text)
 
 catalog = root / 'Shared/Resources/Localizable.xcstrings'
 # Replace names in every locale, including languages without word spaces.
 data = json.loads(catalog.read_text())
 strings = {}
 for key, value in data["strings"].items():
-    if "MIT License" not in key:
+    if "MIT License" not in key and "contributed to UsageNow" not in key:
         def rename(text):
             return text.replace("UsageNow", "Token Lens").replace("usagenow", "tokenlens")
         key = rename(key)
@@ -90,7 +96,7 @@ catalog.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 edit(root / 'scripts/translations-1.1.json', {'UsageNow': 'Token Lens'})
 edit(root / 'UsageNowTests/DiagnosticReportTests.swift', {'UsageNow 0.6.0': 'Token Lens 0.6.0'})
 edit(root / 'UsageNowTests/ConnectedProviderTests.swift', {'UsageNow/': 'TokenLens/', 'AsUsageNow': 'AsTokenLens'})
-edit(root / 'Config/UsageNow-Info.plist', {'https://usagenow.com/appcast.xml': '', '$(USAGENOW_SPARKLE_PUBLIC_KEY)': ''})
+edit(root / 'Config/UsageNow-Info.plist', {'<string>usagenow$': '<string>tokenlens$', 'https://usagenow.com/appcast.xml': '', '$(USAGENOW_SPARKLE_PUBLIC_KEY)': ''})
 edit(root / 'UsageNowTests/WidgetUpgradeRecoveryTests.swift', {'UsageNow.app': 'Token Lens.app'})
 for asset in ['UsageNowLogo', 'UsageNowSymbol']:
     shutil.rmtree(assets / (asset + '.imageset'))

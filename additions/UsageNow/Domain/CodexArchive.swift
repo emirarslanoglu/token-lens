@@ -98,9 +98,10 @@ enum CodexArchive {
         }
         var models = Dictionary(uniqueKeysWithValues: ActivitySummary(records: records, since: period.start, prices: prices)
             .models.map { ($0.id, $0) })
+        var estimator = ModelPriceTable.Estimator(prices)
         let samples = records.filter { record in
             guard let split = record.breakdown, split.total > 0, let model = record.model,
-                  prices.price(for: model, at: record.timestamp) != nil else {
+                  estimator.price(for: model, at: record.timestamp) != nil else {
                 coverage.unpriced += max(0, record.tokens)
                 return false
             }

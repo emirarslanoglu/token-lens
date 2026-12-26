@@ -2,7 +2,7 @@
 
 # Token Lens
 
-See how many tokens you used today and over the past 30 days alongside your remaining quota. This independent macOS app based on [UsageNow v1.1.2](https://github.com/usagenow/usagenow/tree/v1.1.2) adds local Antigravity history and brings token totals to macOS widgets for Codex, Claude Code and Antigravity.
+See how many tokens you used today and over the past 30 days alongside your remaining quota. This independent macOS app based on [UsageNow v1.5.0](https://github.com/usagenow/usagenow/tree/v1.5.0) adds local Antigravity history and brings token totals to macOS widgets for Codex, Claude Code and Antigravity.
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Tests](#tests) · [License](#license-and-credits)
 
@@ -23,7 +23,7 @@ Select the **UsageNow** scheme and **My Mac**, then press **⌘R**. Enable your 
 
 For the desktop widget, copy `upstream/Config/Local.xcconfig.example` to `upstream/Config/Local.xcconfig` and configure your signing team and identity before building. The app and widget need a shared App Group. The default ad-hoc build is enough to explore the menu bar.
 
-The script downloads [one pinned revision](https://github.com/usagenow/usagenow/commit/d0bfdb2a04c6d417d8febe94207232a78d48bfa9), checks its commit ID, applies [the patch](changes.patch) and copies [new Swift files, tests and notices](additions/) into the checkout. The [branding scripts](branding/) replace the upstream artwork and generate the app icon locally. Updates from the upstream app are disabled. It stops if `upstream/` already exists.
+The script downloads [one pinned revision](https://github.com/usagenow/usagenow/commit/11d86e76a989d9b9e91e57a6f887fbe2586ef41b), checks its commit ID and runs the [branding scripts](branding/), which replace the upstream artwork and generate the app icon locally. It then copies [new Swift files, tests and notices](additions/) into the checkout and applies [the patch](changes.patch). Updates from the upstream app are disabled. It stops if `upstream/` already exists.
 
 ## All Time
 
@@ -46,7 +46,7 @@ Use **Refresh** to rescan. Deleted logs cannot supply request details. The regul
 | Cost estimates | Model aliases, cache pricing and long-context thresholds feed into API-equivalent estimates. Subscription charges and quota resets are separate. |
 | Refresh | The menu bar spinner animates only during refresh. Widget recovery handles registration after upgrades. |
 
-The history reader works independently of live quota checks. Missing local records can leave gaps in the totals. Provider connections may still use the network as described in the [upstream guide](https://github.com/usagenow/usagenow/blob/v1.1.2/docs/provider-connections.md).
+The history reader works independently of live quota checks. Missing local records can leave gaps in the totals. Provider connections may still use the network as described in the [upstream guide](https://github.com/usagenow/usagenow/blob/v1.5.0/docs/provider-connections.md).
 
 ## Tests
 
@@ -70,4 +70,4 @@ Source changes are distributed under the [MIT License](LICENSE). The base applic
 
 Setup builds a local decoder from [Zstandard 1.5.7](https://github.com/facebook/zstd/tree/f8745da6ff1ad1e7bab384bd1f9d742439278e99) and bundles its [BSD license](https://github.com/facebook/zstd/blob/v1.5.7/LICENSE).
 
-Token Lens is independent of UsageNow and the providers listed above. UsageNow retains its [name, logo, icon and brand assets](https://github.com/usagenow/usagenow/blob/v1.1.2/CONTRIBUTING.md#brand-assets). Those assets are excluded from this repository and its license.
+Token Lens is independent of UsageNow and the providers listed above. UsageNow retains its [name, logo, icon and brand assets](https://github.com/usagenow/usagenow/blob/v1.5.0/CONTRIBUTING.md#brand-assets). Those assets are excluded from this repository and its license.
