@@ -1,8 +1,416 @@
 diff --git a/Shared/Resources/Localizable.xcstrings b/Shared/Resources/Localizable.xcstrings
-index 1a0b3e908a45ec8fd42738b945ccea9c59690136..ded0e4da160746d062a791b7e7df52aeb019bb94 100644
+index 1a0b3e908a45ec8fd42738b945ccea9c59690136..ae98366b9ebd66591e85ff55069ef0549d11b8a5 100644
 --- a/Shared/Resources/Localizable.xcstrings
 +++ b/Shared/Resources/Localizable.xcstrings
-@@ -38607,6 +38607,310 @@
+@@ -917,6 +917,82 @@
+         }
+       }
+     },
++    "Outside projects": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Ohne Projekt"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Fuera de proyectos"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Hors projet"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "מחוץ לפרויקטים"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "プロジェクト外"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Жобадан тыс"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "프로젝트 외"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Buiten projecten"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Fora de projetos"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Вне проектов"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Proje dışı"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Loyihadan tashqari"
++          }
++        }
++      }
++    },
+     "Previous 7 days": {
+       "localizations": {
+         "de": {
+@@ -1069,6 +1145,82 @@
+         }
+       }
+     },
++    "Projects": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Projekte"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Proyectos"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Projets"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "פרויקטים"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "プロジェクト"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Жобалар"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "프로젝트"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Projecten"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Projetos"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Проекты"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Projeler"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Loyihalar"
++          }
++        }
++      }
++    },
+     "Refresh usage": {
+       "localizations": {
+         "de": {
+@@ -1525,6 +1677,158 @@
+         }
+       }
+     },
++    "Show all": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Alle anzeigen"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Mostrar todo"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Tout afficher"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "הצגת הכול"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "すべて表示"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Барлығын көрсету"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "모두 보기"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Toon alles"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Mostrar tudo"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Показать все"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Tümünü göster"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Hammasini ko‘rsatish"
++          }
++        }
++      }
++    },
++    "Show less": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Weniger anzeigen"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Mostrar menos"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Afficher moins"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "הצגת פחות"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "表示を減らす"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Азырақ көрсету"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "간단히 보기"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Toon minder"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Mostrar menos"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Показать меньше"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Daha az göster"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Kamroq ko‘rsatish"
++          }
++        }
++      }
++    },
+     "Switch account set": {
+       "localizations": {
+         "de": {
+@@ -28428,6 +28732,82 @@
+         }
+       }
+     },
++    "Work in general or temporary folders such as Desktop, and activity whose folder isn’t recorded.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Arbeit in allgemeinen oder temporären Ordnern wie dem Schreibtisch und Aktivität ohne aufgezeichneten Ordner."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Trabajo en carpetas generales o temporales, como el Escritorio, y actividad cuya carpeta no se registra."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Travail dans des dossiers généraux ou temporaires, comme le Bureau, et activité dont le dossier n’est pas enregistré."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "עבודה בתיקיות כלליות או זמניות, כמו שולחן העבודה, ופעילות שהתיקייה שלה לא נרשמה."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "デスクトップなどの一般的なフォルダや一時フォルダでの作業と、フォルダが記録されていないアクティビティ。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Жұмыс үстелі сияқты жалпы немесе уақытша қалталардағы жұмыс және қалтасы жазылмаған белсенділік."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "데스크탑 같은 일반 폴더나 임시 폴더에서의 작업과 폴더가 기록되지 않은 활동입니다."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Werk in algemene of tijdelijke mappen, zoals het bureaublad, en activiteit waarvan de map niet is vastgelegd."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Trabalho em pastas gerais ou temporárias, como a Mesa, e atividade cuja pasta não é registrada."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Работа в общих или временных папках, например на рабочем столе, и активность, папка которой не записана."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Masaüstü gibi genel ya da geçici klasörlerdeki işler ve klasörü kaydedilmemiş etkinlik."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Ish stoli kabi umumiy yoki vaqtinchalik jildlardagi ish va jildi yozilmagan faollik."
++          }
++        }
++      }
++    },
+     "You choose which providers to enable. Connect accounts later in Settings › Providers.": {
+       "localizations": {
+         "de": {
+@@ -38607,6 +38987,310 @@
            }
          }
        }
@@ -315,10 +723,10 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..ded0e4da160746d062a791b7e7df52ae
    "version": "1.0"
 diff --git a/UsageNow/Components/ActivityTotalView.swift b/UsageNow/Components/ActivityTotalView.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..4c5b09c72dc62e9020456c303bc62431beadf9cd
+index 0000000000000000000000000000000000000000..b5ce6f0b113aafc911da4e4c0836e98c3eb44297
 --- /dev/null
 +++ b/UsageNow/Components/ActivityTotalView.swift
-@@ -0,0 +1,107 @@
+@@ -0,0 +1,108 @@
 +import SwiftUI
 +
 +/// Everything used in a period: the token total, its estimated cost, and how
@@ -385,7 +793,8 @@ index 0000000000000000000000000000000000000000..4c5b09c72dc62e9020456c303bc62431
 +    }
 +}
 +
-+private struct ShareBar: View {
++/// One bar split by provider.
++struct ShareBar: View {
 +    let parts: [ActivityTotal.Part]
 +
 +    var body: some View {
@@ -426,6 +835,50 @@ index 0000000000000000000000000000000000000000..4c5b09c72dc62e9020456c303bc62431
 +        }
 +    }
 +}
+diff --git a/UsageNow/Domain/ActivityHistory.swift b/UsageNow/Domain/ActivityHistory.swift
+index 1642129f3a3ff754b8f250d5bb5f53ca481232a9..c724cf67ad55926120f90a9a902745c1cd025f29 100644
+--- a/UsageNow/Domain/ActivityHistory.swift
++++ b/UsageNow/Domain/ActivityHistory.swift
+@@ -87,8 +87,11 @@ struct ActivityHistory: Sendable, Equatable {
+         var estimatedCost: Decimal?
+         var isCostComplete = true
+         var credits: Decimal?
+-        /// Numeric model aggregates only; never sessions, project names or text.
++        /// Numeric model aggregates only; never sessions or text.
+         var models: [ModelActivity] = []
++        /// Tokens per session folder. Shown in Overview and nowhere else:
++        /// never exported, reported, or handed to the widget.
++        var folders: [FolderActivity] = []
+ 
+         var id: Date { start }
+     }
+@@ -136,6 +139,7 @@ extension ActivityHistory {
+         var reader = ActivityRecordReader(prices: prices)
+         var finder = DayFinder(period: period)
+         var byDay: [Date: ActivityTally] = [:]
++        var folders: [Date: [String?: FolderActivity]] = [:]
+         var all = ActivityTally()
+         for record in records where record.timestamp >= period.start {
+             let day = finder.dayStart(for: record.timestamp)
+@@ -143,6 +147,8 @@ extension ActivityHistory {
+             let reading = reader.read(record)
+             byDay[day, default: ActivityTally()].add(reading)
+             all.add(reading)
++            folders[day, default: [:]][record.folder, default: FolderActivity(folder: record.folder)]
++                .add(tokens: max(0, record.tokens), cost: reading.cost)
+         }
+         let days = period.chartDays(byDay.keys).map { start in
+             let summary = byDay[start]?.summary ?? ActivitySummary()
+@@ -153,7 +159,8 @@ extension ActivityHistory {
+                 isRequestCountKnown: summary.isRequestCountKnown,
+                 estimatedCost: summary.estimatedCost,
+                 isCostComplete: summary.isCostComplete,
+-                models: summary.models
++                models: summary.models,
++                folders: (folders[start] ?? [:]).values.sorted { ($0.folder ?? "") < ($1.folder ?? "") }
+             )
+         }
+         let total = all.summary
 diff --git a/UsageNow/Domain/ActivityTotal.swift b/UsageNow/Domain/ActivityTotal.swift
 new file mode 100644
 index 0000000000000000000000000000000000000000..4bfdc6b6e997b09b786075b186ce18c482d4135f
@@ -475,10 +928,10 @@ index 0000000000000000000000000000000000000000..4bfdc6b6e997b09b786075b186ce18c4
 +    }
 +}
 diff --git a/UsageNow/Domain/CodexArchive.swift b/UsageNow/Domain/CodexArchive.swift
-index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..30bf2e747baf74a79e283a4d6b0017cc0de5fc23 100644
+index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..d7448c149c23b7261e4bfee06bd760be5e2462a9 100644
 --- a/UsageNow/Domain/CodexArchive.swift
 +++ b/UsageNow/Domain/CodexArchive.swift
-@@ -17,6 +17,8 @@ struct CodexCoverage: Sendable, Equatable {
+@@ -17,8 +17,12 @@ struct CodexCoverage: Sendable, Equatable {
      var inferredTokens: Int64 = 0
      var unpriced: Int64 = 0
      var skipped = 0
@@ -486,8 +939,20 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..30bf2e747baf74a79e283a4d6b0017cc
 +    var isIndexUnreadable = false
      var started: [Date: Int64] = [:]
      var models: [ModelActivity] = []
++    /// Tokens per session folder, estimated ones included.
++    var folders: [FolderActivity] = []
  }
-@@ -67,21 +69,31 @@ enum CodexArchive {
+ 
+ enum CodexArchive {
+@@ -27,6 +31,7 @@ enum CodexArchive {
+         let date: Date
+         let model: String
+         let tokens: Int64
++        var folder: String? = nil
+     }
+ 
+     static func read(_ file: URL) throws -> [ActivityRecord] {
+@@ -67,21 +72,32 @@ enum CodexArchive {
                  }
              }
          }
@@ -509,22 +974,233 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..30bf2e747baf74a79e283a4d6b0017cc
  
 -    private static func threads(_ home: URL, now: Date) throws -> [Thread] {
 -        let db = try ReadOnlyDatabase(url: home.appending(path: "state_5.sqlite"))
-+    private static func threads(_ database: URL, now: Date) throws -> [Thread] {
-         let sql = """
-             SELECT id, created_at, model, tokens_used FROM threads
-             WHERE tokens_used > 0 AND created_at BETWEEN 1 AND ?
-             """
+-        let sql = """
+-            SELECT id, created_at, model, tokens_used FROM threads
+-            WHERE tokens_used > 0 AND created_at BETWEEN 1 AND ?
+-            """
 -        return try db.rows(sql, values: [.integer(Int64(now.timeIntervalSince1970))]) { row in
 -            Thread(id: row.text(0) ?? "", date: Date(timeIntervalSince1970: Double(row.integer(1) ?? 0)),
 -                   model: row.text(2) ?? "unknown", tokens: row.integer(3) ?? 0)
-+        return try ReadOnlyDatabase.read(database) { db in
-+            try db.rows(sql, values: [.integer(Int64(now.timeIntervalSince1970))]) { row in
++    private static func threads(_ database: URL, now: Date) throws -> [Thread] {
++        try ReadOnlyDatabase.read(database) { db in
++            let hasFolder = try !db.rows("SELECT 1 FROM pragma_table_info('threads') WHERE name = 'cwd'", bind: []) { _ in true }.isEmpty
++            let sql = """
++                SELECT id, created_at, model, tokens_used, \(hasFolder ? "cwd" : "NULL") FROM threads
++                WHERE tokens_used > 0 AND created_at BETWEEN 1 AND ?
++                """
++            return try db.rows(sql, values: [.integer(Int64(now.timeIntervalSince1970))]) { row in
 +                Thread(id: row.text(0) ?? "", date: Date(timeIntervalSince1970: Double(row.integer(1) ?? 0)),
-+                       model: row.text(2) ?? "unknown", tokens: row.integer(3) ?? 0)
++                       model: row.text(2) ?? "unknown", tokens: row.integer(3) ?? 0, folder: row.text(4))
 +            }
          }
      }
  
+@@ -98,6 +114,10 @@ enum CodexArchive {
+         }
+         var models = Dictionary(uniqueKeysWithValues: ActivitySummary(records: records, since: period.start, prices: prices)
+             .models.map { ($0.id, $0) })
++        var folders: [String?: FolderActivity] = [:]
++        for item in history.days.flatMap(\.folders) {
++            folders[item.folder, default: FolderActivity(folder: item.folder)].add(item)
++        }
+         var estimator = ModelPriceTable.Estimator(prices)
+         let samples = records.filter { record in
+             guard let split = record.breakdown, split.total > 0, let model = record.model,
+@@ -128,7 +148,11 @@ enum CodexArchive {
+             var model = models[thread.model] ?? ModelActivity(modelID: thread.model, totalTokens: 0, requests: 0)
+             model.totalTokens += n
+             model.isRequestCountKnown = false
+-            defer { models[thread.model] = model }
++            var estimated: Decimal?
++            defer {
++                models[thread.model] = model
++                folders[thread.folder, default: FolderActivity(folder: thread.folder)].add(tokens: n, cost: estimated)
++            }
+             guard let price = prices.price(for: thread.model, at: thread.date), !samples.isEmpty else {
+                 coverage.unpriced += n
+                 continue
+@@ -153,11 +177,13 @@ enum CodexArchive {
+             let output = r[2] + r[5] * price.longOutputMultiplier
+             let unit = input * price.input + cache * (price.cacheRead ?? price.input) + output * price.output
+             let estimate = Decimal(n) * unit / 1_000_000
++            estimated = estimate
+             coverage.inferred += estimate
+             coverage.inferredTokens += n
+             model.estimatedCost = (model.estimatedCost ?? 0) + estimate
+         }
+         coverage.models = Array(models.values).sortedByActivity()
++        coverage.folders = Array(folders.values)
+         history.coverage = coverage
+         if coverage.inferredTokens > 0 { history.estimatedCost = (coverage.detailed ?? 0) + coverage.inferred }
+         history.isCostComplete = coverage.unpriced == 0
+diff --git a/UsageNow/Domain/ProjectBreakdown.swift b/UsageNow/Domain/ProjectBreakdown.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..a75bc7243f86c37aa40d2b79b04930ffbeb41b72
+--- /dev/null
++++ b/UsageNow/Domain/ProjectBreakdown.swift
+@@ -0,0 +1,162 @@
++import Foundation
++
++/// What was used in one folder, as the tool recorded the folder.
++struct FolderActivity: Sendable, Equatable {
++    /// The folder the session ran in; `nil` when the tool records none.
++    var folder: String?
++    var tokens: Int64 = 0
++    var estimatedCost: Decimal?
++    /// False when some of the tokens couldn't be priced.
++    var isCostComplete = true
++
++    mutating func add(tokens: Int64, cost: Decimal?) {
++        self.tokens += tokens
++        if let cost { estimatedCost = (estimatedCost ?? 0) + cost }
++        if cost == nil, tokens > 0 { isCostComplete = false }
++    }
++
++    mutating func add(_ other: FolderActivity) {
++        tokens += other.tokens
++        if let cost = other.estimatedCost { estimatedCost = (estimatedCost ?? 0) + cost }
++        isCostComplete = isCostComplete && other.isCostComplete
++    }
++}
++
++/// Which project a folder belongs to. Works on the path alone: looking at the
++/// folder itself would make macOS ask for access to Desktop and Documents.
++enum ProjectFolder {
++    /// The project's folder, or `nil` for a folder that isn't a project: a
++    /// temporary one, or a general one such as Desktop.
++    static func root(of folder: String, home: String = NSHomeDirectory()) -> String? {
++        var parts = components(folder)
++        // Working copies of a project that Claude Code and others keep inside it.
++        if let index = parts.indices.dropLast().first(where: {
++            parts[$0] == ".worktrees" || (parts[$0] == ".claude" && parts[$0 + 1] == "worktrees")
++        }) { parts = Array(parts[..<index]) }
++        let homeParts = components(home)
++        guard !parts.isEmpty, !homeParts.starts(with: parts) else { return nil }
++        if ["tmp", "private/tmp", "var/folders", "private/var"].contains(where: { parts.starts(with: components($0)) }) { return nil }
++        // Codex gives a chat without a project a folder named after the day.
++        if parts.dropLast().contains(where: isDay) { return nil }
++        if parts.starts(with: homeParts) {
++            let inHome = Array(parts.dropFirst(homeParts.count))
++            if inHome.count == 1, ["Desktop", "Documents", "Downloads", "Developer"].contains(inHome[0]) { return nil }
++            // Where the Claude app keeps chats without a project.
++            if inHome.starts(with: ["Library", "Application Support"]) { return nil }
++        }
++        return "/" + parts.joined(separator: "/")
++    }
++
++    /// The name shown for a project's folder.
++    static func name(of root: String) -> String {
++        (components(root).last ?? root)
++            .replacingOccurrences(of: ":", with: "/") // As Finder shows it.
++            .trimmingCharacters(in: .whitespaces)
++            .precomposedStringWithCanonicalMapping
++    }
++
++    /// Equal for names that differ only in case or punctuation, as after a
++    /// rename from "My:App" to "my-app".
++    static func key(for name: String) -> String {
++        String(name.lowercased().map { $0.isLetter || $0.isNumber ? $0 : "-" })
++    }
++
++    /// The outermost of `roots` that holds `root`, so work started in a
++    /// project's subfolder counts for the project. A folder right in the home
++    /// folder often holds many projects, so it doesn't take those in.
++    static func outermost(_ root: String, among roots: Set<String>, home: String = NSHomeDirectory()) -> String {
++        let parts = components(root), homeParts = components(home)
++        let shortest = (parts.starts(with: homeParts) ? homeParts.count : 1) + 2
++        guard parts.count > shortest else { return root }
++        for count in shortest..<parts.count {
++            let parent = "/" + parts[..<count].joined(separator: "/")
++            if roots.contains(parent) { return parent }
++        }
++        return root
++    }
++
++    private static func components(_ path: String) -> [String] {
++        path.split(separator: "/").map(String.init)
++    }
++
++    private static func isDay(_ name: String) -> Bool {
++        name.wholeMatch(of: /\d{4}-\d{2}-\d{2}/) != nil
++    }
++}
++
++/// How a period's tokens split between projects.
++///
++/// Folders of the same name are one project, so a project that moved, was
++/// slightly renamed, or is open in several copies stays one row. The row names
++/// its folders.
++struct ProjectBreakdown: Equatable {
++    struct Project: Equatable, Identifiable {
++        /// `nil` for everything that belongs to no project.
++        var name: String?
++        var folders: [String] = []
++        var tokens: Int64 = 0
++        var cost: Decimal?
++        var isCostComplete = true
++        /// One per provider, largest first.
++        var parts: [ActivityTotal.Part] = []
++
++        var id: String { name.map { "project:" + $0 } ?? "none" }
++
++        fileprivate mutating func add(_ activity: FolderActivity, provider: ProviderID) {
++            tokens += activity.tokens
++            if let value = activity.estimatedCost { cost = (cost ?? 0) + value }
++            isCostComplete = isCostComplete && activity.isCostComplete
++            if let index = parts.firstIndex(where: { $0.provider == provider }) {
++                parts[index].tokens += activity.tokens
++            } else {
++                parts.append(.init(provider: provider, tokens: activity.tokens))
++            }
++        }
++    }
++
++    /// Largest first, with what belongs to no project last.
++    private(set) var projects: [Project] = []
++
++    var hasProjects: Bool { projects.contains { $0.name != nil } }
++
++    init(states: [ProviderState], period: OverviewPeriod, now: Date, calendar: Calendar = .autoupdatingCurrent,
++         home: String = NSHomeDirectory()) {
++        var activity: [(provider: ProviderID, root: String?, value: FolderActivity)] = []
++        for state in states where !state.isMasked {
++            guard let snapshot = state.snapshot, snapshot.status == .available else { continue }
++            let reading = OverviewReading(snapshot: snapshot, period: period, now: now, calendar: calendar)
++            guard let tokens = reading.tokens, tokens > 0 else { continue }
++            var folders: [String?: FolderActivity] = [:]
++            let recorded = period == .allTime ? snapshot.activity.history?.coverage?.folders : nil
++            for item in recorded ?? reading.days.flatMap(\.folders) {
++                folders[item.folder, default: FolderActivity(folder: item.folder)].add(item)
++            }
++            // Whatever has no folder still belongs in the list, so that it
++            // adds up to the total.
++            let missing = tokens - folders.values.reduce(0) { $0 + $1.tokens }
++            if missing > 0 { folders[nil, default: FolderActivity()].add(tokens: missing, cost: nil) }
++            for item in folders.values where item.tokens > 0 {
++                activity.append((state.provider, item.folder.flatMap { ProjectFolder.root(of: $0, home: home) }, item))
++            }
++        }
++        let roots = Set(activity.compactMap(\.root))
++        var byKey: [String?: (project: Project, folders: [String: Int64])] = [:]
++        for (provider, root, value) in activity {
++            let folder = root.map { ProjectFolder.outermost($0, among: roots, home: home) }
++            let key = folder.map { ProjectFolder.key(for: ProjectFolder.name(of: $0)) }
++            byKey[key, default: (Project(), [:])].project.add(value, provider: provider)
++            if let folder { byKey[key]?.folders[folder, default: 0] += value.tokens }
++        }
++        projects = byKey.values.map { project, folders in
++            var project = project
++            // The most used folder gives the name.
++            project.folders = folders.sorted { $0.value == $1.value ? $0.key < $1.key : $0.value > $1.value }.map(\.key)
++            project.name = project.folders.first.map(ProjectFolder.name)
++            project.parts.sort { $0.tokens == $1.tokens ? $0.provider < $1.provider : $0.tokens > $1.tokens }
++            return project
++        }.sorted {
++            if ($0.name == nil) != ($1.name == nil) { return $1.name == nil }
++            return $0.tokens == $1.tokens ? ($0.name ?? "") < ($1.name ?? "") : $0.tokens > $1.tokens
++        }
++    }
++}
 diff --git a/UsageNow/Features/MenuBar/ActivityHistoryView.swift b/UsageNow/Features/MenuBar/ActivityHistoryView.swift
 index e2920a3eb1bcdf195e70612152db7ac63b3dcadb..43a3dab1710daa7d1aa67a667d4a255cc7ade671 100644
 --- a/UsageNow/Features/MenuBar/ActivityHistoryView.swift
@@ -697,7 +1373,7 @@ index ce04f81ebbed4318d7c61a7540654a8b58662213..01e1a2ec936bae97224bc3b3e35f8002
                      }
                      .help(Text("\(date) · \(detail)", comment: "Date and amount in the activity calendar"))
 diff --git a/UsageNow/Features/Overview/OverviewView.swift b/UsageNow/Features/Overview/OverviewView.swift
-index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..0280464efb0d7221a120119260d2d40fb8a77825 100644
+index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..5301a830afab513e5f5f5df79c60d27131476c2b 100644
 --- a/UsageNow/Features/Overview/OverviewView.swift
 +++ b/UsageNow/Features/Overview/OverviewView.swift
 @@ -5,7 +5,6 @@ struct OverviewView: View {
@@ -708,7 +1384,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..0280464efb0d7221a120119260d2d40f
      @State private var comparing = false
      @AppStorage("lens.overview.period") private var period: OverviewPeriod = .week
      @State private var manualSource: SourceKey?
-@@ -67,38 +66,20 @@ struct OverviewView: View {
+@@ -67,38 +66,26 @@ struct OverviewView: View {
          filteredStates.filter { (selectedSource == nil && linkedID == nil) || $0.id == selectedSource }
      }
  
@@ -749,6 +1425,12 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..0280464efb0d7221a120119260d2d40f
 +                ActivityTotalView(total: total, period: period)
 +                    .background(.background, in: RoundedRectangle(cornerRadius: 14))
 +                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(.quaternary))
++            }
++            let projects = ProjectBreakdown(states: shown, period: period, now: now)
++            if projects.hasProjects {
++                ProjectsView(breakdown: projects)
++                    .background(.background, in: RoundedRectangle(cornerRadius: 14))
++                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(.quaternary))
              }
 -            .monospacedDigit()
 -            .padding(16)
@@ -756,7 +1438,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..0280464efb0d7221a120119260d2d40f
          }
      }
  
-@@ -167,7 +148,7 @@ struct OverviewView: View {
+@@ -167,7 +154,7 @@ struct OverviewView: View {
                  ToolbarItem {
                      Picker("Period", selection: $period) {
                          ForEach(OverviewPeriod.allCases) { Text($0.title).tag($0) }
@@ -765,7 +1447,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..0280464efb0d7221a120119260d2d40f
                  }
              }
              ToolbarItem {
-@@ -227,7 +208,7 @@ struct OverviewView: View {
+@@ -227,7 +214,7 @@ struct OverviewView: View {
                  Text("Local activity recorded on this Mac. History may be incomplete.")
                      .foregroundStyle(.secondary)
              }
@@ -774,7 +1456,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..0280464efb0d7221a120119260d2d40f
              if linkedID != nil && linkedState == nil {
                  ContentUnavailableView("Selected account unavailable", systemImage: "person.crop.circle.badge.questionmark")
              } else if states.isEmpty {
-@@ -327,8 +308,7 @@ private struct OverviewAccountCard: View {
+@@ -327,8 +314,7 @@ private struct OverviewAccountCard: View {
          if period == .allTime, let history = snapshot.activity.history, let coverage = history.coverage {
              CodexCostDetails(history: history, coverage: coverage)
          } else if period == .allTime, let first = reading.days.first, let last = reading.days.last {
@@ -784,7 +1466,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..0280464efb0d7221a120119260d2d40f
                  .font(.subheadline).foregroundStyle(.secondary)
          }
          if let costs = snapshot.reportedCosts {
-@@ -345,12 +325,19 @@ private struct OverviewAccountCard: View {
+@@ -345,12 +331,19 @@ private struct OverviewAccountCard: View {
              if let metric = reading.metric, !reading.days.isEmpty {
                  Chart(reading.days) { day in
                      BarMark(x: .value("Day", day.start, unit: .day), y: .value(metricName(metric), value(day, metric: metric)))
@@ -808,7 +1490,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..0280464efb0d7221a120119260d2d40f
                  .chartXAxis { AxisMarks(values: .automatic(desiredCount: 5)) }
                  .frame(height: 110)
              }
-@@ -361,7 +348,7 @@ private struct OverviewAccountCard: View {
+@@ -361,7 +354,7 @@ private struct OverviewAccountCard: View {
          }
          if period != .allTime, let history = snapshot.activity.history, history.hasActivity {
              OverviewInsightsView(insights: OverviewInsights(history: history, reading: reading, period: period, now: now),
@@ -817,7 +1499,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..0280464efb0d7221a120119260d2d40f
          }
          if !reading.models.isEmpty {
              VStack(alignment: .leading, spacing: 8) {
-@@ -419,7 +406,7 @@ private struct OverviewAccountCard: View {
+@@ -419,7 +412,7 @@ private struct OverviewAccountCard: View {
          if let credits = reading.credits { metric("Credits", UsageFormatter.credits(credits, locale: locale)) }
          if let cost = reading.estimatedCost {
              let inferred = period == .allTime && (snapshot.activity.history?.coverage?.inferredTokens ?? 0) > 0
@@ -826,7 +1508,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..0280464efb0d7221a120119260d2d40f
          }
      }
  
-@@ -430,6 +417,15 @@ private struct OverviewAccountCard: View {
+@@ -430,6 +423,15 @@ private struct OverviewAccountCard: View {
          }
      }
  
@@ -842,11 +1524,102 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..0280464efb0d7221a120119260d2d40f
      private func metricName(_ metric: ActivityHistory.Metric) -> String {
          switch metric { case .tokens: String(localized: "Tokens"); case .credits: String(localized: "Credits"); case .requests: String(localized: "Requests") }
      }
+diff --git a/UsageNow/Features/Overview/ProjectsView.swift b/UsageNow/Features/Overview/ProjectsView.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..b14393d854ca15cf5596b3bff2b1f23d7057fc6e
+--- /dev/null
++++ b/UsageNow/Features/Overview/ProjectsView.swift
+@@ -0,0 +1,77 @@
++import SwiftUI
++
++/// Tokens per project over the selected period, split by provider.
++struct ProjectsView: View {
++    let breakdown: ProjectBreakdown
++    @State private var showsAll = false
++    @Environment(\.locale) private var locale
++
++    private static let limit = 8
++
++    private var shown: ArraySlice<ProjectBreakdown.Project> {
++        breakdown.projects.prefix(showsAll || breakdown.projects.count <= Self.limit + 1 ? .max : Self.limit)
++    }
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 12) {
++            Text("Projects").font(.headline)
++            Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 9) {
++                ForEach(shown) { row($0) }
++            }
++            if shown.count < breakdown.projects.count || showsAll {
++                Button { showsAll.toggle() } label: {
++                    Text(showsAll ? "Show less" : "Show all")
++                }
++                .buttonStyle(.link)
++            }
++        }
++        .frame(maxWidth: .infinity, alignment: .leading)
++        .padding(20)
++    }
++
++    private func row(_ project: ProjectBreakdown.Project) -> some View {
++        GridRow {
++            name(of: project)
++                .lineLimit(1).truncationMode(.middle)
++                .frame(minWidth: 120, maxWidth: 240, alignment: .leading)
++            GeometryReader { geometry in
++                ShareBar(parts: project.parts)
++                    .frame(width: max(CGFloat(project.parts.count) * 5, geometry.size.width * share(of: project)))
++            }
++            .frame(minWidth: 60).frame(height: 8)
++            .accessibilityHidden(true)
++            Text(verbatim: UsageFormatter.tokens(project.tokens, locale: locale))
++                .monospacedDigit().gridColumnAlignment(.trailing)
++                .help(split(of: project))
++            Text(verbatim: cost(of: project))
++                .monospacedDigit().foregroundStyle(.secondary).gridColumnAlignment(.trailing)
++        }
++        .font(.callout)
++        .accessibilityElement(children: .combine)
++    }
++
++    @ViewBuilder private func name(of project: ProjectBreakdown.Project) -> some View {
++        if let name = project.name {
++            Text(verbatim: name)
++                .help(Text(verbatim: project.folders.map { ($0 as NSString).abbreviatingWithTildeInPath }.joined(separator: "\n")))
++        } else {
++            Text("Outside projects").foregroundStyle(.secondary)
++                .help(Text("Work in general or temporary folders such as Desktop, and activity whose folder isn’t recorded."))
++        }
++    }
++
++    /// Compared with the largest row, so the bars can be read against each other.
++    private func share(of project: ProjectBreakdown.Project) -> CGFloat {
++        CGFloat(Double(project.tokens) / Double(max(1, breakdown.projects.map(\.tokens).max() ?? 1)))
++    }
++
++    private func split(of project: ProjectBreakdown.Project) -> Text {
++        Text(verbatim: project.parts.map { "\($0.provider.displayName): \(UsageFormatter.tokens($0.tokens, locale: locale))" }
++            .joined(separator: "\n"))
++    }
++
++    private func cost(of project: ProjectBreakdown.Project) -> String {
++        guard let cost = project.cost else { return "—" }
++        return (project.isCostComplete ? "≈ " : "≥ ") + UsageFormatter.money(cost, locale: locale)
++    }
++}
 diff --git a/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift b/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift
-index 992735940dad0b7838442873e8ed009f92f4990b..713a692303d06ed4c0f32a772f62f0a89dcf1623 100644
+index 992735940dad0b7838442873e8ed009f92f4990b..89fd2a42d2fb6cb8abd3f59e9575b9fc5afafc5c 100644
 --- a/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift
 +++ b/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift
-@@ -69,26 +69,7 @@ actor AntigravityActivityReader {
+@@ -12,6 +12,7 @@ actor AntigravityActivityReader {
+         var date: Date
+         var dateRank: Int
+         var split: TokenBreakdown
++        var folder: String?
+     }
+     private struct Scan {
+         var rows: [Observation] = []
+@@ -69,26 +70,7 @@ actor AntigravityActivityReader {
      }
  
      private static func read(_ file: URL) throws -> Scan {
@@ -874,6 +1647,281 @@ index 992735940dad0b7838442873e8ed009f92f4990b..713a692303d06ed4c0f32a772f62f0a8
      }
  
      private static func decode(_ file: URL, using db: ReadOnlyDatabase) throws -> Scan {
+@@ -97,10 +79,14 @@ actor AntigravityActivityReader {
+         let hasSteps = try db.hasTable("steps")
+         guard hasGenerations || hasSteps else { return Scan() }
+         var trajectory: Date?
++        var folder: String?
+         if try db.hasTable("trajectory_metadata_blob") {
+-            trajectory = try db.rows("SELECT data FROM trajectory_metadata_blob", bind: []) {
+-                try AntigravityUsageMetadata.trajectoryDate($0.data(0))
+-            }.compactMap { $0 }.first
++            let metadata = try db.rows("SELECT data FROM trajectory_metadata_blob", bind: []) { row in
++                let data = row.data(0)
++                return (date: try AntigravityUsageMetadata.trajectoryDate(data), folder: AntigravityUsageMetadata.workspace(data))
++            }
++            trajectory = metadata.compactMap(\.date).first
++            folder = metadata.compactMap(\.folder).first
+         }
+         let fallback = FileStamp.of(file)?.modified ?? .distantPast
+         func entries(_ query: String, step: Bool) throws -> [(Int64, AntigravityUsageMetadata)] {
+@@ -125,7 +111,7 @@ actor AntigravityActivityReader {
+                         ?? (kind == "step" && (other?.modelID == id || id == 0) ? other?.model : nil)
+                     scan.rows.append(Observation(ids: usage.ids, key: usage.ids.isEmpty ? "\(file.path):\(kind):\(idx):\(offset)" : "",
+                         modelID: id, model: model, date: entry.date ?? trajectory ?? fallback,
+-                        dateRank: entry.date != nil ? 2 : (trajectory != nil ? 1 : 0), split: usage.tokens))
++                        dateRank: entry.date != nil ? 2 : (trajectory != nil ? 1 : 0), split: usage.tokens, folder: folder))
+                 }
+             }
+         }
+@@ -162,13 +148,15 @@ actor AntigravityActivityReader {
+             let rank = concrete != nil ? 4 : (learned != nil ? 3 : (mapped != nil ? 2 : (row.model == nil ? 0 : 1)))
+             guard var merged = groups[group], let before = merged.record.breakdown else {
+                 groups[group] = (ActivityRecord(key: row.ids.first ?? row.key, timestamp: row.date,
+-                                                tokens: row.split.total, model: model, breakdown: row.split), rank, row.dateRank)
++                                                tokens: row.split.total, model: model, breakdown: row.split,
++                                                folder: row.folder), rank, row.dateRank)
+                 continue
+             }
+             let split = TokenBreakdown(input: max(before.input, row.split.input), output: max(before.output, row.split.output),
+                                        cacheWrite: max(before.cacheWrite, row.split.cacheWrite), cacheRead: max(before.cacheRead, row.split.cacheRead))
+             merged.record.breakdown = split
+             merged.record.tokens = split.total
++            merged.record.folder = merged.record.folder ?? row.folder
+             if rank > merged.modelRank { merged.record.model = model; merged.modelRank = rank }
+             if row.dateRank > merged.dateRank || (row.dateRank == merged.dateRank && row.date < merged.record.timestamp) {
+                 merged.record.timestamp = row.date
+diff --git a/UsageNow/Providers/Antigravity/AntigravityUsageMetadata.swift b/UsageNow/Providers/Antigravity/AntigravityUsageMetadata.swift
+index f5958092a1ca146b8c52adf87020b0bf414a6d0e..56eee421888bd647ca226453cad2a63fd64bd467 100644
+--- a/UsageNow/Providers/Antigravity/AntigravityUsageMetadata.swift
++++ b/UsageNow/Providers/Antigravity/AntigravityUsageMetadata.swift
+@@ -72,6 +72,12 @@ struct AntigravityUsageMetadata {
+ 
+     static func trajectoryDate(_ data: Data?) throws -> Date? { try Message(data).child(2).date }
+ 
++    /// The first folder open in the conversation's workspace.
++    static func workspace(_ data: Data?) -> String? {
++        guard let text = try? Message(data).child(1).string(1), let url = URL(string: text), url.isFileURL else { return nil }
++        return url.path(percentEncoded: false)
++    }
++
+     init(data: Data, step: Bool) throws {
+         let root = try Message(data)
+         let entry = step ? root : try root.child(1)
+diff --git a/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift b/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
+index c38598d0e5b52cf1689015c20b89147bd309ec76..1bbf36567c2906567a2c81a88d36bf276c14b603 100644
+--- a/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
++++ b/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
+@@ -4,7 +4,7 @@ import Foundation
+ /// (`~/.claude/projects/**/*.jsonl`).
+ ///
+ /// Only timestamps, request and message identifiers, model identifiers,
+-/// and token counts are decoded. Prompts, assistant text, tool inputs, and
++/// token counts, and the session's folder are decoded. Prompts, assistant text, tool inputs, and
+ /// file contents are never decoded or kept.
+ ///
+ /// Claude Code writes one line per content block of a response, repeating
+@@ -35,12 +35,13 @@ struct ClaudeSessionReader: Sendable {
+         var hits: [String: ClaudeLimitHit] = [:]
+         for file in files {
+             let key = file.url.lastPathComponent
++            let directories = file.url.deletingLastPathComponent().pathComponents
+             do {
+                 let state = try await cache.state(
+                     for: file,
+                     initial: { ClaudeSessionFileState() },
+                     prune: { $0.records.discard(before: since) },
+-                    fold: { line, state in ClaudeSessionParser.fold(line, into: &state, fileKey: key, since: since) }
++                    fold: { line, state in ClaudeSessionParser.fold(line, into: &state, fileKey: key, directories: directories, since: since) }
+                 )
+                 batches.append(state.records)
+                 for hit in state.limitHits.values where hit.observedAt >= (hits[hit.window.id]?.observedAt ?? .distantPast) {
+@@ -67,6 +68,39 @@ struct ClaudeSessionReader: Sendable {
+ struct ClaudeSessionFileState: Sendable {
+     var records: [ActivityRecord] = []
+     var limitHits: [String: ClaudeLimitHit] = [:]
++    /// The folder the session was started in.
++    var folder: String?
++    /// Whether `folder` is the one the file is stored under.
++    var isFolderConfirmed = false
++
++    /// A session can move on to another folder with `cd`. Claude Code stores
++    /// it under the one it started in, so that one is preferred.
++    mutating func observe(folder path: String?, directories: [String]) {
++        guard !isFolderConfirmed, let path, !path.isEmpty else { return }
++        var candidate = path
++        while candidate.count > 1 {
++            if directories.contains(Self.directoryName(for: candidate)) {
++                isFolderConfirmed = true
++                if folder != candidate {
++                    folder = candidate
++                    for index in records.indices { records[index].folder = candidate }
++                }
++                return
++            }
++            candidate = (candidate as NSString).deletingLastPathComponent
++        }
++        folder = folder ?? path
++    }
++
++    /// How Claude Code names the directory for a folder's sessions.
++    static func directoryName(for path: String) -> String {
++        String(decoding: path.utf16.map { unit in
++            switch unit {
++            case 0x30...0x39, 0x41...0x5A, 0x61...0x7A: unit
++            default: 0x2D
++            }
++        }, as: UTF16.self)
++    }
+ }
+ 
+ /// A limit Claude Code reported reaching, from the notice it records when it
+@@ -87,7 +121,8 @@ enum ClaudeSessionParser {
+ 
+     private static let quotaLimitsMarker = Data(#""quotaLimits""#.utf8)
+ 
+-    static func fold(_ line: Data, into state: inout ClaudeSessionFileState, fileKey: String, since: Date) {
++    static func fold(_ line: Data, into state: inout ClaudeSessionFileState, fileKey: String,
++                     directories: [String] = [], since: Date) {
+         if line.contains(quotaLimitsMarker) {
+             foldLimitHit(line, into: &state)
+         }
+@@ -106,12 +141,14 @@ enum ClaudeSessionParser {
+         // The copies written per content block follow each other. Only the
+         // first is ever counted, so the others aren't worth keeping.
+         guard state.records.last?.key != key else { return }
++        state.observe(folder: record.cwd, directories: directories)
+         state.records.append(ActivityRecord(
+             key: key,
+             timestamp: timestamp,
+             tokens: usage.totalTokens,
+             model: state.records.sharing(model),
+-            breakdown: usage.breakdown
++            breakdown: usage.breakdown,
++            folder: state.folder
+         ))
+     }
+ }
+@@ -187,5 +224,6 @@ private struct ClaudeSessionLine: Decodable {
+     var type: String?
+     var timestamp: String?
+     var requestId: String?
++    var cwd: String?
+     var message: Message?
+ }
+diff --git a/UsageNow/Providers/Codex/CodexSessionReader.swift b/UsageNow/Providers/Codex/CodexSessionReader.swift
+index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..4689eafdd0a28ed3765c00312f39972315534ffa 100644
+--- a/UsageNow/Providers/Codex/CodexSessionReader.swift
++++ b/UsageNow/Providers/Codex/CodexSessionReader.swift
+@@ -3,7 +3,8 @@ import Foundation
+ /// Reads local activity and the latest recorded rate limits from
+ /// Codex session files (`sessions/**/rollout-*.jsonl`).
+ ///
+-/// Only token counts, model identifiers, and rate-limit fields are decoded.
++/// Only token counts, model identifiers, rate-limit fields, and the session's
++/// folder are decoded.
+ /// Lines holding conversation content are skipped without being decoded,
+ /// and nothing read here is stored beyond in-memory aggregates.
+ struct CodexSessionReader: Sendable {
+@@ -88,6 +89,8 @@ struct CodexSessionFileState: Sendable {
+     var lastLegacyTotal: Int64?
+     var latestModel: (model: String, date: Date)?
+     var latestRateLimits: CodexRateLimitSnapshot?
++    /// The folder the session was started in.
++    var folder: String?
+ 
+     /// Prefers per-response records; falls back to legacy events only for
+     /// files that have none, so a response is never counted twice.
+@@ -103,6 +106,7 @@ struct CodexSessionFileState: Sendable {
+ 
+ enum CodexSessionParser {
+     private static let tokenMarker = Data(#""token_"#.utf8)
++    private static let sessionMarker = Data(#""type":"session_meta""#.utf8)
+     private static let turnContextMarker = Data(#""turn_context""#.utf8)
+     private static let decoder = JSONDecoder()
+     /// Conversation content and compacted history — most of a session file's
+@@ -117,6 +121,13 @@ enum CodexSessionParser {
+         // Cheap filters: only a few record types are relevant.
+         let head = line.prefix(headLength)
+         guard !contentTypes.contains(where: { head.contains($0) }) else { return }
++        if head.contains(sessionMarker) {
++            // A forked session repeats its parent's after its own.
++            if state.folder == nil {
++                state.folder = (try? decoder.decode(CodexSessionMeta.self, from: line))?.payload?.cwd
++            }
++            return
++        }
+         guard line.contains(tokenMarker) || line.contains(turnContextMarker) else { return }
+         guard let record = try? decoder.decode(CodexSessionLine.self, from: line),
+               let timestamp = SessionTimestamp.parse(record.timestamp) else { return }
+@@ -133,10 +144,12 @@ enum CodexSessionParser {
+                 timestamp: timestamp,
+                 tokens: total,
+                 model: state.usageRecords.sharing(payload?.model ?? state.latestModel?.model),
+-                breakdown: usage.breakdown
++                breakdown: usage.breakdown,
++                folder: state.folder
+             ))
+ 
+         case "turn_context":
++            if state.folder == nil { state.folder = payload?.cwd }
+             if let model = payload?.model, !model.isEmpty, timestamp >= (state.latestModel?.date ?? .distantPast) {
+                 state.latestModel = (model, timestamp)
+             }
+@@ -160,7 +173,8 @@ enum CodexSessionParser {
+                 timestamp: timestamp,
+                 tokens: last,
+                 model: state.latestModel?.model,
+-                breakdown: lastUsage.breakdown
++                breakdown: lastUsage.breakdown,
++                folder: state.folder
+             ))
+ 
+         default:
+@@ -169,6 +183,11 @@ enum CodexSessionParser {
+     }
+ }
+ 
++private struct CodexSessionMeta: Decodable {
++    struct Payload: Decodable { var cwd: String? }
++    var payload: Payload?
++}
++
+ /// The subset of a Codex session line Token Lens reads. Every field is
+ /// optional so schema changes degrade gracefully.
+ private struct CodexSessionLine: Decodable {
+@@ -177,6 +196,7 @@ private struct CodexSessionLine: Decodable {
+         var response_id: String?
+         var usage: TokenUsage?
+         var model: String?
++        var cwd: String?
+         var info: Info?
+         var rate_limits: CodexRecordedRateLimits?
+     }
+diff --git a/UsageNow/Providers/Shared/ActivityRecord.swift b/UsageNow/Providers/Shared/ActivityRecord.swift
+index 4aa5d6989470d97ab7281a9520cebc0277e41b8a..16bb967ca2a13056dd4a15ecb44f22a997604ca7 100644
+--- a/UsageNow/Providers/Shared/ActivityRecord.swift
++++ b/UsageNow/Providers/Shared/ActivityRecord.swift
+@@ -1,7 +1,8 @@
+ import Foundation
+ 
+-/// One model response observed in a local session file. Holds counts and
+-/// identifiers only — never prompt, response, or tool content.
++/// One model response observed in a local session file. Holds counts,
++/// identifiers and the session's folder — never prompt, response, or tool
++/// content.
+ struct ActivityRecord: Sendable, Equatable {
+     /// Identifies the response, so copies (resumed or forked sessions,
+     /// repeated streaming records) are counted once.
+@@ -21,6 +22,8 @@ struct ActivityRecord: Sendable, Equatable {
+     /// it records that (Cline, Grok Build). Used instead of an estimate from
+     /// the price table: it's the tool's own figure for the models it ran.
+     var cost: Decimal? = nil
++    /// The folder the session ran in, when the tool records it.
++    var folder: String? = nil
+ 
+     /// Everything billed as input: fresh tokens plus cache writes and reads.
+     var inputTokens: Int64? {
 diff --git a/UsageNow/Providers/Shared/ReadOnlyDatabase.swift b/UsageNow/Providers/Shared/ReadOnlyDatabase.swift
 index dd21306ff76ee72bdc37fbd2ba16f159558800f9..e76283f2d0970f1494057058bc4443c7c0ebbce7 100644
 --- a/UsageNow/Providers/Shared/ReadOnlyDatabase.swift
@@ -909,6 +1957,18 @@ index dd21306ff76ee72bdc37fbd2ba16f159558800f9..e76283f2d0970f1494057058bc4443c7
 +        }
 +    }
  }
+diff --git a/UsageNow/Services/PrivacyPresentation.swift b/UsageNow/Services/PrivacyPresentation.swift
+index 484b233f6b1c71a2cb217bd858c761be503a4f2f..7cb53eea28d5dfe18ff6b11f0c501171eb20c130 100644
+--- a/UsageNow/Services/PrivacyPresentation.swift
++++ b/UsageNow/Services/PrivacyPresentation.swift
+@@ -32,6 +32,7 @@ extension ProviderState {
+                 day.estimatedCost = nil
+                 day.credits = nil
+                 day.models = day.models.withoutCosts
++                day.folders = []
+                 return day
+             }
+             value.activity.history = history
 diff --git a/UsageNowTests/ActivityTotalTests.swift b/UsageNowTests/ActivityTotalTests.swift
 new file mode 100644
 index 0000000000000000000000000000000000000000..0bf9ddc94298070d6c30c709bc7bdf9400ccb349
@@ -1024,3 +2084,164 @@ index e96e09494dc943b1313cbeaab39ed1117e64c6b0..b3ae930355e79f94bbc4c8275be53286
 +        #expect(try load().coverage?.isIndexUnreadable == false, "Nothing to read isn't a failure")
 +    }
  }
+diff --git a/UsageNowTests/ProjectBreakdownTests.swift b/UsageNowTests/ProjectBreakdownTests.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..f179cff309d3976a351fd11c1fbf06be0a9df44a
+--- /dev/null
++++ b/UsageNowTests/ProjectBreakdownTests.swift
+@@ -0,0 +1,155 @@
++import Foundation
++import SQLite3
++import Testing
++@testable import UsageNow
++
++struct ProjectBreakdownTests {
++    private let now = TestDates.noon
++    private let home = "/Users/example"
++
++    private func state(_ provider: ProviderID, _ records: [(folder: String?, tokens: Int64, cost: Decimal?)]) -> ProviderState {
++        var snapshot = Fixtures.snapshot(provider, at: now)
++        snapshot.activity.history = ActivityHistory(records: records.enumerated().map { index, record in
++            ActivityRecord(key: "\(index)", timestamp: now, tokens: record.tokens, model: "unpriced-model",
++                           cost: record.cost, folder: record.folder)
++        }, period: ActivityPeriod(now: now, calendar: TestDates.utc))
++        return ProviderState(provider: provider, snapshot: snapshot)
++    }
++
++    private func breakdown(_ states: [ProviderState], _ period: OverviewPeriod = .today) -> ProjectBreakdown {
++        ProjectBreakdown(states: states, period: period, now: now, calendar: TestDates.utc, home: home)
++    }
++
++    @Test(arguments: [
++        ("/Users/example/Desktop/Thesis", "/Users/example/Desktop/Thesis"),
++        ("/Users/example/Desktop/Thesis/", "/Users/example/Desktop/Thesis"),
++        ("/Users/example/Code/app/.claude/worktrees/fix-1/src", "/Users/example/Code/app"),
++        ("/Users/example/Code/app/.worktrees/fix-1", "/Users/example/Code/app"),
++        ("/Users/example/.codex/worktrees/1a2b/app", "/Users/example/.codex/worktrees/1a2b/app"),
++        ("/Users/example/Library/Mobile Documents/notes", "/Users/example/Library/Mobile Documents/notes"),
++        ("/Volumes/Disk/app", "/Volumes/Disk/app"),
++        ("/Users/example", nil), ("/Users", nil), ("/", nil), ("", nil),
++        ("/Users/example/Desktop", nil),
++        ("/private/tmp/work/app", nil), ("/var/folders/ab/cd/T/app", nil),
++        ("/Users/example/Library/Application Support/Claude/scratch-workspaces/a/b", nil),
++        ("/Users/example/Documents/Codex/2026-09-11/a-chat", nil),
++    ] as [(String, String?)])
++    func findsTheProjectOfAFolder(folder: String, root: String?) {
++        #expect(ProjectFolder.root(of: folder, home: home) == root)
++    }
++
++    @Test func subfoldersJoinTheirProjectButHomeFoldersTakeNothingIn() {
++        let result = breakdown([state(.codex, [
++            ("/Users/example/Desktop/Thesis", 10, 1), ("/Users/example/Desktop/Thesis/data/run", 5, 1),
++            ("/Users/example/Code", 1, 1), ("/Users/example/Code/app", 7, 1), ("/Users/example/Desktop/Thesis 2", 2, 1),
++        ])])
++        #expect(result.projects.map(\.name) == ["Thesis", "app", "Thesis 2", "Code"])
++        #expect(result.projects.map(\.tokens) == [15, 7, 2, 1])
++    }
++
++    @Test func addsUpProvidersAndMovedFoldersToTheTotal() throws {
++        let states = [
++            state(.claudeCode, [("/Users/example/Desktop/app", 100, 2), ("/Users/example/Desktop", 400, 1),
++                                ("/Users/example/Code/app/.claude/worktrees/x", 50, 1)]),
++            state(.codex, [("/Users/example/Code/app", 300, nil), (nil, 20, 1)]),
++        ]
++        let result = breakdown(states)
++        let app = try #require(result.projects.first)
++        #expect(app.name == "app", "Comes before the larger row for no project")
++        #expect(app.tokens == 450)
++        #expect(app.cost == 3)
++        #expect(!app.isCostComplete)
++        #expect(app.parts == [.init(provider: .codex, tokens: 300), .init(provider: .claudeCode, tokens: 150)])
++        #expect(app.folders == ["/Users/example/Code/app", "/Users/example/Desktop/app"])
++        #expect(result.projects.last?.name == nil)
++        #expect(result.projects.last?.tokens == 420)
++        let total = ActivityTotal(states: states, period: .today, now: now, calendar: TestDates.utc)
++        #expect(result.projects.reduce(0) { $0 + $1.tokens } == total.tokens)
++    }
++
++    @Test func aRenamedProjectStaysOneRow() {
++        let result = breakdown([state(.claudeCode, [
++            ("/Users/example/Desktop/My:App", 10, 1), ("/Users/example/Code/my-app", 30, 1), ("/Users/example/Code/my-app-2", 5, 1),
++        ])])
++        #expect(result.projects.map(\.name) == ["my-app", "my-app-2"])
++        #expect(result.projects.first?.folders == ["/Users/example/Code/my-app", "/Users/example/Desktop/My:App"])
++        #expect(result.projects.first?.tokens == 40)
++        #expect(ProjectFolder.name(of: "/Users/example/Desktop/My:App ") == "My/App", "As Finder shows it")
++    }
++
++    @Test func privacyModeAndMissingFoldersShowNoProjects() {
++        let states = [state(.codex, [("/Users/example/Desktop/app", 100, 1)])]
++        let hidden = states.map { $0.presented(privacyMode: true, among: states) }
++        #expect(breakdown(hidden).projects.isEmpty)
++        #expect(hidden[0].snapshot?.activity.history?.days.allSatisfy(\.folders.isEmpty) == true)
++        #expect(!breakdown([state(.gemini, [(nil, 100, 1)])]).hasProjects)
++    }
++
++    // MARK: Readers
++
++    @Test func claudeUsesTheFolderTheSessionStartedIn() {
++        func line(_ id: String, _ folder: String) -> Data {
++            Data(ClaudeFixture.assistant(now, messageID: id, requestID: id)
++                .replacingOccurrences(of: "/tmp/example", with: folder).utf8)
++        }
++        let start = "/Users/example/Desktop/Ünal: app"
++        #expect(ClaudeSessionFileState.directoryName(for: start) == "-Users-example-Desktop--nal--app")
++        var state = ClaudeSessionFileState()
++        for (id, folder) in [("1", "/Users/example/Other"), ("2", start + "/src"), ("3", "/Users/example/Other")] {
++            ClaudeSessionParser.fold(line(id, folder), into: &state, fileKey: "s",
++                                     directories: ["projects", "-Users-example-Desktop--nal--app"], since: .distantPast)
++        }
++        #expect(state.records.map(\.folder) == [start, start, start])
++
++        var unknown = ClaudeSessionFileState()
++        ClaudeSessionParser.fold(line("1", "/Users/example/A"), into: &unknown, fileKey: "s", since: .distantPast)
++        ClaudeSessionParser.fold(line("2", "/Users/example/B"), into: &unknown, fileKey: "s", since: .distantPast)
++        #expect(unknown.records.map(\.folder) == ["/Users/example/A", "/Users/example/A"])
++    }
++
++    @Test func codexUsesTheSessionsOwnFolder() {
++        func meta(_ folder: String) -> String {
++            #"{"timestamp":"\#(TestDates.iso(now))","type":"session_meta","payload":{"id":"a","cwd":"\#(folder)","model":7,"base_instructions":{"text":"lorem"}}}"#
++        }
++        var state = CodexSessionFileState()
++        for line in [meta("/Users/example/app"), meta("/Users/example/parent"), CodexFixture.turnContext(now, model: "m"),
++                     CodexFixture.usageRecord(now, responseID: "r", total: 200)] {
++            CodexSessionParser.fold(Data(line.utf8), into: &state, fileKey: "s", since: .distantPast)
++        }
++        #expect(state.countedRecords.map(\.folder) == ["/Users/example/app"])
++
++        var older = CodexSessionFileState()
++        for line in [CodexFixture.turnContext(now, model: "m"), CodexFixture.tokenCount(now, cumulative: 9, last: 9)] {
++            CodexSessionParser.fold(Data(line.utf8), into: &older, fileKey: "s", since: .distantPast)
++        }
++        #expect(older.countedRecords.map(\.folder) == ["/tmp/example"])
++    }
++
++    @Test func codexIndexTokensKeepTheirFolder() throws {
++        let home = try TemporaryDirectory()
++        var handle: OpaquePointer?
++        try #require(sqlite3_open(home.url.appending(path: "state_5.sqlite").path, &handle) == SQLITE_OK)
++        defer { sqlite3_close(handle) }
++        try #require(sqlite3_exec(handle, """
++            CREATE TABLE threads(id TEXT, created_at INTEGER, model TEXT, tokens_used INTEGER, cwd TEXT);
++            INSERT INTO threads VALUES ('a', \(Int(now.timeIntervalSince1970) - 86400), 'test', 700, '/Users/example/Desktop/app');
++            """, nil, nil, nil) == SQLITE_OK)
++        let history = try CodexArchive.load(.discover(environment: ["CODEX_HOME": home.url.path]), period: .allTime(now: now), now: now)
++        #expect(history.coverage?.folders == [FolderActivity(folder: "/Users/example/Desktop/app", tokens: 700, isCostComplete: false)])
++        var snapshot = Fixtures.snapshot(.codex, at: now)
++        snapshot.activity.history = history
++        let result = breakdown([ProviderState(provider: .codex, snapshot: snapshot)], .allTime)
++        #expect(result.projects.map(\.name) == ["app"])
++        #expect(result.projects.first?.tokens == 700)
++    }
++
++    @Test func antigravityReadsTheFirstWorkspaceFolder() {
++        func block(_ key: UInt8, _ bytes: [UInt8]) -> [UInt8] { [key << 3 | 2, UInt8(bytes.count)] + bytes }
++        func workspace(_ uri: String) -> [UInt8] { block(1, block(1, Array(uri.utf8))) }
++        #expect(AntigravityUsageMetadata.workspace(Data(workspace("file:///Users/example/My%20app") + workspace("file:///b")))
++            == "/Users/example/My app")
++        #expect(AntigravityUsageMetadata.workspace(Data(workspace("https://example.com/a"))) == nil)
++        #expect(AntigravityUsageMetadata.workspace(Data([0xFF])) == nil)
++        #expect(AntigravityUsageMetadata.workspace(nil) == nil)
++    }
++}

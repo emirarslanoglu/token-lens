@@ -29,6 +29,12 @@ The script downloads [one pinned revision](https://github.com/usagenow/usagenow/
 
 Choose **All Time** in the menu bar popover or switch periods in **Overview**. The first scan reads dated activity retained on this Mac, including compressed Codex sessions. Select an account or provider to narrow the totals. Each card shows the first and last recorded days, activity chart, model breakdown and estimated cost when available. A ≥ sign means some usage could not be priced.
 
+### Projects
+
+**Overview** splits the tokens of Claude Code, Codex and Antigravity by the folder each session ran in. Working copies under `.claude/worktrees` and subfolders count for their project, and folders with the same name share a row. Hover over a name to see its folders. **Outside projects** holds work in general or temporary folders such as Desktop, and activity whose folder is not recorded.
+
+Folder names stay in memory. Privacy Mode hides the list, and it is left out of the CSV export, the widget and diagnostic reports.
+
 ### Codex pricing coverage
 
 Token Lens streams JSONL and Zstandard archives locally. It deduplicates responses and applies the bundled price schedule to each request, including cache reads and long-context pricing. The daily chart and request count cover readable logs.
