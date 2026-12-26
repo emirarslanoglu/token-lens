@@ -3540,6 +3540,22 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..4689eafdd0a28ed3765c00312f399723
          var info: Info?
          var rate_limits: CodexRecordedRateLimits?
      }
+diff --git a/UsageNow/Providers/OpenCode/OpenCodeActivityReader.swift b/UsageNow/Providers/OpenCode/OpenCodeActivityReader.swift
+index 8a6304e0add7341a2b7610be1de1d519a263b463..7c71a7b9a05fdbcdc1f83536b773bed51e27b649 100644
+--- a/UsageNow/Providers/OpenCode/OpenCodeActivityReader.swift
++++ b/UsageNow/Providers/OpenCode/OpenCodeActivityReader.swift
+@@ -31,7 +31,10 @@ struct OpenCodeActivityReader: Sendable {
+     ]
+ 
+     func activity(database: URL, period: ActivityPeriod) throws -> Result {
+-        let connection = try ReadOnlyDatabase(url: database)
++        try ReadOnlyDatabase.read(database) { try activity(in: $0, period: period) }
++    }
++
++    private func activity(in connection: ReadOnlyDatabase, period: ActivityPeriod) throws -> Result {
+         var records: [ActivityRecord] = []
+         for source in Self.sources where try connection.hasTable(source.table) {
+             records = try Self.records(from: source, in: connection, since: period.start)
 diff --git a/UsageNow/Providers/Shared/ActivityRecord.swift b/UsageNow/Providers/Shared/ActivityRecord.swift
 index 4aa5d6989470d97ab7281a9520cebc0277e41b8a..16bb967ca2a13056dd4a15ecb44f22a997604ca7 100644
 --- a/UsageNow/Providers/Shared/ActivityRecord.swift
@@ -3565,10 +3581,20 @@ index 4aa5d6989470d97ab7281a9520cebc0277e41b8a..16bb967ca2a13056dd4a15ecb44f22a9
      /// Everything billed as input: fresh tokens plus cache writes and reads.
      var inputTokens: Int64? {
 diff --git a/UsageNow/Providers/Shared/ReadOnlyDatabase.swift b/UsageNow/Providers/Shared/ReadOnlyDatabase.swift
-index dd21306ff76ee72bdc37fbd2ba16f159558800f9..e76283f2d0970f1494057058bc4443c7c0ebbce7 100644
+index dd21306ff76ee72bdc37fbd2ba16f159558800f9..d298a0aff072fdb3a1a08f2eace75a797710c34c 100644
 --- a/UsageNow/Providers/Shared/ReadOnlyDatabase.swift
 +++ b/UsageNow/Providers/Shared/ReadOnlyDatabase.swift
-@@ -99,4 +99,30 @@ final class ReadOnlyDatabase {
+@@ -4,7 +4,8 @@ import SQLite3
+ /// A read-only connection to another app's SQLite database. Never writes,
+ /// never migrates, and never creates a database that isn't there.
+ ///
+-/// Used for tools that keep their history in SQLite (Warp, OpenCode).
++/// Used for tools that keep their history in SQLite, through `read`, which
++/// also works while the tool is closed.
+ /// Queries select the columns they need by name, so text a tool stores
+ /// beside them — prompts, replies — is never read.
+ final class ReadOnlyDatabase {
+@@ -99,4 +100,30 @@ final class ReadOnlyDatabase {
      func hasTable(_ name: String) throws -> Bool {
          try !rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", bind: [name]) { _ in true }.isEmpty
      }
@@ -3599,6 +3625,38 @@ index dd21306ff76ee72bdc37fbd2ba16f159558800f9..e76283f2d0970f1494057058bc4443c7
 +        }
 +    }
  }
+diff --git a/UsageNow/Providers/Warp/WarpActivityReader.swift b/UsageNow/Providers/Warp/WarpActivityReader.swift
+index a83492a1ccf21b2cc09ab1c015099e92d482d013..1346b18c82847a3b8e6ebb4400ed98b9e6bc2bb9 100644
+--- a/UsageNow/Providers/Warp/WarpActivityReader.swift
++++ b/UsageNow/Providers/Warp/WarpActivityReader.swift
+@@ -32,7 +32,10 @@ struct WarpActivityReader: Sendable {
+     var databaseTimeZone: TimeZone = .gmt
+ 
+     func activity(database: URL, period: ActivityPeriod) throws -> Result {
+-        let connection = try ReadOnlyDatabase(url: database)
++        try ReadOnlyDatabase.read(database) { try activity(in: $0, period: period) }
++    }
++
++    private func activity(in connection: ReadOnlyDatabase, period: ActivityPeriod) throws -> Result {
+         let sinceText = WarpTimestamp.timestamp(period.today, in: databaseTimeZone)
+         let historyText = WarpTimestamp.timestamp(period.start, in: databaseTimeZone)
+ 
+diff --git a/UsageNow/Providers/Windsurf/WindsurfPlanReader.swift b/UsageNow/Providers/Windsurf/WindsurfPlanReader.swift
+index 1483ab052190711b7d46edc78df98cf13ea7a982..04ab3073ae0ea89f74119ce18e93822d752093d8 100644
+--- a/UsageNow/Providers/Windsurf/WindsurfPlanReader.swift
++++ b/UsageNow/Providers/Windsurf/WindsurfPlanReader.swift
+@@ -40,7 +40,10 @@ struct WindsurfPlanReader: Sendable {
+ 
+     /// The cached plan, or `nil` when Windsurf hasn't cached one.
+     func plan(database: URL) throws -> PlanInfo? {
+-        let connection = try ReadOnlyDatabase(url: database)
++        try ReadOnlyDatabase.read(database) { try plan(in: $0) }
++    }
++
++    private func plan(in connection: ReadOnlyDatabase) throws -> PlanInfo? {
+         guard try connection.hasTable("ItemTable") else { return nil }
+         let values = try connection.rows("SELECT value FROM ItemTable WHERE key = ? LIMIT 1", bind: [Self.key]) { row in
+             row.data(0)
 diff --git a/UsageNow/Services/LimitNotifier.swift b/UsageNow/Services/LimitNotifier.swift
 index e99fd98fda57b00b660c3f99e936ed6f95f5ed02..6a295f91eb2891d0accd130ab83d1b6c866cfb82 100644
 --- a/UsageNow/Services/LimitNotifier.swift
@@ -3759,6 +3817,34 @@ index e96e09494dc943b1313cbeaab39ed1117e64c6b0..b3ae930355e79f94bbc4c8275be53286
 +        #expect(try load().coverage?.isIndexUnreadable == false, "Nothing to read isn't a failure")
 +    }
  }
+diff --git a/UsageNowTests/OpenCodeProviderTests.swift b/UsageNowTests/OpenCodeProviderTests.swift
+index 9cdb1e613159d3a2d290167e1cb14aedb3adb7f5..84c8a7be4ec9afa3cbe7470a8fe1bbd75549cd3b 100644
+--- a/UsageNowTests/OpenCodeProviderTests.swift
++++ b/UsageNowTests/OpenCodeProviderTests.swift
+@@ -26,6 +26,8 @@ private final class OpenCodeFixtureDatabase {
+ 
+     deinit { sqlite3_close(handle) }
+ 
++    func close() throws { try closeAsItsToolWould(&handle, at: url) }
++
+     private static func tokens(input: Int, output: Int, reasoning: Int, read: Int, write: Int) -> String {
+         #"{"input":\#(input),"output":\#(output),"reasoning":\#(reasoning),"cache":{"read":\#(read),"write":\#(write)}}"#
+     }
+@@ -78,6 +80,14 @@ struct OpenCodeActivityReaderTests {
+     private let noon = TestDates.noon
+     private var period: ActivityPeriod { ActivityPeriod(now: noon, calendar: TestDates.utc) }
+ 
++    @Test func readsWhileOpenCodeIsClosed() throws {
++        let db = try OpenCodeFixtureDatabase()
++        try db.assistant("a1", at: noon, input: 500)
++        try db.close()
++        let result = try OpenCodeActivityReader().activity(database: db.url, period: period)
++        #expect(result.activity.tokens == 500)
++    }
++
+     @Test func readsTodaysAnswersAndTheirHistory() throws {
+         let db = try OpenCodeFixtureDatabase()
+         try db.user("u1", at: noon.addingTimeInterval(-120))
 diff --git a/UsageNowTests/ProjectBreakdownTests.swift b/UsageNowTests/ProjectBreakdownTests.swift
 new file mode 100644
 index 0000000000000000000000000000000000000000..f179cff309d3976a351fd11c1fbf06be0a9df44a
@@ -3920,6 +4006,55 @@ index 0000000000000000000000000000000000000000..f179cff309d3976a351fd11c1fbf06be
 +        #expect(AntigravityUsageMetadata.workspace(nil) == nil)
 +    }
 +}
+diff --git a/UsageNowTests/Support/ClosedDatabase.swift b/UsageNowTests/Support/ClosedDatabase.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..b0319e76ff71fe04a8a80824bdd2e48a8b61010d
+--- /dev/null
++++ b/UsageNowTests/Support/ClosedDatabase.swift
+@@ -0,0 +1,15 @@
++import Foundation
++import SQLite3
++import Testing
++@testable import UsageNow
++
++/// Leaves a database the way a tool in WAL mode does when it quits: folded
++/// into one file, without the two beside it.
++func closeAsItsToolWould(_ handle: inout OpaquePointer?, at url: URL) throws {
++    try #require(sqlite3_exec(handle, "PRAGMA journal_mode=WAL; PRAGMA wal_checkpoint(TRUNCATE)", nil, nil, nil) == SQLITE_OK)
++    try #require(sqlite3_close(handle) == SQLITE_OK)
++    handle = nil
++    // Apple's SQLite leaves these behind; the one a tool ships may not.
++    for suffix in ["-wal", "-shm"] { try? FileManager.default.removeItem(atPath: url.path + suffix) }
++    #expect(throws: ReadOnlyDatabase.Failure.query(SQLITE_CANTOPEN)) { _ = try ReadOnlyDatabase(url: url).hasTable("any") }
++}
+diff --git a/UsageNowTests/WarpProviderTests.swift b/UsageNowTests/WarpProviderTests.swift
+index 3fda51ebb698af60a7d50803ded2d805109bc755..f0ccba30772f199ea205db88de9baac780f0faca 100644
+--- a/UsageNowTests/WarpProviderTests.swift
++++ b/UsageNowTests/WarpProviderTests.swift
+@@ -24,6 +24,8 @@ private final class WarpFixtureDatabase {
+ 
+     deinit { sqlite3_close(handle) }
+ 
++    func close() throws { try closeAsItsToolWould(&handle, at: url) }
++
+     func query(_ conversation: String, at timestamp: String, status: String = #""Completed""#) throws {
+         try execute(
+             "INSERT INTO ai_queries (conversation_id, start_ts, input, output_status, model_id) VALUES (?, ?, ?, ?, 'auto')",
+@@ -55,6 +57,14 @@ struct WarpActivityReaderTests {
+     /// 2026-09-17 00:00 UTC.
+     private let midnight = Date(timeIntervalSince1970: 1_789_603_200)
+ 
++    @Test func readsWhileWarpIsClosed() throws {
++        let db = try WarpFixtureDatabase()
++        try db.query("c1", at: "2026-09-17 08:00:00.100000")
++        try db.close()
++        let result = try WarpActivityReader().activity(database: db.url, period: ActivityPeriod(now: midnight, calendar: TestDates.utc))
++        #expect(result.requests == 1)
++    }
++
+     @Test func countsTodaysAnsweredRequests() throws {
+         let db = try WarpFixtureDatabase()
+         try db.query("c1", at: "2026-09-16 23:59:59.900000")
 diff --git a/UsageNowTests/WeeklySummaryTests.swift b/UsageNowTests/WeeklySummaryTests.swift
 new file mode 100644
 index 0000000000000000000000000000000000000000..e2a033f5fbaeb08905936347e0f905cef95ceb42
@@ -4082,3 +4217,30 @@ index 0000000000000000000000000000000000000000..e2a033f5fbaeb08905936347e0f905ce
 +        #expect(again.sendsWeeklySummary)
 +    }
 +}
+diff --git a/UsageNowTests/WindsurfProviderTests.swift b/UsageNowTests/WindsurfProviderTests.swift
+index f46afa8f7cda450881404e92b286090dc994287f..96427fe2383c403327be6dd4bd089311f9ca3569 100644
+--- a/UsageNowTests/WindsurfProviderTests.swift
++++ b/UsageNowTests/WindsurfProviderTests.swift
+@@ -21,6 +21,8 @@ private final class WindsurfFixtureDatabase {
+ 
+     deinit { sqlite3_close(handle) }
+ 
++    func close() throws { try closeAsItsToolWould(&handle, at: url) }
++
+     func set(_ key: String, _ value: String) throws {
+         var statement: OpaquePointer?
+         guard sqlite3_prepare_v2(handle, "INSERT INTO ItemTable (key, value) VALUES (?, ?)", -1, &statement, nil) == SQLITE_OK else {
+@@ -53,6 +55,13 @@ struct WindsurfProviderTests {
+         )
+     }
+ 
++    @Test func readsWhileWindsurfIsClosed() throws {
++        let db = try WindsurfFixtureDatabase()
++        try db.set(WindsurfPlanReader.key, #"{"planName":"Pro"}"#)
++        try db.close()
++        #expect(try WindsurfPlanReader().plan(database: db.url)?.planName == "Pro")
++    }
++
+     @Test func readsDailyAndWeeklyQuotasLeft() async throws {
+         let db = try WindsurfFixtureDatabase()
+         try db.set("windsurfAuthStatus", #"{"apiKey":"secret"}"#)
