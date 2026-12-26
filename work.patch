@@ -1,0 +1,1026 @@
+diff --git a/Shared/Resources/Localizable.xcstrings b/Shared/Resources/Localizable.xcstrings
+index 1a0b3e908a45ec8fd42738b945ccea9c59690136..ded0e4da160746d062a791b7e7df52aeb019bb94 100644
+--- a/Shared/Resources/Localizable.xcstrings
++++ b/Shared/Resources/Localizable.xcstrings
+@@ -38607,6 +38607,310 @@
+           }
+         }
+       }
++    },
++    "All Time": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Gesamt"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Todo el tiempo"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Depuis le début"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "כל הזמנים"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "全期間"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Барлық уақыт"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "전체 기간"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Altijd"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Todo o período"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "За всё время"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Tüm zamanlar"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Butun davr"
++          }
++        }
++      }
++    },
++    "Reading local history": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lokaler Verlauf wird gelesen"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Leyendo el historial local"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lecture de l’historique local"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "קורא היסטוריה מקומית"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ローカル履歴を読み込み中"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Жергілікті тарих оқылуда"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "로컬 기록 읽는 중"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lokale geschiedenis lezen"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lendo o histórico local"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Чтение локальной истории"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Yerel geçmiş okunuyor"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Mahalliy tarix öqilmoqda"
++          }
++        }
++      }
++    },
++    "Reading local history · %@": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lokaler Verlauf wird gelesen · %@"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Leyendo el historial local · %@"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lecture de l’historique local · %@"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "קורא היסטוריה מקומית · %@"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ローカル履歴を読み込み中 · %@"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Жергілікті тарих оқылуда · %@"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "로컬 기록 읽는 중 · %@"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lokale geschiedenis lezen · %@"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lendo o histórico local · %@"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Чтение локальной истории · %@"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Yerel geçmiş okunuyor · %@"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Mahalliy tarix öqilmoqda · %@"
++          }
++        }
++      }
++    },
++    "Could not read local history · %@": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Lokaler Verlauf konnte nicht gelesen werden · %@"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "No se pudo leer el historial local · %@"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Impossible de lire l’historique local · %@"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "לא ניתן לקרוא את ההיסטוריה המקומית · %@"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ローカル履歴を読み込めませんでした · %@"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Жергілікті тарихты оқу мүмкін болмады · %@"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "로컬 기록을 읽을 수 없음 · %@"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Kan lokale geschiedenis niet lezen · %@"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Não foi possível ler o histórico local · %@"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Не удалось прочитать локальную историю · %@"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Yerel geçmiş okunamadı · %@"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Mahalliy tarixni öqib bölmadi · %@"
++          }
++        }
++      }
+     }
+   },
+   "version": "1.0"
+diff --git a/UsageNow/Components/ActivityTotalView.swift b/UsageNow/Components/ActivityTotalView.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..4c5b09c72dc62e9020456c303bc62431beadf9cd
+--- /dev/null
++++ b/UsageNow/Components/ActivityTotalView.swift
+@@ -0,0 +1,107 @@
++import SwiftUI
++
++/// Everything used in a period: the token total, its estimated cost, and how
++/// the tokens split between providers.
++struct ActivityTotalView: View {
++    let total: ActivityTotal
++    let period: OverviewPeriod
++    /// Smaller type and spacing, for the popover.
++    var compact = false
++    @Environment(\.locale) private var locale
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: compact ? 8 : 12) {
++            HStack(alignment: .bottom, spacing: 16) {
++                figure(Text(period.title), Text("\(UsageFormatter.tokens(total.tokens, locale: locale)) tokens",
++                                                comment: "e.g. 2.18B tokens"), alignment: .leading)
++                    .help(UsageFormatter.count(total.tokens, locale: locale))
++                Spacer(minLength: 0)
++                if let cost = total.cost {
++                    figure(Text("API price estimate"),
++                           Text(verbatim: prefix + UsageFormatter.money(cost, locale: locale)), alignment: .trailing)
++                }
++            }
++            if total.parts.count > 1 {
++                ShareBar(parts: total.parts).frame(height: compact ? 6 : 8)
++                    .accessibilityHidden(true)
++                legend
++            }
++        }
++        .frame(maxWidth: .infinity, alignment: .leading)
++        .padding(compact ? 13 : 20)
++    }
++
++    private var prefix: String { total.isInferred || total.isCostComplete ? "≈ " : "≥ " }
++
++    private func figure(_ title: Text, _ value: Text, alignment: HorizontalAlignment) -> some View {
++        VStack(alignment: alignment, spacing: compact ? 2 : 4) {
++            title.font(.caption).foregroundStyle(.secondary)
++            value.font(compact ? .title3.weight(.semibold) : .title.weight(.bold))
++                .monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
++        }
++        .accessibilityElement(children: .combine)
++    }
++
++    private var legend: some View {
++        ViewThatFits(in: .horizontal) {
++            HStack(spacing: compact ? 14 : 24) { legendEntries }
++            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .leading), count: 2),
++                      alignment: .leading, spacing: 4) { legendEntries }
++        }
++    }
++
++    private var legendEntries: some View {
++        ForEach(total.parts) { part in
++            HStack(spacing: 5) {
++                Circle().fill(part.provider.chartColor).frame(width: 7, height: 7).accessibilityHidden(true)
++                Text(verbatim: part.provider.displayName).foregroundStyle(.secondary)
++                Text(verbatim: UsageFormatter.tokens(part.tokens, locale: locale)).monospacedDigit()
++            }
++            .font(compact ? .caption : .callout)
++            .lineLimit(1)
++            .accessibilityElement(children: .combine)
++        }
++    }
++}
++
++private struct ShareBar: View {
++    let parts: [ActivityTotal.Part]
++
++    var body: some View {
++        GeometryReader { geometry in
++            let gap: CGFloat = 2
++            let minimum: CGFloat = 3
++            // A sliver keeps small shares visible; the rest is split by size.
++            let room = max(0, geometry.size.width - CGFloat(parts.count - 1) * gap - CGFloat(parts.count) * minimum)
++            let sum = max(1, parts.reduce(0) { $0 + Double($1.tokens) })
++            HStack(spacing: gap) {
++                ForEach(parts) { part in
++                    Rectangle().fill(part.provider.chartColor)
++                        .frame(width: minimum + room * CGFloat(Double(part.tokens) / sum))
++                }
++            }
++        }
++        .clipShape(Capsule())
++    }
++}
++
++extension ProviderID {
++    /// The color of this provider's activity in charts. Quota bars don't use
++    /// it: their color says how much of a limit is left.
++    var chartColor: Color {
++        switch self {
++        case .codex: .blue
++        case .claudeCode: .orange
++        case .antigravity: .teal
++        case .gemini: .indigo
++        case .opencode: .gray
++        case .qwen: .purple
++        case .cline: .pink
++        case .grok: .brown
++        case .kiro: .mint
++        case .qoder: .green
++        case .mistral: .yellow
++        default: .accentColor
++        }
++    }
++}
+diff --git a/UsageNow/Domain/ActivityTotal.swift b/UsageNow/Domain/ActivityTotal.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..4bfdc6b6e997b09b786075b186ce18c482d4135f
+--- /dev/null
++++ b/UsageNow/Domain/ActivityTotal.swift
+@@ -0,0 +1,42 @@
++import Foundation
++
++/// The tokens and estimated cost of several sources over one period.
++///
++/// Sources metered in credits or requests have no token count and are left out,
++/// so the total never mixes units.
++struct ActivityTotal: Equatable {
++    struct Part: Equatable, Identifiable {
++        let provider: ProviderID
++        var tokens: Int64
++        var id: ProviderID { provider }
++    }
++
++    /// One per provider, largest first. A provider's accounts are added up.
++    private(set) var parts: [Part] = []
++    private(set) var tokens: Int64 = 0
++    private(set) var cost: Decimal?
++    /// False when some of the tokens couldn't be priced.
++    private(set) var isCostComplete = true
++    /// Whether part of the cost was worked out from another request mix.
++    private(set) var isInferred = false
++    private(set) var sourceCount = 0
++
++    init(states: [ProviderState], period: OverviewPeriod, now: Date, calendar: Calendar = .autoupdatingCurrent) {
++        for state in states {
++            guard let snapshot = state.snapshot, snapshot.status == .available else { continue }
++            let reading = OverviewReading(snapshot: snapshot, period: period, now: now, calendar: calendar)
++            guard let tokens = reading.tokens, tokens > 0 else { continue }
++            sourceCount += 1
++            self.tokens += tokens
++            if let index = parts.firstIndex(where: { $0.provider == state.provider }) {
++                parts[index].tokens += tokens
++            } else {
++                parts.append(Part(provider: state.provider, tokens: tokens))
++            }
++            if let cost = reading.estimatedCost { self.cost = (self.cost ?? 0) + cost }
++            isCostComplete = isCostComplete && reading.isCostComplete && reading.estimatedCost != nil
++            if period == .allTime, (snapshot.activity.history?.coverage?.inferredTokens ?? 0) > 0 { isInferred = true }
++        }
++        parts.sort { $0.tokens == $1.tokens ? $0.provider < $1.provider : $0.tokens > $1.tokens }
++    }
++}
+diff --git a/UsageNow/Domain/CodexArchive.swift b/UsageNow/Domain/CodexArchive.swift
+index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..30bf2e747baf74a79e283a4d6b0017cc0de5fc23 100644
+--- a/UsageNow/Domain/CodexArchive.swift
++++ b/UsageNow/Domain/CodexArchive.swift
+@@ -17,6 +17,8 @@ struct CodexCoverage: Sendable, Equatable {
+     var inferredTokens: Int64 = 0
+     var unpriced: Int64 = 0
+     var skipped = 0
++    /// The index exists but couldn't be read, so older threads are missing.
++    var isIndexUnreadable = false
+     var started: [Date: Int64] = [:]
+     var models: [ModelActivity] = []
+ }
+@@ -67,21 +69,31 @@ enum CodexArchive {
+                 }
+             }
+         }
+-        let index = (try? threads(env.home, now: now)) ?? []
++        var index: [Thread] = []
++        var isIndexUnreadable = false
++        let database = env.home.appending(path: "state_5.sqlite")
++        if FileManager.default.fileExists(atPath: database.path) {
++            do { index = try threads(database, now: now) } catch { isIndexUnreadable = true }
++        }
+         var history = reconcile(records: records, counted: byThread, index: index, period: period)
+         history.coverage?.skipped = skipped
++        if isIndexUnreadable {
++            history.coverage?.isIndexUnreadable = true
++            history.isCostComplete = false
++        }
+         return history
+     }
+ 
+-    private static func threads(_ home: URL, now: Date) throws -> [Thread] {
+-        let db = try ReadOnlyDatabase(url: home.appending(path: "state_5.sqlite"))
++    private static func threads(_ database: URL, now: Date) throws -> [Thread] {
+         let sql = """
+             SELECT id, created_at, model, tokens_used FROM threads
+             WHERE tokens_used > 0 AND created_at BETWEEN 1 AND ?
+             """
+-        return try db.rows(sql, values: [.integer(Int64(now.timeIntervalSince1970))]) { row in
+-            Thread(id: row.text(0) ?? "", date: Date(timeIntervalSince1970: Double(row.integer(1) ?? 0)),
+-                   model: row.text(2) ?? "unknown", tokens: row.integer(3) ?? 0)
++        return try ReadOnlyDatabase.read(database) { db in
++            try db.rows(sql, values: [.integer(Int64(now.timeIntervalSince1970))]) { row in
++                Thread(id: row.text(0) ?? "", date: Date(timeIntervalSince1970: Double(row.integer(1) ?? 0)),
++                       model: row.text(2) ?? "unknown", tokens: row.integer(3) ?? 0)
++            }
+         }
+     }
+ 
+diff --git a/UsageNow/Features/MenuBar/ActivityHistoryView.swift b/UsageNow/Features/MenuBar/ActivityHistoryView.swift
+index e2920a3eb1bcdf195e70612152db7ac63b3dcadb..43a3dab1710daa7d1aa67a667d4a255cc7ade671 100644
+--- a/UsageNow/Features/MenuBar/ActivityHistoryView.swift
++++ b/UsageNow/Features/MenuBar/ActivityHistoryView.swift
+@@ -37,7 +37,7 @@ struct ActivityHistoryView: View {
+             )
+             .foregroundStyle(color(for: day, isEmpty: value == 0))
+             .cornerRadius(1.5)
+-            .accessibilityLabel(Text(day.start.formatted(.dateTime.month(.abbreviated).day())))
++            .accessibilityLabel(Text(day.start.formatted(.dateTime.month(.abbreviated).day().locale(AppLocale.current))))
+             .accessibilityValue(Text(verbatim: dayValues(day).joined(separator: ", ")))
+         }
+         .chartXAxis(.hidden)
+@@ -88,7 +88,7 @@ struct ActivityHistoryView: View {
+     private var caption: some View {
+         HStack(alignment: .firstTextBaseline, spacing: 6) {
+             if let day = hovered {
+-                Text(verbatim: day.start.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
++                Text(verbatim: day.start.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().locale(AppLocale.current)))
+                     .foregroundStyle(.secondary)
+                 Text(verbatim: dayValues(day).joined(separator: " · "))
+                     .monospacedDigit()
+diff --git a/UsageNow/Features/MenuBar/MenuBarContentView.swift b/UsageNow/Features/MenuBar/MenuBarContentView.swift
+index e6c3445dfe99fb5131cbf8e7aff4a2efbd4bb51d..17f48dc1ef26b98a5ad7492c41262cfec1ee83e2 100644
+--- a/UsageNow/Features/MenuBar/MenuBarContentView.swift
++++ b/UsageNow/Features/MenuBar/MenuBarContentView.swift
+@@ -100,6 +100,13 @@ struct MenuBarContentView: View {
+                             Button("Manage account sets") { showSettings(.providers) }
+                         }.padding(24)
+                     }
++                    let total = ActivityTotal(states: states.map { $0.presented(privacyMode: privacyMode, among: store.states) },
++                                              period: .today, now: now)
++                    if total.sourceCount > 1 {
++                        ActivityTotalView(total: total, period: .today, compact: true)
++                            .background(Palette.tileFill, in: RoundedRectangle(cornerRadius: 13))
++                            .overlay { RoundedRectangle(cornerRadius: 13).strokeBorder(Palette.tileStroke, lineWidth: 0.6) }
++                    }
+                     ForEach(states) { state in
+                         ProviderUsageView(state: state.presented(privacyMode: privacyMode, among: store.states),
+                                           now: now, serviceHealth: serviceHealth?.readings[state.provider],
+diff --git a/UsageNow/Features/MenuBar/ProviderUsageView.swift b/UsageNow/Features/MenuBar/ProviderUsageView.swift
+index 66e67027ac88cd891532d5e27eb5a719e376da72..46c327222a716a46d561eb7dac10e227c035e0e5 100644
+--- a/UsageNow/Features/MenuBar/ProviderUsageView.swift
++++ b/UsageNow/Features/MenuBar/ProviderUsageView.swift
+@@ -76,14 +76,6 @@ struct ProviderUsageView: View {
+         .padding(.vertical, 12)
+     }
+ 
+-    private var historyColor: Color {
+-        switch state.provider {
+-        case .claudeCode: .orange
+-        case .antigravity: .teal
+-        default: .accentColor
+-        }
+-    }
+-
+     private var snapshot: ProviderSnapshot? { state.snapshot }
+ 
+     @ViewBuilder
+@@ -123,7 +115,7 @@ struct ProviderUsageView: View {
+                 }
+                 ProviderActivityView(activity: snapshot.activity)
+                 if showsActivityHistory, let history = snapshot.activity.history {
+-                    ActivityHistoryView(history: history, accent: historyColor)
++                    ActivityHistoryView(history: history, accent: state.provider.chartColor)
+                 }
+                 ModelActivityView(models: snapshot.modelActivity)
+             case .notAuthenticated, .unavailable, .notInstalled:
+diff --git a/UsageNow/Features/Overview/CodexCostDetails.swift b/UsageNow/Features/Overview/CodexCostDetails.swift
+index ffdc544be0cb4308bfbfcc476a6907dd37ea7581..d2dbd48c94111875732f857c834a375516bb5566 100644
+--- a/UsageNow/Features/Overview/CodexCostDetails.swift
++++ b/UsageNow/Features/Overview/CodexCostDetails.swift
+@@ -9,26 +9,35 @@ struct CodexCostDetails: View {
+         locale.language.languageCode?.identifier == "tr" ? tr : en
+     }
+ 
++    private var dayStyle: Date.FormatStyle {
++        Date.FormatStyle(date: .abbreviated, time: .omitted, locale: locale)
++    }
++
+     var body: some View {
+         VStack(alignment: .leading, spacing: 8) {
+             if let since = history.indexedSince ?? history.days.first?.start {
+                 Text(verbatim: label("Oturumlar · ", "Threads · ") +
+-                     since.formatted(date: .abbreviated, time: .omitted) + " – " +
+-                     Date.now.formatted(date: .abbreviated, time: .omitted))
++                     since.formatted(dayStyle) + " – " +
++                     Date.now.formatted(dayStyle))
+                     .font(.subheadline.weight(.semibold))
+             }
+             if let amount = coverage.detailed {
+-                row(label("İstek kayıtlarından", "From request logs"), UsageFormatter.money(amount))
++                row(label("İstek kayıtlarından", "From request logs"), UsageFormatter.money(amount, locale: locale))
+             }
+             if coverage.inferredTokens > 0 {
+-                row(label("Eski oturum tahmini", "Estimated from thread totals"), "≈ " + UsageFormatter.money(coverage.inferred))
+-                Text(verbatim: UsageFormatter.tokens(coverage.inferredTokens) +
++                row(label("Eski oturum tahmini", "Estimated from thread totals"), "≈ " + UsageFormatter.money(coverage.inferred, locale: locale))
++                Text(verbatim: UsageFormatter.tokens(coverage.inferredTokens, locale: locale) +
+                      label(" token için giriş, önbellek ve çıkış oranları ayrıntılı isteklerden tahmin edildi.",
+                            " tokens priced using the input, cache and output mix of detailed requests."))
+                     .foregroundStyle(.secondary)
+             }
+             if coverage.unpriced > 0 {
+-                row(label("Fiyata dahil olmayan", "Excluded from cost"), UsageFormatter.tokens(coverage.unpriced) + " tokens")
++                row(label("Fiyata dahil olmayan", "Excluded from cost"), UsageFormatter.tokens(coverage.unpriced, locale: locale) + label(" token", " tokens"))
++            }
++            if coverage.isIndexUnreadable {
++                Text(verbatim: label("Codex oturum dizini okunamadı. Toplam eksik olabilir.",
++                                     "The Codex thread index couldn't be read. The total may be incomplete."))
++                    .foregroundStyle(.orange)
+             }
+             if coverage.skipped > 0 {
+                 Text(verbatim: label("Okunamayan dosya sayısı ", "Unreadable files ") + String(coverage.skipped))
+@@ -36,8 +45,8 @@ struct CodexCostDetails: View {
+             if !coverage.started.isEmpty {
+                 DisclosureGroup {
+                     ForEach(coverage.started.keys.sorted(), id: \.self) { date in
+-                        row(date.formatted(.dateTime.month(.wide).year()),
+-                            UsageFormatter.tokens(coverage.started[date] ?? 0))
++                        row(date.formatted(.dateTime.month(.wide).year().locale(locale)),
++                            UsageFormatter.tokens(coverage.started[date] ?? 0, locale: locale))
+                     }
+                     Text(verbatim: label("Oturumun tüm tokenları açıldığı aya yazılır. Aylık tüketim farklı olabilir.",
+                                          "Each thread's lifetime total is grouped by its start month. Actual monthly usage can differ."))
+@@ -48,7 +57,7 @@ struct CodexCostDetails: View {
+             }
+             if let first = history.days.first {
+                 Text(verbatim: label("Günlük grafik ve istek sayısının başlangıcı · ", "Daily chart and requests start on ") +
+-                    first.start.formatted(date: .abbreviated, time: .omitted))
++                    first.start.formatted(dayStyle))
+                     .foregroundStyle(.secondary)
+             }
+         }
+diff --git a/UsageNow/Features/Overview/OverviewInsightsView.swift b/UsageNow/Features/Overview/OverviewInsightsView.swift
+index ce04f81ebbed4318d7c61a7540654a8b58662213..01e1a2ec936bae97224bc3b3e35f80020a4dd99e 100644
+--- a/UsageNow/Features/Overview/OverviewInsightsView.swift
++++ b/UsageNow/Features/Overview/OverviewInsightsView.swift
+@@ -3,6 +3,7 @@ import SwiftUI
+ struct OverviewInsightsView: View {
+     let insights: OverviewInsights
+     let period: OverviewPeriod
++    var color: Color = .accentColor
+     @Environment(\.locale) private var locale
+ 
+     var body: some View {
+@@ -67,6 +68,11 @@ struct OverviewInsightsView: View {
+         }
+     }
+ 
++    /// White reads well on blue; the lighter provider colors need black.
++    private var strongText: Color {
++        [Color.accentColor, .blue, .indigo, .purple, .brown].contains(color) ? .white : .black
++    }
++
+     private var calendarGrid: some View {
+         let peak = insights.cells.compactMap(\.value).max() ?? 0
+         return LazyVGrid(columns: Array(repeating: GridItem(.fixed(27), spacing: 5), count: 7),
+@@ -89,10 +95,10 @@ struct OverviewInsightsView: View {
+                 Text(cell.id, format: .dateTime.day())
+                     .font(.caption.monospacedDigit())
+                     .frame(width: 27, height: 23)
+-                    .foregroundStyle(strength > 0.55 ? Color.white : Color.primary)
++                    .foregroundStyle(strength > 0.55 ? strongText : Color.primary)
+                     .background {
+                         RoundedRectangle(cornerRadius: 5)
+-                            .fill(strength > 0 ? Color.accentColor.opacity(0.14 + strength * 0.86)
++                            .fill(strength > 0 ? color.opacity(0.14 + strength * 0.86)
+                                   : Color.secondary.opacity(cell.value == nil ? 0 : 0.1))
+                     }
+                     .help(Text("\(date) · \(detail)", comment: "Date and amount in the activity calendar"))
+diff --git a/UsageNow/Features/Overview/OverviewView.swift b/UsageNow/Features/Overview/OverviewView.swift
+index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..0280464efb0d7221a120119260d2d40fb8a77825 100644
+--- a/UsageNow/Features/Overview/OverviewView.swift
++++ b/UsageNow/Features/Overview/OverviewView.swift
+@@ -5,7 +5,6 @@ struct OverviewView: View {
+     let store: UsageStore
+     let accountSets: AccountSets
+     var privacyMode = false
+-    @Environment(\.locale) private var locale
+     @State private var comparing = false
+     @AppStorage("lens.overview.period") private var period: OverviewPeriod = .week
+     @State private var manualSource: SourceKey?
+@@ -67,38 +66,20 @@ struct OverviewView: View {
+         filteredStates.filter { (selectedSource == nil && linkedID == nil) || $0.id == selectedSource }
+     }
+ 
+-    @ViewBuilder private var totals: some View {
++    @ViewBuilder private func totals(at now: Date) -> some View {
+         let shown = visibleStates
+-        let histories = shown.filter { results[$0.id] != nil }
+-            .compactMap { $0.snapshot?.activity.history }
+-            .filter { $0.metric == .tokens && $0.hasActivity }
+-        if shown.contains(where: { results[$0.id] == nil }) {
++        if period == .allTime, shown.contains(where: { results[$0.id] == nil }) {
+             ProgressView(value: Double(shown.filter { results[$0.id] != nil }.count),
+                          total: Double(shown.count))
+                 .accessibilityLabel("Reading local history")
+-        } else if !histories.isEmpty {
+-            let tokens = histories.reduce(Int64.zero) { $0 + $1.tokens }
+-            let costs = histories.compactMap(\.estimatedCost)
+-            let complete = histories.allSatisfy(\.isCostComplete)
+-            let inferred = histories.contains { ($0.coverage?.inferredTokens ?? 0) > 0 }
+-            HStack(spacing: 16) {
+-                VStack(alignment: .leading, spacing: 4) {
+-                    Text("All Time · Tokens").font(.caption).foregroundStyle(.secondary)
+-                    Text(verbatim: UsageFormatter.tokens(tokens, locale: locale)).font(.title.bold())
+-                        .help(tokens.formatted())
+-                }
+-                Spacer()
+-                if !costs.isEmpty {
+-                    VStack(alignment: .trailing, spacing: 4) {
+-                        Text("API price estimate").font(.caption).foregroundStyle(.secondary)
+-                        Text(verbatim: (inferred ? "≈ " : (complete ? "" : "≥ ")) + UsageFormatter.money(costs.reduce(0, +), locale: locale))
+-                            .font(.title2.weight(.semibold))
+-                    }
+-                }
++        } else {
++            let total = ActivityTotal(states: shown, period: period, now: now)
++            // One source's own card already says the same.
++            if total.sourceCount > 1 {
++                ActivityTotalView(total: total, period: period)
++                    .background(.background, in: RoundedRectangle(cornerRadius: 14))
++                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(.quaternary))
+             }
+-            .monospacedDigit()
+-            .padding(16)
+-            .background(Color.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
+         }
+     }
+ 
+@@ -167,7 +148,7 @@ struct OverviewView: View {
+                 ToolbarItem {
+                     Picker("Period", selection: $period) {
+                         ForEach(OverviewPeriod.allCases) { Text($0.title).tag($0) }
+-                    }.pickerStyle(.segmented).frame(width: 320)
++                    }.pickerStyle(.segmented).labelsHidden().fixedSize()
+                 }
+             }
+             ToolbarItem {
+@@ -227,7 +208,7 @@ struct OverviewView: View {
+                 Text("Local activity recorded on this Mac. History may be incomplete.")
+                     .foregroundStyle(.secondary)
+             }
+-            if period == .allTime { totals }
++            totals(at: now)
+             if linkedID != nil && linkedState == nil {
+                 ContentUnavailableView("Selected account unavailable", systemImage: "person.crop.circle.badge.questionmark")
+             } else if states.isEmpty {
+@@ -327,8 +308,7 @@ private struct OverviewAccountCard: View {
+         if period == .allTime, let history = snapshot.activity.history, let coverage = history.coverage {
+             CodexCostDetails(history: history, coverage: coverage)
+         } else if period == .allTime, let first = reading.days.first, let last = reading.days.last {
+-            Text(verbatim: first.start.formatted(date: .abbreviated, time: .omitted)
+-                + " – " + last.start.formatted(date: .abbreviated, time: .omitted))
++            Text(verbatim: first.start.formatted(dayStyle) + " – " + last.start.formatted(dayStyle))
+                 .font(.subheadline).foregroundStyle(.secondary)
+         }
+         if let costs = snapshot.reportedCosts {
+@@ -345,12 +325,19 @@ private struct OverviewAccountCard: View {
+             if let metric = reading.metric, !reading.days.isEmpty {
+                 Chart(reading.days) { day in
+                     BarMark(x: .value("Day", day.start, unit: .day), y: .value(metricName(metric), value(day, metric: metric)))
+-                        .foregroundStyle(Color.accentColor.gradient).cornerRadius(3)
++                        .foregroundStyle(state.provider.chartColor.gradient).cornerRadius(3)
+                         .annotation(position: .overlay) { EmptyView() }
+-                        .accessibilityLabel(Text(day.start.formatted(date: .abbreviated, time: .omitted)))
+-                        .accessibilityValue(Text(value(day, metric: metric).formatted()))
++                        .accessibilityLabel(Text(verbatim: day.start.formatted(dayStyle)))
++                        .accessibilityValue(Text(verbatim: value(day, metric: metric).formatted(.number.locale(locale))))
++                }
++                .chartYAxis {
++                    AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { mark in
++                        AxisGridLine()
++                        AxisValueLabel {
++                            if let amount = mark.as(Double.self) { Text(verbatim: axisLabel(amount)) }
++                        }
++                    }
+                 }
+-                .chartYAxis { AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) }
+                 .chartXAxis { AxisMarks(values: .automatic(desiredCount: 5)) }
+                 .frame(height: 110)
+             }
+@@ -361,7 +348,7 @@ private struct OverviewAccountCard: View {
+         }
+         if period != .allTime, let history = snapshot.activity.history, history.hasActivity {
+             OverviewInsightsView(insights: OverviewInsights(history: history, reading: reading, period: period, now: now),
+-                                 period: period)
++                                 period: period, color: state.provider.chartColor)
+         }
+         if !reading.models.isEmpty {
+             VStack(alignment: .leading, spacing: 8) {
+@@ -419,7 +406,7 @@ private struct OverviewAccountCard: View {
+         if let credits = reading.credits { metric("Credits", UsageFormatter.credits(credits, locale: locale)) }
+         if let cost = reading.estimatedCost {
+             let inferred = period == .allTime && (snapshot.activity.history?.coverage?.inferredTokens ?? 0) > 0
+-            metric("API price estimate", (inferred ? "≈ " : (reading.isCostComplete ? "" : "≥ ")) + UsageFormatter.money(cost, locale: locale))
++            metric("API price estimate", (inferred || reading.isCostComplete ? "≈ " : "≥ ") + UsageFormatter.money(cost, locale: locale))
+         }
+     }
+ 
+@@ -430,6 +417,15 @@ private struct OverviewAccountCard: View {
+         }
+     }
+ 
++    private var dayStyle: Date.FormatStyle {
++        Date.FormatStyle(date: .abbreviated, time: .omitted, locale: locale)
++    }
++
++    /// "20M" rather than the chart's own "2.0E7".
++    private func axisLabel(_ amount: Double) -> String {
++        amount.formatted(.number.notation(.compactName).precision(.significantDigits(1...3)).locale(locale))
++    }
++
+     private func metricName(_ metric: ActivityHistory.Metric) -> String {
+         switch metric { case .tokens: String(localized: "Tokens"); case .credits: String(localized: "Credits"); case .requests: String(localized: "Requests") }
+     }
+diff --git a/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift b/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift
+index 992735940dad0b7838442873e8ed009f92f4990b..713a692303d06ed4c0f32a772f62f0a89dcf1623 100644
+--- a/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift
++++ b/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift
+@@ -69,26 +69,7 @@ actor AntigravityActivityReader {
+     }
+ 
+     private static func read(_ file: URL) throws -> Scan {
+-        do {
+-            return try decode(file, using: ReadOnlyDatabase(url: file))
+-        } catch ReadOnlyDatabase.Failure.query(SQLITE_CANTOPEN) {
+-            // Apple SQLite can't read some checkpointed WAL-mode CLI databases
+-            // read-only when both sidecar files are absent. Give it a private
+-            // APFS clone that can be opened as an immutable snapshot.
+-            let fm = FileManager.default
+-            let hasSidecars = { ["-wal", "-shm", "-journal"].contains { fm.fileExists(atPath: file.path + $0) } }
+-            guard !hasSidecars() else { throw ReadOnlyDatabase.Failure.query(SQLITE_CANTOPEN) }
+-            let directory = fm.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+-            try fm.createDirectory(at: directory, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
+-            defer { try? fm.removeItem(at: directory) }
+-            let copy = directory.appending(path: "checkpoint.db")
+-            let stamp = FileStamp.of(file)
+-            guard clonefile(file.path, copy.path, 0) == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno)) }
+-            guard !hasSidecars(), stamp == FileStamp.of(file) else {
+-                return try decode(file, using: ReadOnlyDatabase(url: file))
+-            }
+-            return try decode(file, using: ReadOnlyDatabase(url: copy, immutableCopy: true))
+-        }
++        try ReadOnlyDatabase.read(file) { try decode(file, using: $0) }
+     }
+ 
+     private static func decode(_ file: URL, using db: ReadOnlyDatabase) throws -> Scan {
+diff --git a/UsageNow/Providers/Shared/ReadOnlyDatabase.swift b/UsageNow/Providers/Shared/ReadOnlyDatabase.swift
+index dd21306ff76ee72bdc37fbd2ba16f159558800f9..e76283f2d0970f1494057058bc4443c7c0ebbce7 100644
+--- a/UsageNow/Providers/Shared/ReadOnlyDatabase.swift
++++ b/UsageNow/Providers/Shared/ReadOnlyDatabase.swift
+@@ -99,4 +99,30 @@ final class ReadOnlyDatabase {
+     func hasTable(_ name: String) throws -> Bool {
+         try !rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", bind: [name]) { _ in true }.isEmpty
+     }
++
++    /// Reads `file`, also while the tool that owns it is closed.
++    ///
++    /// A tool in WAL mode removes its two sidecar files when it quits, and
++    /// Apple's SQLite can't open what's left read-only. A private APFS clone of
++    /// it can be opened as an immutable snapshot instead.
++    static func read<T>(_ file: URL, _ body: (ReadOnlyDatabase) throws -> T) throws -> T {
++        do {
++            return try body(ReadOnlyDatabase(url: file))
++        } catch Failure.query(SQLITE_CANTOPEN) {
++            let fm = FileManager.default
++            let hasSidecars = { ["-wal", "-shm", "-journal"].contains { fm.fileExists(atPath: file.path + $0) } }
++            // The tool may have started since; its files can be read now.
++            guard !hasSidecars() else { return try body(ReadOnlyDatabase(url: file)) }
++            let directory = fm.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
++            try fm.createDirectory(at: directory, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
++            defer { try? fm.removeItem(at: directory) }
++            let copy = directory.appending(path: "checkpoint.db")
++            let stamp = FileStamp.of(file)
++            guard clonefile(file.path, copy.path, 0) == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno)) }
++            guard !hasSidecars(), stamp == FileStamp.of(file) else {
++                return try body(ReadOnlyDatabase(url: file))
++            }
++            return try body(ReadOnlyDatabase(url: copy, immutableCopy: true))
++        }
++    }
+ }
+diff --git a/UsageNowTests/ActivityTotalTests.swift b/UsageNowTests/ActivityTotalTests.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..0bf9ddc94298070d6c30c709bc7bdf9400ccb349
+--- /dev/null
++++ b/UsageNowTests/ActivityTotalTests.swift
+@@ -0,0 +1,56 @@
++import Foundation
++import Testing
++@testable import UsageNow
++
++struct ActivityTotalTests {
++    private let now = TestDates.noon
++
++    private func state(_ provider: ProviderID, account: String? = nil, records: [(day: Int, tokens: Int64, cost: Decimal?)]) -> ProviderState {
++        var snapshot = Fixtures.snapshot(provider, at: now)
++        snapshot.activity.history = ActivityHistory(records: records.enumerated().map { index, record in
++            ActivityRecord(key: "\(index)", timestamp: now.addingTimeInterval(-Double(record.day) * 86_400), tokens: record.tokens,
++                           model: "unpriced-model", cost: record.cost)
++        }, period: ActivityPeriod(now: now, calendar: TestDates.utc))
++        return ProviderState(provider: provider, account: account.map { AccountTag(id: $0, name: $0) }, snapshot: snapshot)
++    }
++
++    private func total(_ states: [ProviderState], _ period: OverviewPeriod) -> ActivityTotal {
++        ActivityTotal(states: states, period: period, now: now, calendar: TestDates.utc)
++    }
++
++    @Test func addsProvidersAndTheirAccountsForThePeriod() {
++        let states = [
++            state(.codex, records: [(0, 100, 1), (10, 1_000, 5)]),
++            state(.claudeCode, records: [(0, 300, 2)]),
++            state(.claudeCode, account: "work", records: [(0, 50, 1)]),
++        ]
++        let today = total(states, .today)
++        #expect(today.tokens == 450)
++        #expect(today.cost == 4)
++        #expect(today.isCostComplete)
++        #expect(today.sourceCount == 3)
++        #expect(today.parts == [.init(provider: .claudeCode, tokens: 350), .init(provider: .codex, tokens: 100)])
++        let month = total(states, .month)
++        #expect(month.tokens == 1_450)
++        #expect(month.parts.first?.provider == .codex)
++    }
++
++    @Test func leavesOutOtherUnitsAndMarksMissingPrices() {
++        var requests = Fixtures.snapshot(.warp, at: now)
++        requests.activity.history = ActivityHistory(requests: [now, now], period: ActivityPeriod(now: now, calendar: TestDates.utc))
++        let mixed = total([state(.codex, records: [(0, 100, 1)]), state(.gemini, records: [(0, 20, nil)]),
++                           ProviderState(provider: .warp, snapshot: requests)], .today)
++        #expect(mixed.tokens == 120)
++        #expect(mixed.sourceCount == 2)
++        #expect(mixed.cost == 1)
++        #expect(!mixed.isCostComplete)
++        #expect(total([], .today).sourceCount == 0)
++    }
++
++    @Test func privacyModeHidesTheCost() {
++        let states = [state(.codex, records: [(0, 100, 1)]), state(.claudeCode, records: [(0, 100, 1)])]
++        let hidden = total(states.map { $0.presented(privacyMode: true, among: states) }, .today)
++        #expect(hidden.tokens == 200)
++        #expect(hidden.cost == nil)
++    }
++}
+diff --git a/UsageNowTests/CodexArchiveTests.swift b/UsageNowTests/CodexArchiveTests.swift
+index e96e09494dc943b1313cbeaab39ed1117e64c6b0..b3ae930355e79f94bbc4c8275be532866e94f1fd 100644
+--- a/UsageNowTests/CodexArchiveTests.swift
++++ b/UsageNowTests/CodexArchiveTests.swift
+@@ -1,4 +1,5 @@
+ import Foundation
++import SQLite3
+ import Testing
+ @testable import UsageNow
+ 
+@@ -44,4 +45,42 @@ struct CodexArchiveTests {
+         #expect(result.coverage?.unpriced == 200)
+         #expect(!result.isCostComplete)
+     }
++
++    /// Codex removes the index's sidecar files when it quits. Its older
++    /// threads must still count then.
++    @Test func readsTheIndexWhileCodexIsClosed() throws {
++        let home = try TemporaryDirectory()
++        let database = home.url.appending(path: "state_5.sqlite")
++        let now = TestDates.noon
++        var handle: OpaquePointer?
++        try #require(sqlite3_open(database.path, &handle) == SQLITE_OK)
++        try #require(sqlite3_exec(handle, """
++            PRAGMA journal_mode=WAL;
++            CREATE TABLE threads(id TEXT, created_at INTEGER, model TEXT, tokens_used INTEGER);
++            INSERT INTO threads VALUES ('a', \(Int(now.timeIntervalSince1970) - 86400), 'test', 700);
++            """, nil, nil, nil) == SQLITE_OK)
++        func load() throws -> ActivityHistory {
++            try CodexArchive.load(.discover(environment: ["CODEX_HOME": home.url.path]), period: .allTime(now: now), now: now)
++        }
++        #expect(try load().tokens == 700, "While Codex is open")
++        try #require(sqlite3_exec(handle, "PRAGMA wal_checkpoint(TRUNCATE)", nil, nil, nil) == SQLITE_OK)
++        sqlite3_close(handle)
++        // Apple's SQLite leaves these behind; the one Codex ships doesn't.
++        for suffix in ["-wal", "-shm"] { try? FileManager.default.removeItem(atPath: database.path + suffix) }
++        #expect(throws: ReadOnlyDatabase.Failure.self) {
++            _ = try ReadOnlyDatabase(url: database).hasTable("threads")
++        }
++        let closed = try load()
++        #expect(closed.tokens == 700, "After Codex quit")
++        #expect(closed.coverage?.isIndexUnreadable == false)
++
++        try Data("not a database".utf8).write(to: database)
++        let broken = try load()
++        #expect(broken.tokens == 0)
++        #expect(broken.coverage?.isIndexUnreadable == true, "Says so instead of showing a smaller total")
++        #expect(!broken.isCostComplete)
++
++        try FileManager.default.removeItem(at: database)
++        #expect(try load().coverage?.isIndexUnreadable == false, "Nothing to read isn't a failure")
++    }
+ }
