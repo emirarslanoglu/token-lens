@@ -106,6 +106,8 @@ main() {
         sleep 0.5
     done
 
+    # macOS starts the widget again from the new copy.
+    pkill -f "^$app/Contents/PlugIns/" || true
     [[ ! -d "$app" ]] || mv "$app" "$old"
     if ! mv "$new" "$app"; then
         [[ ! -d "$old" ]] || mv "$old" "$app"
