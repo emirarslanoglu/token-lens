@@ -3290,7 +3290,7 @@ index d80805938d14f2a2ce96891ba98d1e13950b1f60..fa6f7547cccc6a80bf510c8b2ab1d604
 -    }
 -}
 diff --git a/UsageNow.xcodeproj/project.pbxproj b/UsageNow.xcodeproj/project.pbxproj
-index c1adcd688c7a2d962a02ab001a309f281be56fb6..6d8ed2706f2a498bc3221257acc77a1a4330660c 100644
+index db21c2ea628f55c6b313dd36527d523b318be4e2..58f7903240bda0d1e03b85ce4dab53fdce722034 100644
 --- a/UsageNow.xcodeproj/project.pbxproj
 +++ b/UsageNow.xcodeproj/project.pbxproj
 @@ -405,7 +405,7 @@
@@ -3667,7 +3667,7 @@ index f41c333862f5a8a21b1aa73b92a1755c736efffc..ddb19bed3ef2d26fb523ad4b71e45a9c
              let roots = AntigravityEnvironment.discover().conversationRoots
              guard let records = try await AntigravityActivityReader().records(in: roots, period: period) else { return nil }
 diff --git a/UsageNow/Domain/CodexArchive.swift b/UsageNow/Domain/CodexArchive.swift
-index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..deb49850c4a8472e29b61b97a050173396add857 100644
+index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..2703c2e3a471527a1ee1005f0d049058d6520527 100644
 --- a/UsageNow/Domain/CodexArchive.swift
 +++ b/UsageNow/Domain/CodexArchive.swift
 @@ -4,7 +4,14 @@ import Foundation
@@ -3699,7 +3699,7 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..deb49850c4a8472e29b61b97a0501733
  }
  
  enum CodexArchive {
-@@ -27,26 +38,62 @@ enum CodexArchive {
+@@ -27,30 +38,72 @@ enum CodexArchive {
          let date: Date
          let model: String
          let tokens: Int64
@@ -3750,15 +3750,13 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..deb49850c4a8472e29b61b97a0501733
 +        if let index, let saved = index.load(file.url, folder: { _ in try? decompress(file.url, untilFolder: true).folder }),
 +           saved.size == file.size, saved.isContinued(by: file, identity: identity) {
 +            return saved.state.countedRecords
-         }
--        return parser.state.countedRecords
++        }
 +        let state = try decompress(file.url)
 +        index?.save(FileReading(identity: identity, offset: file.size, size: file.size, modificationDate: file.modificationDate,
 +                                folderLine: state.folder.map { _ in .init(offset: 0, length: 0) }, state: state), for: file.url)
 +        return state.countedRecords
-     }
- 
--    static func load(_ env: CodexEnvironment, period: ActivityPeriod, now: Date) throws -> ActivityHistory {
++    }
++
 +    private static func decompress(_ file: URL, untilFolder: Bool = false) throws -> CodexSessionFileState {
 +        let parser = ArchiveParser(file.deletingPathExtension().lastPathComponent, untilFolder: untilFolder)
 +        let ok = lens_archive(file.path, Unmanaged.passUnretained(parser).toOpaque()) { context, bytes, size in
@@ -3766,30 +3764,45 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..deb49850c4a8472e29b61b97a0501733
 +            let reader = Unmanaged<ArchiveParser>.fromOpaque(context).takeUnretainedValue()
 +            autoreleasepool { reader.fold(Data(bytes: bytes, count: size)) }
 +            return reader.isDone ? 0 : 1
-+        }
+         }
+-        return parser.state.countedRecords
 +        guard ok == 1 || parser.isDone else { throw CocoaError(.fileReadCorruptFile) }
 +        return parser.state
-+    }
-+
+     }
+ 
+-    static func load(_ env: CodexEnvironment, period: ActivityPeriod, now: Date) throws -> ActivityHistory {
 +    static func load(_ env: CodexEnvironment, period: ActivityPeriod, now: Date, indexFolder: URL? = nil) throws -> ActivityHistory {
 +        let sessions = SessionIndex(CodexSessionFileState.codec, roots: env.sessionRoots, base: indexFolder)
-+        sessions?.removeLeftovers()
          var seen = Set<String>()
          var records: [ActivityRecord] = []
          var byThread: [String: Int64] = [:]
-@@ -60,28 +107,39 @@ enum CodexArchive {
+         var skipped = 0
++        func add(_ batch: [ActivityRecord], from name: String?) {
++            let id = name.map { String($0.components(separatedBy: ".jsonl")[0].suffix(36)) }
++            for record in batch where record.timestamp <= now && seen.insert(record.key).inserted {
++                records.append(record)
++                if let id { byThread[id, default: 0] += max(0, record.tokens) }
++            }
++        }
+         for root in env.sessionRoots {
+             guard let files = FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.isRegularFileKey],
+                                                              options: [.skipsHiddenFiles, .skipsPackageDescendants]) else { continue }
+@@ -59,29 +112,37 @@ enum CodexArchive {
+                 let name = file.lastPathComponent
                  guard name.hasSuffix(".jsonl") || name.hasSuffix(".jsonl.zst"),
                        (try? file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else { continue }
-                 let id = String(name.components(separatedBy: ".jsonl")[0].suffix(36))
+-                let id = String(name.components(separatedBy: ".jsonl")[0].suffix(36))
 -                guard let batch = try? read(file) else { skipped += 1; continue }
+-                for record in batch where record.timestamp <= now && seen.insert(record.key).inserted {
+-                    records.append(record)
+-                    byThread[id, default: 0] += max(0, record.tokens)
+-                }
 +                guard let batch = try? read(file, index: sessions) else { skipped += 1; continue }
-                 for record in batch where record.timestamp <= now && seen.insert(record.key).inserted {
-                     records.append(record)
-                     byThread[id, default: 0] += max(0, record.tokens)
-                 }
++                add(batch, from: name)
              }
          }
 -        let index = (try? threads(env.home, now: now)) ?? []
++        for session in sessions?.deletedSessions() ?? [] { add(session.records, from: session.name) }
 +        var index: [Thread] = []
 +        var isIndexUnreadable = false
 +        let database = env.home.appending(path: "state_5.sqlite")
@@ -3828,7 +3841,7 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..deb49850c4a8472e29b61b97a0501733
          }
      }
  
-@@ -98,6 +156,10 @@ enum CodexArchive {
+@@ -98,6 +159,10 @@ enum CodexArchive {
          }
          var models = Dictionary(uniqueKeysWithValues: ActivitySummary(records: records, since: period.start, prices: prices)
              .models.map { ($0.id, $0) })
@@ -3839,7 +3852,7 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..deb49850c4a8472e29b61b97a0501733
          var estimator = ModelPriceTable.Estimator(prices)
          let samples = records.filter { record in
              guard let split = record.breakdown, split.total > 0, let model = record.model,
-@@ -128,7 +190,11 @@ enum CodexArchive {
+@@ -128,7 +193,11 @@ enum CodexArchive {
              var model = models[thread.model] ?? ModelActivity(modelID: thread.model, totalTokens: 0, requests: 0)
              model.totalTokens += n
              model.isRequestCountKnown = false
@@ -3852,7 +3865,7 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..deb49850c4a8472e29b61b97a0501733
              guard let price = prices.price(for: thread.model, at: thread.date), !samples.isEmpty else {
                  coverage.unpriced += n
                  continue
-@@ -153,11 +219,13 @@ enum CodexArchive {
+@@ -153,11 +222,13 @@ enum CodexArchive {
              let output = r[2] + r[5] * price.longOutputMultiplier
              let unit = input * price.input + cache * (price.cacheRead ?? price.input) + output * price.output
              let estimate = Decimal(n) * unit / 1_000_000
@@ -5114,7 +5127,7 @@ index 737ffe02d4bedddc2e53aa101b4f490968c788d1..5ce40ac728a60d4dfe0be3fc6c86181c
      }
  
 diff --git a/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift b/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
-index c38598d0e5b52cf1689015c20b89147bd309ec76..2cbcf46311ff4b40747e11cecba55a3864f114cc 100644
+index c38598d0e5b52cf1689015c20b89147bd309ec76..780f13e3a0c80c217b343b6684ad6a5b1e4adfd7 100644
 --- a/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
 +++ b/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
 @@ -4,7 +4,7 @@ import Foundation
@@ -5142,7 +5155,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..2cbcf46311ff4b40747e11cecba55a38
 -        if let known = memo.value(files: files, period: period) { return known }
 +        let index = SessionIndex(ClaudeSessionFileState.codec, roots: roots, base: indexFolder)
          await cache.retain(only: Set(files.map(\.url)))
-+        if let index { await cache.maintain(index) }
++        if let index { await cache.saveQuiet(to: index) }
 +        if let known = memo.value(files: files, period: period) { return known }
          var isComplete = true
  
@@ -5167,16 +5180,20 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..2cbcf46311ff4b40747e11cecba55a38
                  )
                  batches.append(state.records)
                  for hit in state.limitHits.values where hit.observedAt >= (hits[hit.window.id]?.observedAt ?? .distantPast) {
-@@ -52,7 +65,7 @@ struct ClaudeSessionReader: Sendable {
+@@ -51,8 +64,11 @@ struct ClaudeSessionReader: Sendable {
+                 Log.provider.debug("Skipped an unreadable Claude Code session file")
              }
          }
++        // The last 30 days show what is on this Mac. All Time also counts
++        // sessions Claude Code has deleted since.
++        if period.isAllTime, let index { batches += index.deletedSessions().map(\.records) }
          // Joined rather than copied into one array of a month of records.
 -        let records = CanonicalRecords(batches.joined())
 +        let records = CanonicalRecords(batches.joined(), since: since)
          let result = Result(
              activity: ActivitySummary(records: records, since: period.today),
              history: ActivityHistory(records: records, period: period),
-@@ -67,6 +80,67 @@ struct ClaudeSessionReader: Sendable {
+@@ -67,6 +83,68 @@ struct ClaudeSessionReader: Sendable {
  struct ClaudeSessionFileState: Sendable {
      var records: [ActivityRecord] = []
      var limitHits: [String: ClaudeLimitHit] = [:]
@@ -5220,6 +5237,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..2cbcf46311ff4b40747e11cecba55a38
 +        name: "claude",
 +        version: 1,
 +        folder: { $0.folder },
++        records: { $0.records },
 +        encode: { state, writer in
 +            writer.write(state.isFolderConfirmed)
 +            try writer.write(state.records)
@@ -5244,7 +5262,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..2cbcf46311ff4b40747e11cecba55a38
  }
  
  /// A limit Claude Code reported reaching, from the notice it records when it
-@@ -87,7 +161,8 @@ enum ClaudeSessionParser {
+@@ -87,7 +165,8 @@ enum ClaudeSessionParser {
  
      private static let quotaLimitsMarker = Data(#""quotaLimits""#.utf8)
  
@@ -5254,7 +5272,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..2cbcf46311ff4b40747e11cecba55a38
          if line.contains(quotaLimitsMarker) {
              foldLimitHit(line, into: &state)
          }
-@@ -106,12 +181,14 @@ enum ClaudeSessionParser {
+@@ -106,12 +185,14 @@ enum ClaudeSessionParser {
          // The copies written per content block follow each other. Only the
          // first is ever counted, so the others aren't worth keeping.
          guard state.records.last?.key != key else { return }
@@ -5270,7 +5288,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..2cbcf46311ff4b40747e11cecba55a38
          ))
      }
  }
-@@ -155,8 +232,14 @@ private struct ClaudeSessionLine: Decodable {
+@@ -155,8 +236,14 @@ private struct ClaudeSessionLine: Decodable {
      }
  
      struct Usage: Decodable {
@@ -5285,7 +5303,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..2cbcf46311ff4b40747e11cecba55a38
          var cache_read_input_tokens: Int64?
          var output_tokens: Int64?
  
-@@ -172,14 +255,16 @@ private struct ClaudeSessionLine: Decodable {
+@@ -172,14 +259,16 @@ private struct ClaudeSessionLine: Decodable {
  
          /// The split Claude records, kept apart because each part is priced
          /// differently: a cache read costs a tenth of fresh input, a cache
@@ -5305,7 +5323,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..2cbcf46311ff4b40747e11cecba55a38
              )
          }
      }
-@@ -187,5 +272,6 @@ private struct ClaudeSessionLine: Decodable {
+@@ -187,5 +276,6 @@ private struct ClaudeSessionLine: Decodable {
      var type: String?
      var timestamp: String?
      var requestId: String?
@@ -5350,7 +5368,7 @@ index 0f72626f85f317a1b3ffadad46463fd86525ede6..107c5113ebfa2e6c3ea4701dc81a445d
  
      static let liveAppServer: AppServerFetch = { environment in
 diff --git a/UsageNow/Providers/Codex/CodexSessionReader.swift b/UsageNow/Providers/Codex/CodexSessionReader.swift
-index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..08788b0e9658e04dd7b57f52b775033bbfe82317 100644
+index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..eb1b73aae32bfd6aba32cad8b5660ac4e4734747 100644
 --- a/UsageNow/Providers/Codex/CodexSessionReader.swift
 +++ b/UsageNow/Providers/Codex/CodexSessionReader.swift
 @@ -3,9 +3,10 @@ import Foundation
@@ -5383,7 +5401,7 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..08788b0e9658e04dd7b57f52b775033b
 -        if let known = memo.value(files: files, period: period) { return known }
 +        let index = SessionIndex(CodexSessionFileState.codec, roots: roots, base: indexFolder)
          await cache.retain(only: Set(files.map(\.url)))
-+        if let index { await cache.maintain(index) }
++        if let index { await cache.saveQuiet(to: index) }
 +        if let known = memo.value(files: files, period: period) { return known }
          var isComplete = true
  
@@ -5423,7 +5441,7 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..08788b0e9658e04dd7b57f52b775033b
  
      /// Prefers per-response records; falls back to legacy events only for
      /// files that have none, so a response is never counted twice.
-@@ -101,8 +116,53 @@ struct CodexSessionFileState: Sendable {
+@@ -101,8 +116,54 @@ struct CodexSessionFileState: Sendable {
      }
  }
  
@@ -5432,6 +5450,7 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..08788b0e9658e04dd7b57f52b775033b
 +        name: "codex",
 +        version: 1,
 +        folder: { $0.folder },
++        records: { $0.countedRecords },
 +        encode: { state, writer in
 +            try writer.write(state.usageRecords)
 +            try writer.write(state.legacyRecords)
@@ -5477,7 +5496,7 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..08788b0e9658e04dd7b57f52b775033b
      private static let turnContextMarker = Data(#""turn_context""#.utf8)
      private static let decoder = JSONDecoder()
      /// Conversation content and compacted history — most of a session file's
-@@ -117,6 +177,13 @@ enum CodexSessionParser {
+@@ -117,6 +178,13 @@ enum CodexSessionParser {
          // Cheap filters: only a few record types are relevant.
          let head = line.prefix(headLength)
          guard !contentTypes.contains(where: { head.contains($0) }) else { return }
@@ -5491,7 +5510,7 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..08788b0e9658e04dd7b57f52b775033b
          guard line.contains(tokenMarker) || line.contains(turnContextMarker) else { return }
          guard let record = try? decoder.decode(CodexSessionLine.self, from: line),
                let timestamp = SessionTimestamp.parse(record.timestamp) else { return }
-@@ -133,10 +200,12 @@ enum CodexSessionParser {
+@@ -133,10 +201,12 @@ enum CodexSessionParser {
                  timestamp: timestamp,
                  tokens: total,
                  model: state.usageRecords.sharing(payload?.model ?? state.latestModel?.model),
@@ -5505,7 +5524,7 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..08788b0e9658e04dd7b57f52b775033b
              if let model = payload?.model, !model.isEmpty, timestamp >= (state.latestModel?.date ?? .distantPast) {
                  state.latestModel = (model, timestamp)
              }
-@@ -160,7 +229,8 @@ enum CodexSessionParser {
+@@ -160,7 +230,8 @@ enum CodexSessionParser {
                  timestamp: timestamp,
                  tokens: last,
                  model: state.latestModel?.model,
@@ -5515,7 +5534,7 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..08788b0e9658e04dd7b57f52b775033b
              ))
  
          default:
-@@ -169,6 +239,11 @@ enum CodexSessionParser {
+@@ -169,6 +240,11 @@ enum CodexSessionParser {
      }
  }
  
@@ -5527,7 +5546,7 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..08788b0e9658e04dd7b57f52b775033b
  /// The subset of a Codex session line Token Lens reads. Every field is
  /// optional so schema changes degrade gracefully.
  private struct CodexSessionLine: Decodable {
-@@ -177,6 +252,7 @@ private struct CodexSessionLine: Decodable {
+@@ -177,6 +253,7 @@ private struct CodexSessionLine: Decodable {
          var response_id: String?
          var usage: TokenUsage?
          var model: String?
@@ -5623,7 +5642,7 @@ index 0000000000000000000000000000000000000000..6fd69d3f6d9e41e4894fbe396b81662e
 +/// byte with 16 places at a time and looks closer only where both match.
 +int lens_contains(const unsigned char *data, size_t size, const unsigned char *marker, size_t length);
 diff --git a/UsageNow/Providers/Shared/IncrementalFileCache.swift b/UsageNow/Providers/Shared/IncrementalFileCache.swift
-index 5e655fd815b7a0dd624434d3cc6c297c680a8b21..c076ef7642330788ad06b41e8d98a454d2c3e9f9 100644
+index 5e655fd815b7a0dd624434d3cc6c297c680a8b21..7397ac83087e34aab3c98216e49f25764abeafad 100644
 --- a/UsageNow/Providers/Shared/IncrementalFileCache.swift
 +++ b/UsageNow/Providers/Shared/IncrementalFileCache.swift
 @@ -1,3 +1,4 @@
@@ -5631,7 +5650,7 @@ index 5e655fd815b7a0dd624434d3cc6c297c680a8b21..c076ef7642330788ad06b41e8d98a454
  import Foundation
  
  /// A session file with the attributes used to detect changes.
-@@ -7,76 +8,143 @@ struct SessionFile: Sendable, Hashable {
+@@ -7,76 +8,138 @@ struct SessionFile: Sendable, Hashable {
      var modificationDate: Date
  }
  
@@ -5727,7 +5746,6 @@ index 5e655fd815b7a0dd624434d3cc6c297c680a8b21..c076ef7642330788ad06b41e8d98a454
 +    private var entries: [URL: FileReading<State>] = [:]
 +    /// How much of each file the index covers, for those it doesn't cover fully.
 +    private var unsaved: [URL: UInt64] = [:]
-+    private var lastCleanup: Date?
  
      /// Folds lines appended to `file` since the last read into its state.
 -    ///
@@ -5805,13 +5823,9 @@ index 5e655fd815b7a0dd624434d3cc6c297c680a8b21..c076ef7642330788ad06b41e8d98a454
 +        unsaved = unsaved.filter { files.contains($0.key) }
 +    }
 +
-+    /// Writes readings of sessions that have been quiet since they were read,
-+    /// and once a day removes those of deleted sessions.
-+    func maintain(_ index: SessionIndex<State>, now: Date = .now) {
++    /// Writes readings of sessions that have been quiet since they were read.
++    func saveQuiet(to index: SessionIndex<State>, now: Date = .now) {
 +        for file in unsaved.keys { save(file, to: index, now: now) }
-+        if let lastCleanup, now.timeIntervalSince(lastCleanup) < 24 * 3600 { return }
-+        lastCleanup = now
-+        index.removeLeftovers(now: now)
 +    }
 +
 +    private func save(_ file: URL, to index: SessionIndex<State>, now: Date = .now) {
@@ -5937,10 +5951,10 @@ index dd21306ff76ee72bdc37fbd2ba16f159558800f9..ed9a390411fc53c28425cc01b66520ab
  }
 diff --git a/UsageNow/Providers/Shared/SessionIndex.swift b/UsageNow/Providers/Shared/SessionIndex.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..007917f52a95f88220ab6ad92fd65a5715c1dd97
+index 0000000000000000000000000000000000000000..21e66d34a00f6dfb0aa8514777c02030c1bc6478
 --- /dev/null
 +++ b/UsageNow/Providers/Shared/SessionIndex.swift
-@@ -0,0 +1,359 @@
+@@ -0,0 +1,382 @@
 +import CryptoKit
 +import Foundation
 +
@@ -5968,9 +5982,12 @@ index 0000000000000000000000000000000000000000..007917f52a95f88220ab6ad92fd65a57
 +    /// Names the reader's part of the index.
 +    var name: String
 +    /// Raise it when the parser learns something new from a line, so that
-+    /// files are read again.
++    /// files are read again. `decode` has to go on reading older versions:
++    /// for deleted sessions, theirs is all there is.
 +    var version: Int
 +    var folder: @Sendable (State) -> String?
++    /// The records that count toward totals.
++    var records: @Sendable (State) -> [ActivityRecord]
 +    var encode: @Sendable (State, inout SessionIndexWriter) throws -> Void
 +    /// Records come back without a folder; the closure's argument is the one
 +    /// read from the session.
@@ -5978,13 +5995,26 @@ index 0000000000000000000000000000000000000000..007917f52a95f88220ab6ad92fd65a57
 +}
 +
 +enum SessionIndexFolder {
-+    /// In Caches: everything here can be worked out from the sessions again.
++    /// In Application Support rather than Caches, which macOS may empty:
++    /// counts of deleted sessions can't be worked out again.
 +    /// None in unit tests, which run inside the app.
-+    static var standard: URL? {
-+        guard !UserDefaults.standard.bool(forKey: "UsageNowTesting"),
-+              let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first,
-+              let bundle = Bundle.main.bundleIdentifier else { return nil }
-+        return caches.appending(path: bundle).appending(path: "SessionIndex", directoryHint: .isDirectory)
++    static let standard: URL? = {
++        let manager = FileManager.default
++        guard !UserDefaults.standard.bool(forKey: "UsageNowTesting"), let bundle = Bundle.main.bundleIdentifier,
++              let support = manager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first,
++              let caches = manager.urls(for: .cachesDirectory, in: .userDomainMask).first else { return nil }
++        let path = "\(bundle)/SessionIndex"
++        let folder = support.appending(path: path, directoryHint: .isDirectory)
++        move(caches.appending(path: path, directoryHint: .isDirectory), to: folder)
++        return folder
++    }()
++
++    /// Build 35 and 36 kept the index in Caches.
++    static func move(_ old: URL, to new: URL) {
++        let manager = FileManager.default
++        guard manager.fileExists(atPath: old.path), !manager.fileExists(atPath: new.path) else { return }
++        try? manager.createDirectory(at: new.deletingLastPathComponent(), withIntermediateDirectories: true)
++        try? manager.moveItem(at: old, to: new)
 +    }
 +}
 +
@@ -5996,26 +6026,23 @@ index 0000000000000000000000000000000000000000..007917f52a95f88220ab6ad92fd65a57
 +/// from a session or the name of a folder: files are named after a hash of
 +/// the session's path, and folders are read from the session again.
 +///
-+/// Nothing here is needed. A missing, damaged or outdated file only means
-+/// that its session is read from the start.
++/// A missing, damaged or outdated file only means that its session is read
++/// from the start. Files of deleted sessions stay, so that All Time doesn't
++/// shrink when a tool removes its old sessions.
 +struct SessionIndex<State: Sendable>: Sendable {
 +    /// What a session may grow before its reading is written again.
 +    static var growthBeforeSaving: UInt64 { 4 * 1024 * 1024 }
 +    /// How long a session has to be left alone for its reading to be written
 +    /// before it has grown that much.
 +    static var quietBeforeSaving: TimeInterval { 5 * 60 }
-+    /// Indexes of folders not seen for this long are removed.
-+    private static var unusedLifetime: TimeInterval { 60 * 24 * 3600 }
 +
 +    let codec: SessionIndexCodec<State>
-+    private let base: URL
 +    private let roots: [URL]
 +    private let directory: URL
 +
 +    init?(_ codec: SessionIndexCodec<State>, roots: [URL], base: URL?) {
 +        guard let base else { return nil }
 +        self.codec = codec
-+        self.base = base
 +        self.roots = roots
 +        directory = base.appending(path: "\(codec.name)-\(Self.hash(roots.map(\.path).joined(separator: "\n")))", directoryHint: .isDirectory)
 +    }
@@ -6043,7 +6070,7 @@ index 0000000000000000000000000000000000000000..007917f52a95f88220ab6ad92fd65a57
 +
 +    func save(_ reading: FileReading<State>, for file: URL) {
 +        do {
-+            let data = try encode(reading)
++            let data = try encode(reading, name: file.lastPathComponent)
 +            let manager = FileManager.default
 +            try manager.createDirectory(at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
 +            let location = location(of: file)
@@ -6054,42 +6081,42 @@ index 0000000000000000000000000000000000000000..007917f52a95f88220ab6ad92fd65a57
 +        }
 +    }
 +
-+    /// Removes what is kept for sessions that no longer exist, and for
-+    /// folders that haven't been read in a long time.
-+    func removeLeftovers(now: Date = .now) {
++    /// The records of sessions that no longer exist. Their folder went with
++    /// them: the index never knew it. A session that only moved or was
++    /// compressed comes back as well; its records have the same keys.
++    func deletedSessions() -> [(name: String?, records: [ActivityRecord])] {
 +        let manager = FileManager.default
-+        guard let kept = try? manager.contentsOfDirectory(atPath: directory.path) else { return }
-+        var known = Set<String>()
-+        for root in roots where manager.fileExists(atPath: root.path) {
-+            guard manager.isReadableFile(atPath: root.path) else { return }
++        guard let kept = try? manager.contentsOfDirectory(atPath: directory.path) else { return [] }
++        var existing = Set<String>()
++        for root in roots {
 +            autoreleasepool {
 +                let files = manager.enumerator(at: root, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles, .skipsPackageDescendants])
 +                while let file = files?.nextObject() as? URL {
-+                    if file.lastPathComponent.contains(".jsonl") { known.insert(Self.hash(file.path)) }
++                    if file.lastPathComponent.contains(".jsonl") { existing.insert(Self.hash(file.path)) }
 +                }
 +            }
 +        }
-+        for name in kept where !known.contains(name) {
-+            try? manager.removeItem(at: directory.appending(path: name))
-+        }
-+        try? manager.setAttributes([.modificationDate: now], ofItemAtPath: directory.path)
-+        for other in (try? manager.contentsOfDirectory(at: base, includingPropertiesForKeys: [.contentModificationDateKey])) ?? [] {
-+            guard let used = try? other.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate,
-+                  now.timeIntervalSince(used) > Self.unusedLifetime else { continue }
-+            try? manager.removeItem(at: other)
++        return kept.sorted().compactMap { file in
++            guard !existing.contains(file), let data = try? Data(contentsOf: directory.appending(path: file)),
++                  let (reading, name, _) = try? decodeAny(data, folder: { _ in "" }) else { return nil }
++            var records = codec.records(reading.state)
++            for index in records.indices { records[index].folder = nil }
++            return (name, records)
 +        }
 +    }
 +
 +    // MARK: Format
 +
 +    private static var magic: [UInt8] { Array("TLIX".utf8) }
-+    private static var format: UInt64 { 1 }
++    /// 2 added the session's file name.
++    private static var format: UInt64 { 2 }
 +
-+    func encode(_ reading: FileReading<State>) throws -> Data {
++    func encode(_ reading: FileReading<State>, name: String) throws -> Data {
 +        var writer = SessionIndexWriter()
 +        writer.bytes += Self.magic
 +        writer.write(Self.format)
 +        writer.write(UInt64(codec.version))
++        writer.write(name)
 +        writer.write(reading.identity)
 +        writer.write(reading.boundary)
 +        writer.write(reading.offset)
@@ -6102,14 +6129,23 @@ index 0000000000000000000000000000000000000000..007917f52a95f88220ab6ad92fd65a57
 +    }
 +
 +    func decode(_ data: Data, folder: (FileReading<State>.Line) -> String?) throws -> FileReading<State> {
++        let (reading, _, isCurrent) = try decodeAny(data, folder: folder)
++        guard isCurrent else { throw SessionIndexReader.Failure() }
++        return reading
++    }
++
++    /// Also reads what earlier versions of the app wrote.
++    private func decodeAny(_ data: Data, folder: (FileReading<State>.Line) -> String?) throws
++        -> (reading: FileReading<State>, name: String?, isCurrent: Bool) {
 +        let body = data.dropLast(SHA256.byteCount)
 +        guard body.count > Self.magic.count, SHA256.hash(data: body) == data.suffix(SHA256.byteCount) else {
 +            throw SessionIndexReader.Failure()
 +        }
 +        var reader = SessionIndexReader(bytes: [UInt8](body))
-+        guard try reader.read(count: Self.magic.count) == Self.magic[...],
-+              try reader.readNumber() == Self.format,
-+              try reader.readNumber() == UInt64(codec.version) else { throw SessionIndexReader.Failure() }
++        guard try reader.read(count: Self.magic.count) == Self.magic[...] else { throw SessionIndexReader.Failure() }
++        let format = try reader.readNumber(), version = try reader.readNumber()
++        guard format <= Self.format, version <= UInt64(codec.version) else { throw SessionIndexReader.Failure() }
++        let session = format >= 2 ? try reader.readString() : nil
 +        let identity = try reader.readOptionalNumber()
 +        let boundary = try reader.readOptionalNumber()
 +        let offset = try reader.readNumber()
@@ -6121,8 +6157,9 @@ index 0000000000000000000000000000000000000000..007917f52a95f88220ab6ad92fd65a57
 +        let name = line.flatMap(folder)
 +        // The session no longer says what it did.
 +        guard (line == nil) == (name == nil) else { throw SessionIndexReader.Failure() }
-+        return FileReading(identity: identity, boundary: boundary, offset: offset, size: size,
-+                           modificationDate: modificationDate, folderLine: line, state: try codec.decode(&reader, name))
++        let reading = FileReading(identity: identity, boundary: boundary, offset: offset, size: size,
++                                  modificationDate: modificationDate, folderLine: line, state: try codec.decode(&reader, name))
++        return (reading, session, format == Self.format && version == UInt64(codec.version))
 +    }
 +
 +    private static func hash(_ text: String) -> String {
@@ -6812,10 +6849,10 @@ index 0000000000000000000000000000000000000000..f179cff309d3976a351fd11c1fbf06be
 +}
 diff --git a/UsageNowTests/SessionIndexTests.swift b/UsageNowTests/SessionIndexTests.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..e5e49f248bdd6561ddbea6b3d3236917cb12bb6d
+index 0000000000000000000000000000000000000000..891176fb0b195e10eb51a6242f1c728dd7188973
 --- /dev/null
 +++ b/UsageNowTests/SessionIndexTests.swift
-@@ -0,0 +1,284 @@
+@@ -0,0 +1,346 @@
 +import Foundation
 +import Testing
 +
@@ -6953,15 +6990,77 @@ index 0000000000000000000000000000000000000000..e5e49f248bdd6561ddbea6b3d3236917
 +        #expect(await fixture.claude(period).activity.requests == 10)
 +    }
 +
-+    @Test func deletedSessionsLeaveTheTotalsAndTheIndex() async throws {
++    /// Claude Code deletes sessions after a while. All Time keeps their
++    /// counts; the last 30 days show what is still there.
++    @Test func deletedSessionsStayInAllTime() async throws {
++        let fixture = try Fixture()
++        let file = try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: [
++            line(1, -90, split: #""cache_creation":{"ephemeral_1h_input_tokens":15},"#), line(3, -85),
++        ], modified: noon)
++        // A copy of a response from the other session.
++        try fixture.sessions.writeJSONL("-tmp-example/b.jsonl", lines: [line(2, -80), line(3, -70)], modified: noon)
++        let before = await fixture.claude(allTime).history
++        #expect(before.requests == 3)
++        try FileManager.default.removeItem(at: file)
++        for _ in 0..<2 {
++            let after = await fixture.claude(allTime).history
++            #expect(after.tokens == before.tokens)
++            #expect(after.requests == 3, "The copy counts once")
++            #expect(after.estimatedCost == before.estimatedCost)
++            #expect(Set(after.days.flatMap(\.folders).map(\.folder)) == [nil, "/tmp/example"])
++            #expect(await fixture.claude(period).history.requests == 2)
++        }
++        #expect(fixture.files.count == 2)
++    }
++
++    /// Codex compresses old sessions, which gives them another name.
++    @Test func deletedCodexSessionsCountOnce() throws {
++        let home = try TemporaryDirectory(), folder = try TemporaryDirectory()
++        let lines = [CodexFixture.turnContext(noon.addingTimeInterval(-90), model: "gpt-example"),
++                     CodexFixture.tokenCount(noon.addingTimeInterval(-80), cumulative: 500, last: 500)]
++        let id = "0b0d823f-0000-4000-8000-000000000001"
++        let file = try home.writeJSONL("sessions/rollout-\(id).jsonl", lines: lines, modified: noon)
++        func load() throws -> ActivityHistory {
++            try CodexArchive.load(.discover(environment: ["CODEX_HOME": home.url.path]), period: .allTime(now: noon, calendar: TestDates.utc),
++                                  now: noon, indexFolder: folder.url)
++        }
++        #expect(try load().tokens == 500)
++        let moved = home.url.appending(path: "archived_sessions/rollout-\(id).jsonl")
++        try FileManager.default.createDirectory(at: moved.deletingLastPathComponent(), withIntermediateDirectories: true)
++        try FileManager.default.moveItem(at: file, to: moved)
++        #expect(try load().tokens == 500, "Moved")
++        try FileManager.default.removeItem(at: moved)
++        let deleted = try load()
++        #expect(deleted.tokens == 500)
++        #expect(deleted.days.flatMap(\.folders).map(\.folder) == [nil])
++
++        let index = try #require(SessionIndex(CodexSessionFileState.codec, roots: CodexEnvironment.discover(
++            environment: ["CODEX_HOME": home.url.path]).sessionRoots, base: folder.url))
++        #expect(index.deletedSessions().allSatisfy { $0.name == "rollout-\(id).jsonl" })
++    }
++
++    @Test func olderVersionsStillAnswerForDeletedSessions() async throws {
 +        let fixture = try Fixture()
 +        let file = try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: [line(1, -90)], modified: noon)
-+        try fixture.sessions.writeJSONL("-tmp-example/b.jsonl", lines: [line(2, -90)], modified: noon)
-+        #expect(await fixture.claude(allTime).history.requests == 2)
-+        #expect(fixture.files.count == 2)
++        _ = await fixture.claude(allTime)
 +        try FileManager.default.removeItem(at: file)
-+        #expect(await fixture.claude(allTime).history.requests == 1)
-+        #expect(fixture.files.count == 1)
++        var newer = ClaudeSessionFileState.codec
++        newer.version += 1
++        let index = try #require(SessionIndex(newer, roots: [fixture.sessions.url], base: fixture.index.url))
++        #expect(index.deletedSessions().map(\.records.count) == [1])
++        #expect(index.load(file) { _ in "/tmp/example" } == nil)
++    }
++
++    @Test func theIndexMovesOutOfCachesOnce() throws {
++        let dir = try TemporaryDirectory()
++        let old = dir.url.appending(path: "Caches/SessionIndex"), new = dir.url.appending(path: "Support/app/SessionIndex")
++        try dir.write("Caches/SessionIndex/claude/a", text: "1")
++        SessionIndexFolder.move(old, to: new)
++        #expect(try String(contentsOf: new.appending(path: "claude/a"), encoding: .utf8) == "1")
++        #expect(!FileManager.default.fileExists(atPath: old.path))
++        try dir.write("Caches/SessionIndex/claude/a", text: "2")
++        SessionIndexFolder.move(old, to: new)
++        #expect(try String(contentsOf: new.appending(path: "claude/a"), encoding: .utf8) == "1", "Never overwritten")
 +    }
 +
 +    /// The 30-day reading and All Time use the same files.
