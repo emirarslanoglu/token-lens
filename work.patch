@@ -8904,7 +8904,7 @@ index 737ffe02d4bedddc2e53aa101b4f490968c788d1..5ce40ac728a60d4dfe0be3fc6c86181c
      }
  
 diff --git a/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift b/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
-index c38598d0e5b52cf1689015c20b89147bd309ec76..bc4eef43f7cae74850db769aa6fae9e631803296 100644
+index c38598d0e5b52cf1689015c20b89147bd309ec76..f8c459058a1583d73409602c30f724ee3033734c 100644
 --- a/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
 +++ b/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
 @@ -3,8 +3,9 @@ import Foundation
@@ -9160,7 +9160,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..bc4eef43f7cae74850db769aa6fae9e6
              )
          }
      }
-@@ -187,5 +329,14 @@ private struct ClaudeSessionLine: Decodable {
+@@ -187,5 +329,34 @@ private struct ClaudeSessionLine: Decodable {
      var type: String?
      var timestamp: String?
      var requestId: String?
@@ -9174,6 +9174,26 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..bc4eef43f7cae74850db769aa6fae9e6
 +    var attributionSkill: String?
 +    var attributionMcpServer: String?
      var message: Message?
++
++    private enum CodingKeys: String, CodingKey {
++        case type, timestamp, requestId, cwd, sessionId, isSidechain, effort, attributionSkill, attributionMcpServer, message
++    }
++
++    init(from decoder: any Decoder) throws {
++        let line = try decoder.container(keyedBy: CodingKeys.self)
++        type = try line.decodeIfPresent(String.self, forKey: .type)
++        timestamp = try line.decodeIfPresent(String.self, forKey: .timestamp)
++        requestId = try line.decodeIfPresent(String.self, forKey: .requestId)
++        cwd = try line.decodeIfPresent(String.self, forKey: .cwd)
++        message = try line.decodeIfPresent(Message.self, forKey: .message)
++        // Claude Code doesn't document its format. If one of these changes
++        // its type, only that detail is lost, not the response's tokens.
++        sessionId = try? line.decodeIfPresent(String.self, forKey: .sessionId)
++        isSidechain = try? line.decodeIfPresent(Bool.self, forKey: .isSidechain)
++        effort = try? line.decodeIfPresent(String.self, forKey: .effort)
++        attributionSkill = try? line.decodeIfPresent(String.self, forKey: .attributionSkill)
++        attributionMcpServer = try? line.decodeIfPresent(String.self, forKey: .attributionMcpServer)
++    }
  }
 diff --git a/UsageNow/Providers/Codex/CodexProvider.swift b/UsageNow/Providers/Codex/CodexProvider.swift
 index 0f72626f85f317a1b3ffadad46463fd86525ede6..107c5113ebfa2e6c3ea4701dc81a445dc48d1691 100644
@@ -11173,10 +11193,10 @@ index 85eae139a4429dcc204d1739877518e20f912f19..1e909df4b88aa518bc8a946f7940d482
      private func widget(_ provider: ProviderID, used: Double?) -> WidgetProviderSnapshot {
 diff --git a/UsageNowTests/TokenSourcesTests.swift b/UsageNowTests/TokenSourcesTests.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..a2c53e7be203de4f63616568f269b33f6670f78a
+index 0000000000000000000000000000000000000000..d092f954a6823ded0ccb76e79bccd45c49b27098
 --- /dev/null
 +++ b/UsageNowTests/TokenSourcesTests.swift
-@@ -0,0 +1,225 @@
+@@ -0,0 +1,244 @@
 +import AppKit
 +import Foundation
 +import SwiftUI
@@ -11227,6 +11247,25 @@ index 0000000000000000000000000000000000000000..a2c53e7be203de4f63616568f269b33f
 +        #expect(origin(#","effort":"xhigh","attributionSkill":"private-skill""#) == ActivityOrigin(usesSkill: true, effort: .xhigh))
 +        #expect(origin(#","attributionMcpServer":"private-server","attributionSkill":null,"effort":"new""#) == ActivityOrigin(usesMCP: true, effort: .other))
 +        #expect(origin(#","attributionMcpServer":"""#) == ActivityOrigin())
++    }
++
++    /// A detail for the card must never cost a response its tokens.
++    @Test(arguments: ["sessionId", "isSidechain", "effort", "attributionSkill", "attributionMcpServer"])
++    func aDetailOfAnotherTypeLosesOnlyItself(field: String) throws {
++        let good = line(1, sidechain: true, extra: #","effort":"high","attributionSkill":"a","attributionMcpServer":"b""#)
++        let json = try #require(try JSONSerialization.jsonObject(with: Data(good.utf8)) as? [String: Any])
++        for value in [["level": "high"], ["high"], 3, NSNull()] as [Any] {
++            var changed = json
++            changed[field] = value
++            var state = ClaudeSessionFileState()
++            ClaudeSessionParser.fold(try JSONSerialization.data(withJSONObject: changed), into: &state, fileKey: "s-file.jsonl", since: .distantPast)
++            let record = try #require(state.records.first)
++            #expect(record.tokens == 100)
++            #expect(record.breakdown?.output == 40)
++            #expect(record.session == (field == "sessionId" ? "s-file" : "s-1"))
++            #expect(record.origin == ActivityOrigin(isSubagent: field != "isSidechain", usesSkill: field != "attributionSkill",
++                                                    usesMCP: field != "attributionMcpServer", effort: field == "effort" ? nil : .high))
++        }
 +    }
 +
 +    @Test func anOriginSurvivesItsByte() {
