@@ -8,7 +8,7 @@ for cli_arch in $ARCHS; do
     cli_part="$cli_work/usagenow-$cli_arch"
     xcrun swiftc -O -swift-version 6 -sdk "$SDKROOT" -target "$cli_arch-apple-macosx15.0" \
         -module-cache-path "$cli_work/modules" \
-        "$SRCROOT/Shared/CLI/StatusCommand.swift" "$SRCROOT/CLI/main.swift" -o "$cli_part"
+        "$SRCROOT/Shared/CLI/StatusCommand.swift" "$SRCROOT/Shared/Widget/SnapshotLocation.swift" "$SRCROOT/CLI/main.swift" -o "$cli_part"
     cli_parts+=("$cli_part")
 done
 cli_output="$cli_work/usagenow"

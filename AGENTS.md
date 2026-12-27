@@ -61,9 +61,9 @@ Already decided against: a yearly recap card, decorative animations, reading Cla
 | `./test.sh` | The most important tests, about a minute | Mac, Xcode 26 or later |
 | `./test.sh -only-testing:UsageNowTests/<suite>` | One suite more | Mac |
 | `./test.sh --all` | Every test, once before the pull request | Mac |
-| `./install.sh` | Builds the app and installs it over the copy on this Mac | Mac, ask your person first |
+| `./install.sh` | Builds the app and installs it over the copy on this Mac | Mac, Xcode, ask your person first |
 
-Without a Mac you can still edit: CI builds and tests each pull request on macOS. For someone's first pull request a maintainer has to start CI. Never write that something works before you saw it pass, and list what you couldn't check. Widgets, menus and live limits only show their real behavior in an installed copy.
+**No Mac, or a Mac without Xcode?** Go on anyway, and don't send your person off to install Xcode: it is a very large download and not needed. Edit the code, run `check-repo.sh`, and let CI build and test the pull request on macOS. Read its log when it fails (`gh pr checks`, `gh run view --log-failed`). For someone's first pull request a maintainer has to start CI. Never write that something works before you saw it pass, and list what you couldn't check. Widgets, menus and live limits only show their real behavior in an installed copy.
 
 To look at a view without real data, start a Debug build with `-UsageNowMockCodex critical -UsageNowMockClaude normal`. The scenarios are in `UsageNow/Providers/Mock/MockUsage.swift`.
 
@@ -86,4 +86,4 @@ To look at a view without real data, start a Debug build with `-UsageNowMockCode
 - Prices come from the provider's official page. New parsing and pricing logic comes with tests.
 - No new dependency, and no names, logos or icons of UsageNow. See the README credits.
 - Code, commits, issues and pull requests are in English. Talk to your person in their language.
-- Changes to `install.sh`, `UsageNow/Resources/update.sh`, `UpdateController.swift` or `.github/` run on other people's Macs. Keep them small and explain every line in the pull request.
+- Changes to `install.sh`, `scripts/package.sh`, `get.sh` and `update.sh` in `UsageNow/Resources`, `UpdateController.swift` or `.github/` run on other people's Macs. Keep them small and explain every line in the pull request.

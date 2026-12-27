@@ -189,14 +189,16 @@ struct GeneralSettingsView: View {
             Section {
                 Toggle("Check for updates automatically", isOn: $updates.checksAutomatically)
                 Toggle("Install updates automatically", isOn: $updates.installsAutomatically)
-                    .disabled(!updates.checksAutomatically || !updates.hasXcode)
+                    .disabled(!updates.checksAutomatically || updates.needsXcode)
                 UpdateRow(updates: updates)
             } footer: {
                 Group {
                     if !updates.isSupported {
                         Text("Updates are off in this build")
-                    } else if !updates.hasXcode {
+                    } else if updates.needsXcode {
                         Text("Updates are built on this Mac, which needs Xcode 26 or later. Install it from the App Store, open it once, then check again.")
+                    } else if !updates.buildsFromSource {
+                        Text("Token Lens asks GitHub once a day and sends no information about you. An update is downloaded from there, then Token Lens restarts.")
                     } else {
                         Text("Token Lens asks GitHub once a day and sends no information about you. An update is built on this Mac with Xcode, then Token Lens restarts.")
                     }

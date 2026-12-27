@@ -44,7 +44,7 @@ Xcode reads the folders directly, so a new file only has to be in the right one.
 | Which sessions used the tokens | `Domain/TokenSources.swift`, `Features/Overview/TokenSourcesView.swift` |
 | Costs | `Shared/Domain/ModelPricing.swift`, `Shared/Resources/ModelPrices.json` |
 | Alerts | `Domain/LimitNotice.swift`, `Services/LimitNotifier.swift` |
-| Updates | `Services/UpdateController.swift`, `Resources/update.sh`, `install.sh` |
+| Updates | `Services/UpdateController.swift`, `Resources/get.sh`, `Resources/update.sh`, `install.sh` |
 
 ## Reading sessions
 
@@ -75,9 +75,20 @@ Add a folder under `Providers` with a type that implements `UsageProvider`, list
 
 ## Builds and updates
 
-Without `Config/Local.xcconfig` the app is signed ad hoc: everything works except the desktop widget, which needs an App Group and so an Apple team. Debug builds have their own identifier, settings and widget.
+After a merge to `main`, CI publishes `build-<n>` once all checks passed, if anything in the app changed. `scripts/package.sh` makes its files: the app as a zip for Apple silicon and Intel, a checksum and `get.sh`. CI installs exactly these files before it publishes them.
 
-After a merge to `main`, CI publishes `build-<n>` once all checks passed, if anything in the app changed. The app asks GitHub for the newest one each day. There is no app to download, because macOS blocks apps from the internet that aren't notarized, which needs a paid certificate. `update.sh` fetches the source of that tag instead, and its `install.sh` builds it, waits for the app to quit, swaps the two copies and opens the new one. If anything fails before the swap, nothing has changed. The previous version is kept in `~/Library/Application Support/Token Lens`, the log in `~/Library/Logs/Token Lens`.
+| Copy | Signed | Updates |
+| --- | --- | --- |
+| From a release | ad hoc | `get.sh` downloads the new zip |
+| From `./install.sh` | with `Config/Local.xcconfig`, or ad hoc | `update.sh` fetches the source, `install.sh` builds it |
+
+`TokenLensUpdates` in the property list says which one a copy is. Both end in `get.sh`: it waits for the app to quit, swaps the two copies and opens the new one. If anything fails before the swap, nothing has changed. The previous version is kept in `~/Library/Application Support/Token Lens`, the log in `~/Library/Logs/Token Lens`.
+
+Ad-hoc signed apps open without a warning only if the file isn't marked as quarantined. Browsers set that mark, `curl` doesn't. Notarization would remove the difference and needs a paid membership.
+
+## The widget's data
+
+The app writes `widget-snapshot.json`, the widget and `tokenlens` read it. `SnapshotLocation` decides where it is. With an Apple team it is in an App Group. Without one it is in `~/Library/Application Support/Token Lens/Widget`, and an entitlement lets the sandboxed widget read this folder and no other. Debug builds have their own identifier, settings and folder.
 
 ## Taking changes from UsageNow
 

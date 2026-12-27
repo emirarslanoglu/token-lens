@@ -89,7 +89,7 @@ struct WidgetInstallation: Sendable {
               widget.object(forInfoDictionaryKey: "CFBundleVersion") as? String == build,
               let executableURL = widget.executableURL else { return nil }
         let group = bundle.object(forInfoDictionaryKey: "UsageNowAppGroupIdentifier") as? String
-        let team = group?.split(separator: ".").first.map(String.init)
+        let team = group.flatMap { SnapshotLocation.hasTeam($0) ? String($0.prefix(10)) : nil }
         self.init(appURL: appURL, extensionURL: extensionURL, executableURL: executableURL, build: build, widgetIdentifier: appID + ".Widget", teamIdentifier: team)
     }
 

@@ -34041,6 +34041,82 @@
         }
       }
     },
+    "Token Lens asks GitHub once a day and sends no information about you. An update is downloaded from there, then Token Lens restarts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Lens fragt einmal am Tag bei GitHub nach und sendet keine Informationen über dich. Ein Update wird von dort geladen, danach startet Token Lens neu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Lens consulta GitHub una vez al día y no envía información sobre ti. La actualización se descarga de allí y después Token Lens se reinicia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Lens interroge GitHub une fois par jour et n’envoie aucune information sur vous. La mise à jour y est téléchargée, puis Token Lens redémarre."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Lens בודק ב‑GitHub פעם ביום ואינו שולח מידע עליכם. העדכון יורד משם, ולאחר מכן Token Lens מופעל מחדש."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Lensは1日1回GitHubに確認し、あなたに関する情報は送信しません。アップデートはGitHubからダウンロードされ、その後Token Lensが再起動します。"
+          }
+        },
+        "kk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Lens GitHub-ты күніне бір рет тексереді және сіз туралы ақпарат жібермейді. Жаңарту сол жерден жүктеледі, содан кейін Token Lens қайта іске қосылады."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Lens는 하루에 한 번 GitHub를 확인하며 사용자에 관한 정보를 보내지 않습니다. 업데이트는 GitHub에서 다운로드되고 Token Lens가 재시동됩니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Lens raadpleegt GitHub één keer per dag en verstuurt geen informatie over jou. Een update wordt daar gedownload, daarna start Token Lens opnieuw."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Token Lens consulta o GitHub uma vez por dia e não envia informações sobre você. A atualização é baixada de lá e depois o Token Lens reinicia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Lens обращается к GitHub раз в день и не отправляет сведений о вас. Обновление загружается оттуда, затем Token Lens перезапускается."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Lens günde bir kez GitHub’a sorar ve sizinle ilgili bilgi göndermez. Güncelleme oradan indirilir, ardından Token Lens yeniden açılır."
+          }
+        },
+        "uz": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Lens kuniga bir marta GitHub’ni tekshiradi va siz haqingizda ma’lumot yubormaydi. Yangilanish o‘sha yerdan yuklab olinadi, so‘ng Token Lens qayta ishga tushadi."
+          }
+        }
+      }
+    },
     "Token Lens icon": {
       "extractionState": "manual",
       "localizations": {
