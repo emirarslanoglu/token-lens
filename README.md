@@ -10,23 +10,23 @@ The illustration uses sample data.
 
 ## Quick start
 
-You'll need macOS 15 or later and Xcode 26 or later. Open Xcode once so that it can finish its setup.
+You'll need macOS 15 or later. Open **Terminal**, paste this line and press Return:
 
 ```bash
-git clone https://github.com/emirarslanoglu/token-lens.git
-cd token-lens
-./install.sh
+curl -fsSL https://github.com/emirarslanoglu/token-lens/releases/latest/download/get.sh | bash
 ```
 
-This builds the app on your Mac and puts it into your Applications folder. Enable your providers in Settings.
+It downloads the app, compares its checksum, puts it into your Applications folder and opens it. You can [read the script](UsageNow/Resources/get.sh) first. Enable your providers in Settings.
 
-The desktop widget needs an Apple developer team, because the app and the widget share a file. Copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig`, fill in your team and run `./install.sh` again. Everything else works without it. The optional command line tool is called [`tokenlens`](docs/cli.md).
+To install without Terminal, download **Token-Lens.zip** from the [latest release](https://github.com/emirarslanoglu/token-lens/releases/latest), unzip it and move the app into Applications. macOS then blocks the first start, because Token Lens isn't notarized: that needs a paid Apple membership. Go to **System Settings › Privacy & Security** and click [**Open Anyway**](https://support.apple.com/en-us/102445).
+
+The optional command line tool is called [`tokenlens`](docs/cli.md). To build the app yourself, see [Development](#development).
 
 ### Updates
 
-Token Lens asks GitHub once a day whether there is a new build and shows it in the menu bar window. **Update Now** fetches its source, builds it on your Mac and restarts the app, which takes a few minutes. **Settings › General** has a switch to install new builds by themselves and one to turn the check off. The check sends no information about you.
+Token Lens asks GitHub once a day whether there is a new build and shows it in the menu bar window. **Update Now** downloads it and restarts the app. **Settings › General** has a switch to install new builds by themselves and one to turn the check off. The check sends no information about you.
 
-There is no app to download: macOS blocks downloaded apps that Apple hasn't notarized, and that needs a paid certificate.
+If you connected a provider with an API key, macOS may ask after an update whether Token Lens can use the key.
 
 ## Help with your own agent
 
@@ -96,14 +96,15 @@ When Claude Code or Codex deletes old sessions, their counts stay in the index a
 
 ## Development
 
-Open `UsageNow.xcodeproj`, or work from the command line:
+You'll need Xcode 26 or later. Open `UsageNow.xcodeproj`, or work from the command line:
 
 ```bash
+./install.sh               # builds this checkout and installs it
 ./test.sh                  # the most important tests, --all for every test
 ./scripts/check-repo.sh    # private data, translations, prices
 ```
 
-Tests use synthetic records. GitHub Actions builds the app, runs every test and tries an install and an update for each pull request. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains the code and [AGENTS.md](AGENTS.md) how to work on it.
+Without Xcode you can still change the code. GitHub Actions builds the app, runs every test and tries an install and an update for each pull request. Tests use synthetic records. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains the code and [AGENTS.md](AGENTS.md) how to work on it.
 
 ## License and credits
 

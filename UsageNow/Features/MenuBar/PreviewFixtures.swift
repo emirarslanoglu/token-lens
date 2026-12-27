@@ -7,7 +7,7 @@ enum PreviewFixtures {
     @MainActor static func updates(available build: Int) -> UpdateController {
         UpdateController(
             defaults: UserDefaults(suiteName: "preview")!,
-            installation: .init(app: URL(filePath: "/Applications/Token Lens.app"), build: build - 1, script: URL(filePath: "/usr/bin/false")),
+            installation: .init(app: URL(filePath: "/Applications/Token Lens.app"), build: build - 1, method: .download, script: URL(filePath: "/usr/bin/false")),
             available: AppRelease(build: build, page: URL(string: "https://github.com/emirarslanoglu/token-lens/releases/tag/build-\(build)")!),
             run: { _, _, _ in false }
         )

@@ -23,8 +23,8 @@ case ["--version"]:
 case ["status"], ["status", "--json"]:
     guard let group = app?.object(forInfoDictionaryKey: "UsageNowAppGroupIdentifier") as? String,
           !group.contains("/"), !group.isEmpty else { fail("run the command bundled with Token Lens.", code: 1) }
-    let file = FileManager.default.homeDirectoryForCurrentUser
-        .appending(path: "Library/Group Containers").appending(path: group).appending(path: "widget-snapshot.json")
+    let file = SnapshotLocation.folder(group: group, home: FileManager.default.homeDirectoryForCurrentUser)
+        .appending(path: SnapshotLocation.fileName)
     guard let reader = try? FileHandle(forReadingFrom: file) else {
         fail("snapshot unavailable. Open Token Lens to create it.", code: 1)
     }

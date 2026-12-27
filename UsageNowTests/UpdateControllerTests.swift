@@ -27,7 +27,7 @@ private func release(_ tag: String, page: String = "https://github.com/emirarsla
 struct UpdateControllerTests {
     private let defaults: UserDefaults
     private let installation = UpdateController.Installation(
-        app: URL(filePath: "/Applications/Token Lens.app"), build: 40, script: URL(filePath: "/usr/bin/false"))
+        app: URL(filePath: "/Applications/Token Lens.app"), build: 40, method: .download, script: URL(filePath: "/usr/bin/false"))
 
     init() {
         let suite = "UpdateControllerTests.\(UUID().uuidString)"
@@ -40,8 +40,11 @@ struct UpdateControllerTests {
         var succeeds = false
     }
 
-    private func controller(_ stub: GitHubStub, xcode: Bool = true, runs: Runs = Runs()) -> UpdateController {
-        UpdateController(defaults: defaults, installation: installation, transport: stub, findXcode: { xcode },
+    private func controller(_ stub: GitHubStub, method: UpdateController.Installation.Method = .download, xcode: Bool = false,
+                            runs: Runs = Runs()) -> UpdateController {
+        var installation = installation
+        installation.method = method
+        return UpdateController(defaults: defaults, installation: installation, transport: stub, findXcode: { xcode },
                          run: { _, release, _ in runs.tags.append(release.tag); return runs.succeeds })
     }
 
@@ -124,14 +127,16 @@ struct UpdateControllerTests {
         #expect(runs.tags == ["build-41", "build-41"])
     }
 
-    @Test func withoutXcodeAnUpdateIsShownButNotInstalled() async {
+    /// Only a copy built from the source needs Xcode for its updates.
+    @Test(arguments: [(UpdateController.Installation.Method.download, false, true), (.source, true, true), (.source, false, false)])
+    func needsXcodeOnlyToBuildTheSource(method: UpdateController.Installation.Method, xcode: Bool, installs: Bool) async {
         let runs = Runs()
-        let updates = controller(GitHubStub(release("build-41")), xcode: false, runs: runs)
+        let updates = controller(GitHubStub(release("build-41")), method: method, xcode: xcode, runs: runs)
         await updates.check()
         await updates.install()
         #expect(updates.available?.build == 41)
-        #expect(!updates.canInstall)
-        #expect(runs.tags.isEmpty)
+        #expect(updates.needsXcode == !installs)
+        #expect(runs.tags == (installs ? ["build-41"] : []))
     }
 
     @Test func theScriptsStepsAreShown() {
@@ -153,13 +158,15 @@ struct UpdateControllerTests {
         #expect(await stub.requests.isEmpty)
     }
 
-    /// The script gets a tag and a path from the app and checks both itself.
-    @Test(arguments: [["main", "/Applications/Token Lens.app"], ["build-41;ls", "/Applications/Token Lens.app"], ["build-41", "/Applications"]])
-    func theScriptRefusesAnythingButABuildTag(arguments: [String]) throws {
-        let script = try #require(Bundle.main.url(forResource: "update", withExtension: "sh"))
+    /// The scripts get a tag and a path from the app and check both themselves.
+    @Test(arguments: [("main", "/Applications/Token Lens.app"), ("build-41;ls", "/Applications/Token Lens.app"), ("build-41", "/Applications")],
+          [UpdateController.Installation.Method.download, .source])
+    func theScriptRefusesAnythingButABuildTag(arguments: (String, String), method: UpdateController.Installation.Method) throws {
+        let script = try #require(Bundle.main.url(forResource: method.script, withExtension: "sh"))
         let process = Process()
         process.executableURL = URL(filePath: "/bin/bash")
-        process.arguments = [script.path] + arguments
+        process.arguments = [script.path] + (method == .download
+            ? ["--tag", arguments.0, "--replace", arguments.1, "--from-app"] : [arguments.0, arguments.1])
         try process.run()
         process.waitUntilExit()
         #expect(process.terminationStatus == 2)

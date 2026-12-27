@@ -33,11 +33,10 @@ struct AppRelease: Equatable, Sendable {
 
 /// Finds new versions on GitHub and installs them.
 ///
-/// Token Lens has no paid Apple certificate, and macOS blocks downloaded
-/// apps without one. So an update isn't a download of an app: `update.sh`
-/// fetches the published source and builds it on this Mac, signed the way
-/// the installed copy is. That needs Xcode. Without it, the app only says
-/// that there is a new version.
+/// CI publishes a finished app with every version, and `get.sh` downloads it,
+/// compares its checksum and puts it in place. A copy that someone built
+/// from the source stays one: its update fetches the new source and builds it
+/// with the same signing settings, which needs Xcode.
 ///
 /// A check is a plain request to GitHub's public API without any identifier.
 @MainActor
@@ -60,8 +59,23 @@ final class UpdateController {
 
     /// The copy of the app that would be replaced.
     struct Installation: Sendable {
+        /// As `TokenLensUpdates` in the property list says.
+        enum Method: String, Sendable {
+            case download, source
+
+            var script: String { self == .download ? "get" : "update" }
+
+            func arguments(for release: AppRelease, replacing app: URL) -> [String] {
+                switch self {
+                case .download: ["--tag", release.tag, "--replace", app.path, "--from-app"]
+                case .source: [release.tag, app.path]
+                }
+            }
+        }
+
         var app: URL
         var build: Int
+        var method: Method
         var script: URL
 
         /// `nil` for a copy in Xcode's build folder and in unit tests.
@@ -70,13 +84,16 @@ final class UpdateController {
             guard !defaults.bool(forKey: "UsageNowTesting"),
                   WidgetInstallation.isInstalledApp(app, homeDirectory: FileManager.default.homeDirectoryForCurrentUser),
                   let build = (bundle.object(forInfoDictionaryKey: "CFBundleVersion") as? String).flatMap({ Int($0) }),
-                  let script = bundle.url(forResource: "update", withExtension: "sh") else { return nil }
-            self.init(app: app, build: build, script: script)
+                  let updates = bundle.object(forInfoDictionaryKey: "TokenLensUpdates") as? String,
+                  let method = Method(rawValue: updates),
+                  let script = bundle.url(forResource: method.script, withExtension: "sh") else { return nil }
+            self.init(app: app, build: build, method: method, script: script)
         }
 
-        init(app: URL, build: Int, script: URL) {
+        init(app: URL, build: Int, method: Method, script: URL) {
             self.app = app
             self.build = build
+            self.method = method
             self.script = script
         }
     }
@@ -103,7 +120,7 @@ final class UpdateController {
     /// Newer than this copy.
     private(set) var available: AppRelease?
     private(set) var lastCheckedAt: Date?
-    /// Whether this Mac can build an update. Known after the first check.
+    /// Whether this Mac can build the source. Known after the first check.
     private(set) var hasXcode = true
 
     var checksAutomatically: Bool {
@@ -120,8 +137,10 @@ final class UpdateController {
 
     /// False for copies that run from Xcode's build folder.
     var isSupported: Bool { installation != nil }
+    var buildsFromSource: Bool { installation?.method == .source }
+    var needsXcode: Bool { buildsFromSource && !hasXcode }
     var canCheckForUpdates: Bool { isSupported && !phase.isBusy }
-    var canInstall: Bool { available != nil && hasXcode && !phase.isBusy }
+    var canInstall: Bool { available != nil && !needsXcode && !phase.isBusy }
 
     init(
         defaults: UserDefaults = .standard,
@@ -169,7 +188,7 @@ final class UpdateController {
     func check(now: Date = .now) async {
         guard let installation, canCheckForUpdates else { return }
         phase = .checking
-        hasXcode = await findXcode()
+        if buildsFromSource { hasXcode = await findXcode() }
         var request = URLRequest(url: Self.latest)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.setValue("TokenLens", forHTTPHeaderField: "User-Agent")
@@ -192,7 +211,7 @@ final class UpdateController {
         await install()
     }
 
-    /// Builds the new version. When it is ready the script says so, the app
+    /// Fetches the new version. When it is ready the script says so, the app
     /// quits, and the script puts the new copy in its place and opens it.
     func install() async {
         guard let installation, let release = available, canInstall else { return }
@@ -229,7 +248,7 @@ final class UpdateController {
     }
 }
 
-/// Runs `update.sh`, which goes on after the app has quit.
+/// Runs the script, which goes on after the app has quit.
 @MainActor enum UpdateRunner {
     /// Looks for Xcode without starting a tool: on a Mac without developer
     /// tools, macOS would answer that with an offer to install them.
@@ -247,7 +266,7 @@ final class UpdateController {
         let process = Process()
         process.executableURL = URL(filePath: "/bin/bash")
         // Arguments, never spliced into the script.
-        process.arguments = [installation.script.path, release.tag, installation.app.path]
+        process.arguments = [installation.script.path] + installation.method.arguments(for: release, replacing: installation.app)
         let output = Pipe()
         process.standardOutput = output
         process.standardInput = FileHandle.nullDevice

@@ -26,12 +26,12 @@ struct UpdateRow: View {
         }
         if let available = updates.available {
             Link("What’s New", destination: available.page)
-            if updates.hasXcode {
+            if !updates.needsXcode {
                 Button("Update Now") { Task { await updates.install() } }
                     .disabled(!updates.canInstall)
             }
         }
-        if !compact, updates.available == nil || !updates.hasXcode {
+        if !compact, updates.available == nil || updates.needsXcode {
             Button("Check Now") { Task { await updates.check() } }
                 .disabled(!updates.canCheckForUpdates)
         }

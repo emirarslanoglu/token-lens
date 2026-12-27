@@ -1,11 +1,11 @@
 import Foundation
 
-/// Reads and writes the widget snapshot in the App Group container.
+/// Reads and writes the widget snapshot in the folder both share.
 ///
 /// The main app writes; the widget only reads. Nothing else is stored
 /// there, and the file holds no credentials or provider files.
 struct WidgetSnapshotStore: Sendable {
-    static let fileName = "widget-snapshot.json"
+    static let fileName = SnapshotLocation.fileName
 
     /// The App Group both targets declare. Read from the bundle so the
     /// build settings stay the single source of truth.
@@ -14,10 +14,14 @@ struct WidgetSnapshotStore: Sendable {
             ?? "group.com.usagenow.UsageNow"
     }
 
-    /// `nil` when the App Group container isn't available — for example an
-    /// ad-hoc signed build without the entitlement. Callers degrade quietly.
+    /// `nil` when a build with a team can't reach its App Group container.
+    /// Callers degrade quietly.
     static func shared() -> WidgetSnapshotStore? {
-        guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupIdentifier) else {
+        let group = appGroupIdentifier
+        guard SnapshotLocation.hasTeam(group) else {
+            return WidgetSnapshotStore(directory: SnapshotLocation.standaloneFolder(group: group, home: SnapshotLocation.home))
+        }
+        guard let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) else {
             Log.app.debug("App Group container unavailable; widget snapshot disabled")
             return nil
         }
@@ -30,7 +34,8 @@ struct WidgetSnapshotStore: Sendable {
 
     func write(_ snapshot: WidgetSnapshot) throws {
         let data = try JSONEncoder.widget.encode(snapshot)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o700])
         try data.write(to: fileURL, options: .atomic)
     }
 

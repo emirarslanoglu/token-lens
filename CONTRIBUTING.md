@@ -21,7 +21,7 @@ To let it carry on by itself, add: *After that, keep going with the next open is
 
 What helps:
 
-- **A Mac with Xcode 26** lets the agent build and try the app. Without one it can still write code, and GitHub tests it.
+- **You don't need Xcode, or even a Mac.** The agent changes the code, and GitHub builds the app and tests it. With Xcode 26 on a Mac, the agent can also try the change right away.
 - **A free GitHub account** is needed to send the change here. The agent can guide you through `gh auth login`.
 - **Your eyes.** Ask for a picture before and after, and say if something is confusing.
 

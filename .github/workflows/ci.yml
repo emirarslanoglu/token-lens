@@ -37,32 +37,72 @@ jobs:
           path: ${{ runner.temp }}/tests.xcresult
           retention-days: 7
 
-  # What a person's Mac does for an update: a Release build without a signing
-  # team, installed over an older copy.
+  # Builds the files of the next release and tries them the way people get
+  # them: a first install, an update from the app, an update from the source.
   install:
     name: Install (macOS)
     runs-on: macos-26
     timeout-minutes: 30
+    outputs:
+      number: ${{ steps.next.outputs.number }}
+      last: ${{ steps.next.outputs.last }}
+      changed: ${{ steps.next.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
-      - run: ./install.sh --build 1
-      - name: Update that copy the way the app does
+        with:
+          fetch-depth: 0
+      - id: next
         run: |
-          app="$HOME/Applications/Token Lens.app"
-          [[ -d "$app" ]] || app="/Applications/Token Lens.app"
-          pkill -f "^$app/Contents/MacOS/" || true
-          ./install.sh --build 2 --replace "$app" --from-app | tee steps.txt
+          last=$(git tag --list 'build-*' --sort=-version:refname | head -1)
+          changed=true
+          if git diff --quiet "$last" HEAD -- UsageNow UsageNowWidget Shared CLI Config UsageNow.xcodeproj \
+              CHANGELOG.md scripts/build-cli.sh scripts/package.sh install.sh; then
+            changed=false
+          fi
+          number=$((${last#build-} + 1))
+          printf '%s\n' "last=$last" "number=$number" "changed=$changed" | tee -a "$GITHUB_OUTPUT"
+      - run: ./scripts/package.sh ${{ steps.next.outputs.number }} "$RUNNER_TEMP/release"
+      - run: ./scripts/package.sh 1 "$RUNNER_TEMP/older"
+      - name: Install, then update twice
+        env:
+          number: ${{ steps.next.outputs.number }}
+        run: |
+          "$RUNNER_TEMP/older/get.sh" --file "$RUNNER_TEMP/older/Token-Lens.zip"
+          app="/Applications/Token Lens.app"
+          [[ -d "$app" ]] || app="$HOME/Applications/Token Lens.app"
+          build() { defaults read "$app/Contents/Info" CFBundleVersion; }
+          quit() { pkill -f "^$app/Contents/MacOS/" || true; }
+          sleep 5
+          pgrep -f "^$app/Contents/MacOS/"
+          test "$(build)" = 1
+          quit
+          "$RUNNER_TEMP/release/get.sh" --file "$RUNNER_TEMP/release/Token-Lens.zip" --replace "$app" --from-app > steps.txt
+          printf 'STEP download\nSTEP install\nREADY\n' | diff - steps.txt
+          test "$(build)" = "$number"
+          quit
+          ./install.sh --build $((number + 1)) --replace "$app" --from-app > steps.txt
           printf 'STEP build\nSTEP install\nREADY\n' | diff - steps.txt
-          test "$(defaults read "$app/Contents/Info" CFBundleVersion)" = 2
+          test "$(build)" = $((number + 1))
           codesign --verify --deep --strict "$app"
           test -f "$HOME/Library/Application Support/Token Lens/Previous version.zip"
           test ! -e "$(dirname "$app")/.token-lens-old"
+      - name: A damaged download changes nothing
+        run: |
+          cd "$RUNNER_TEMP/older"
+          echo x >> Token-Lens.zip
+          if ./get.sh --file Token-Lens.zip; then exit 1; fi
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+          retention-days: 3
 
-  # Every change to the app that reaches main becomes a version the app offers
-  # as an update. There is nothing to download: the update builds this tag.
+  # Every change to the app that reaches main becomes a version: exactly the
+  # files that were tried above. The app offers it as an update.
   publish:
     name: Publish
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.install.outputs.changed == 'true'
     needs: [repository, test, install]
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -70,18 +110,14 @@ jobs:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
         with:
-          fetch-depth: 0
+          name: release
+          path: release
       - run: |
-          last=$(git tag --list 'build-*' --sort=-version:refname | head -1)
-          if [[ -n "$last" ]] && git diff --quiet "$last" HEAD -- \
-              UsageNow UsageNowWidget Shared CLI Config UsageNow.xcodeproj CHANGELOG.md scripts/build-cli.sh install.sh; then
-            echo "The app is the same as in $last."
-            exit 0
-          fi
-          number=${last#build-}
-          number=$((${number:-39} + 1))
-          gh release create "build-$number" --target "$GITHUB_SHA" --title "Build $number" --latest \
-              --generate-notes ${last:+--notes-start-tag "$last"}
+          (cd release && sha256sum --check Token-Lens.zip.sha256)
+          gh release create "build-${{ needs.install.outputs.number }}" release/* --target "$GITHUB_SHA" \
+              --title "Build ${{ needs.install.outputs.number }}" --latest \
+              --generate-notes --notes-start-tag "${{ needs.install.outputs.last }}"

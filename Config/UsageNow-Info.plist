@@ -16,6 +16,9 @@
 	</array>
 	<key>UsageNowAppGroupIdentifier</key>
 	<string>$(USAGENOW_APP_GROUP)$(USAGENOW_BUILD_SUFFIX)</string>
+	<!-- "download" in the builds CI publishes. Others update by building the source. -->
+	<key>TokenLensUpdates</key>
+	<string>$(LENS_UPDATES)</string>
 	<!-- Empty unless a release sets USAGENOW_TELEMETRY_ENDPOINT; empty means telemetry is off. -->
 	<key>UsageNowTelemetryEndpoint</key>
 	<string>$(USAGENOW_TELEMETRY_ENDPOINT)</string>

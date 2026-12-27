@@ -18,7 +18,7 @@ tokenlens --help
 tokenlens --version
 ```
 
-The command reads only `widget-snapshot.json` from the same build's App Group.
+The command reads only `widget-snapshot.json`, which the same build writes.
 It does not start Token Lens, refresh providers, inspect tool folders or credentials,
 or access the network. With the app closed it reports the saved snapshot and its
 age. Open Token Lens to get a new reading. Debug builds read only their Debug group.
