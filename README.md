@@ -62,7 +62,7 @@ The history reader works independently of live quota checks. Missing local recor
 
 ### Reading index
 
-For Claude Code and Codex, Token Lens remembers how far it read each session file, so a launch or All Time only reads what was added since. The index is in `~/Library/Caches/<bundle identifier>/SessionIndex`, readable only by you. It holds timestamps, response identifiers, model names, limit notices and token counts. It holds no text from sessions and no folder names. Deleting it is safe: the next launch reads every session again.
+For Claude Code and Codex, Token Lens remembers how far it read each session file, so a launch or All Time only reads what was added since. The index is in `~/Library/Caches/<bundle identifier>/SessionIndex`, readable only by you. It holds timestamps, response identifiers, model names and token counts. It also holds the usage limits recorded in the sessions: limit notices from Claude Code, and the plan type and limit windows (length, percent used, reset time) from Codex. It holds no text from sessions and no folder names. Deleting it is safe: the next launch reads every session again.
 
 A session still in use is written again only after five quiet minutes or 4 MB of growth, which keeps disk writes small. Deleted sessions leave the index, and with it the totals.
 

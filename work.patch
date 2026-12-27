@@ -1,15 +1,13 @@
-diff --git a/Config/LensArchive.h b/Config/LensArchive.h
-index db4277161284787ed7cdd0c31114ce99cf87b2f4..b262eed20aa966fe355992a3a5083ce0dba76fbe 100644
---- a/Config/LensArchive.h
-+++ b/Config/LensArchive.h
-@@ -1,3 +1,7 @@
- #include <stddef.h>
- int lens_archive(const char *path, void *context,
-                  int (*consume)(void *, const unsigned char *, size_t));
-+
-+/// Whether `marker` appears anywhere in `data`. Compares its first and last
-+/// byte with 16 places at a time and looks closer only where both match.
-+int lens_contains(const unsigned char *data, size_t size, const unsigned char *marker, size_t length);
+diff --git a/Config/Bridging.h b/Config/Bridging.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..51e625e290127884c136d94c82fc84f8d7a3b08c
+--- /dev/null
++++ b/Config/Bridging.h
+@@ -0,0 +1,4 @@
++// The C functions Swift calls. LensArchive.h is copied here on a Mac only, so
++// work.patch must not change it.
++#include "LensArchive.h"
++#include "../UsageNow/Providers/Shared/ByteSearch.h"
 diff --git a/Shared/Domain/ModelPricing.swift b/Shared/Domain/ModelPricing.swift
 index 7fc1456ba28712de95774a0e1986240c0d6f6173..6d4153cf92a526efa0373b12f3f37fa3d44eb978 100644
 --- a/Shared/Domain/ModelPricing.swift
@@ -1853,7 +1851,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
    },
    "version": "1.0"
 diff --git a/UsageNow.xcodeproj/project.pbxproj b/UsageNow.xcodeproj/project.pbxproj
-index ccd25da921ca10c3aeac6b9168dafcd953381a39..c76f5e4310b1a1caf6c323c9093a40dfb5a25ce0 100644
+index ccd25da921ca10c3aeac6b9168dafcd953381a39..a8b5500ae33a3349f80d2c806c2795f16cca25f6 100644
 --- a/UsageNow.xcodeproj/project.pbxproj
 +++ b/UsageNow.xcodeproj/project.pbxproj
 @@ -405,7 +405,7 @@
@@ -1865,6 +1863,24 @@ index ccd25da921ca10c3aeac6b9168dafcd953381a39..c76f5e4310b1a1caf6c323c9093a40df
  				GCC_PREPROCESSOR_DEFINITIONS = (
  					"DEBUG=1",
  					"$(inherited)",
+@@ -525,7 +525,7 @@
+ 				PRODUCT_BUNDLE_IDENTIFIER = "$(LENS_APP_ID)$(USAGENOW_BUILD_SUFFIX)";
+ 				PRODUCT_NAME = "Token Lens";
+ 				PRODUCT_MODULE_NAME = UsageNow;
+-				SWIFT_OBJC_BRIDGING_HEADER = "Config/LensArchive.h";
++				SWIFT_OBJC_BRIDGING_HEADER = "Config/Bridging.h";
+ 				SWIFT_EMIT_LOC_STRINGS = YES;
+ 			};
+ 			name = Debug;
+@@ -555,7 +555,7 @@
+ 				PRODUCT_BUNDLE_IDENTIFIER = "$(LENS_APP_ID)";
+ 				PRODUCT_NAME = "Token Lens";
+ 				PRODUCT_MODULE_NAME = UsageNow;
+-				SWIFT_OBJC_BRIDGING_HEADER = "Config/LensArchive.h";
++				SWIFT_OBJC_BRIDGING_HEADER = "Config/Bridging.h";
+ 				SWIFT_EMIT_LOC_STRINGS = YES;
+ 			};
+ 			name = Release;
 diff --git a/UsageNow/App/AppState.swift b/UsageNow/App/AppState.swift
 index 559938edb46776f887c65d8b6676e189a5e27ff0..ee7ca66eac2f275a9b9ed1de29b93adae700ad12 100644
 --- a/UsageNow/App/AppState.swift
@@ -4122,7 +4138,7 @@ index 4aa5d6989470d97ab7281a9520cebc0277e41b8a..16bb967ca2a13056dd4a15ecb44f22a9
      var inputTokens: Int64? {
 diff --git a/UsageNow/Providers/Shared/ByteSearch.c b/UsageNow/Providers/Shared/ByteSearch.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..6f93e8479e1a60bfdfae70e76b7f3e855ccd05f4
+index 0000000000000000000000000000000000000000..203460229ec2720a0bc7d5922ae2afaba1b81f78
 --- /dev/null
 +++ b/UsageNow/Providers/Shared/ByteSearch.c
 @@ -0,0 +1,30 @@
@@ -4130,7 +4146,7 @@ index 0000000000000000000000000000000000000000..6f93e8479e1a60bfdfae70e76b7f3e85
 +// in a Debug build it takes many times longer than memmem.
 +#include <stdint.h>
 +#include <string.h>
-+#include "../../../Config/LensArchive.h"
++#include "ByteSearch.h"
 +
 +typedef uint8_t bytes16 __attribute__((vector_size(16)));
 +
@@ -4156,6 +4172,17 @@ index 0000000000000000000000000000000000000000..6f93e8479e1a60bfdfae70e76b7f3e85
 +        if (data[at] == first && memcmp(data + at, marker, length) == 0) return 1;
 +    return 0;
 +}
+diff --git a/UsageNow/Providers/Shared/ByteSearch.h b/UsageNow/Providers/Shared/ByteSearch.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..6fd69d3f6d9e41e4894fbe396b81662edfe67b34
+--- /dev/null
++++ b/UsageNow/Providers/Shared/ByteSearch.h
+@@ -0,0 +1,5 @@
++#include <stddef.h>
++
++/// Whether `marker` appears anywhere in `data`. Compares its first and last
++/// byte with 16 places at a time and looks closer only where both match.
++int lens_contains(const unsigned char *data, size_t size, const unsigned char *marker, size_t length);
 diff --git a/UsageNow/Providers/Shared/IncrementalFileCache.swift b/UsageNow/Providers/Shared/IncrementalFileCache.swift
 index 5e655fd815b7a0dd624434d3cc6c297c680a8b21..c076ef7642330788ad06b41e8d98a454d2c3e9f9 100644
 --- a/UsageNow/Providers/Shared/IncrementalFileCache.swift
