@@ -213,20 +213,19 @@ final class UpdateController {
     }
 
     /// What Settings says beside the buttons.
-    var status: String {
+    var status: LocalizedStringResource {
         switch phase {
-        case .checking: return String(localized: "Checking for updates…")
-        case .downloading: return String(localized: "Downloading the update…")
-        case .building: return String(localized: "Building the update. This takes a few minutes…")
-        case .installing: return String(localized: "Installing the update…")
-        case .checkFailed: return String(localized: "GitHub couldn’t be reached. Try again later.")
-        case .installFailed: return String(localized: "The update didn’t work. Your current version is unchanged.")
+        case .checking: return "Checking for updates…"
+        case .downloading: return "Downloading the update…"
+        case .building: return "Building the update. This takes a few minutes…"
+        case .installing: return "Installing the update…"
+        case .checkFailed: return "GitHub couldn’t be reached. Try again later."
+        case .installFailed: return "The update didn’t work. Your current version is unchanged."
         case .idle: break
         }
-        if let available { return String(localized: "Build \(String(available.build)) is available") }
-        guard isSupported, let lastCheckedAt else { return String(localized: "Not checked yet") }
-        let relative = lastCheckedAt.formatted(.relative(presentation: .named))
-        return String(localized: "Last checked \(relative)")
+        if let available { return "Build \(String(available.build)) is available" }
+        guard isSupported, let lastCheckedAt else { return "Not checked yet" }
+        return "Last checked \(lastCheckedAt.formatted(.relative(presentation: .named).locale(AppLocale.current)))"
     }
 }
 

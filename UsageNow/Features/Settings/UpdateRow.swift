@@ -8,17 +8,15 @@ struct UpdateRow: View {
     var compact = false
 
     var body: some View {
-        LabeledContent {
-            HStack(spacing: 8) {
-                if updates.phase.isBusy {
-                    ProgressView().controlSize(.small)
-                } else {
-                    buttons
-                }
-            }
-        } label: {
+        HStack(spacing: 8) {
             Text(updates.status)
                 .foregroundStyle(updates.available == nil ? .secondary : .primary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if updates.phase.isBusy {
+                ProgressView().controlSize(.small)
+            } else {
+                buttons
+            }
         }
     }
 
