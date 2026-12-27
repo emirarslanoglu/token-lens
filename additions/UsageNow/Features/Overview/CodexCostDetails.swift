@@ -5,50 +5,48 @@ struct CodexCostDetails: View {
     let coverage: CodexCoverage
     @Environment(\.locale) private var locale
 
-    private func label(_ tr: String, _ en: String) -> String {
-        locale.language.languageCode?.identifier == "tr" ? tr : en
+    private var dayStyle: Date.FormatStyle {
+        Date.FormatStyle(date: .abbreviated, time: .omitted, locale: locale)
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if let since = history.indexedSince ?? history.days.first?.start {
-                Text(verbatim: label("Oturumlar · ", "Threads · ") +
-                     since.formatted(date: .abbreviated, time: .omitted) + " – " +
-                     Date.now.formatted(date: .abbreviated, time: .omitted))
+                Text("Threads · \(since.formatted(dayStyle)) – \(Date.now.formatted(dayStyle))")
                     .font(.subheadline.weight(.semibold))
             }
             if let amount = coverage.detailed {
-                row(label("İstek kayıtlarından", "From request logs"), UsageFormatter.money(amount))
+                row(Text("From request logs"), UsageFormatter.money(amount, locale: locale))
             }
             if coverage.inferredTokens > 0 {
-                row(label("Eski oturum tahmini", "Estimated from thread totals"), "≈ " + UsageFormatter.money(coverage.inferred))
-                Text(verbatim: UsageFormatter.tokens(coverage.inferredTokens) +
-                     label(" token için giriş, önbellek ve çıkış oranları ayrıntılı isteklerden tahmin edildi.",
-                           " tokens priced using the input, cache and output mix of detailed requests."))
+                row(Text("Estimated from thread totals"), "≈ " + UsageFormatter.money(coverage.inferred, locale: locale))
+                Text("\(UsageFormatter.tokens(coverage.inferredTokens, locale: locale)) tokens priced using the input, cache and output mix of detailed requests.")
                     .foregroundStyle(.secondary)
             }
             if coverage.unpriced > 0 {
-                row(label("Fiyata dahil olmayan", "Excluded from cost"), UsageFormatter.tokens(coverage.unpriced) + " tokens")
+                row(Text("Excluded from cost"), Text("\(UsageFormatter.tokens(coverage.unpriced, locale: locale)) tokens"))
+            }
+            if coverage.isIndexUnreadable {
+                Text("The Codex thread index couldn’t be read. The total may be incomplete.")
+                    .foregroundStyle(.orange)
             }
             if coverage.skipped > 0 {
-                Text(verbatim: label("Okunamayan dosya sayısı ", "Unreadable files ") + String(coverage.skipped))
+                Text("Unreadable files: \(UsageFormatter.count(Int64(coverage.skipped), locale: locale))")
             }
             if !coverage.started.isEmpty {
                 DisclosureGroup {
                     ForEach(coverage.started.keys.sorted(), id: \.self) { date in
-                        row(date.formatted(.dateTime.month(.wide).year()),
-                            UsageFormatter.tokens(coverage.started[date] ?? 0))
+                        row(Text(verbatim: date.formatted(.dateTime.month(.wide).year().locale(locale))),
+                            UsageFormatter.tokens(coverage.started[date] ?? 0, locale: locale))
                     }
-                    Text(verbatim: label("Oturumun tüm tokenları açıldığı aya yazılır. Aylık tüketim farklı olabilir.",
-                                         "Each thread's lifetime total is grouped by its start month. Actual monthly usage can differ."))
+                    Text("Each thread’s lifetime total is grouped by its start month. Actual monthly usage can differ.")
                         .foregroundStyle(.secondary)
                 } label: {
-                    Text(verbatim: label("Oturumların başlangıç ayına göre tokenlar", "Tokens by thread start month"))
+                    Text("Tokens by thread start month")
                 }
             }
             if let first = history.days.first {
-                Text(verbatim: label("Günlük grafik ve istek sayısının başlangıcı · ", "Daily chart and requests start on ") +
-                    first.start.formatted(date: .abbreviated, time: .omitted))
+                Text("Daily chart and requests start on \(first.start.formatted(dayStyle))")
                     .foregroundStyle(.secondary)
             }
         }
@@ -57,11 +55,15 @@ struct CodexCostDetails: View {
         .background(Color.teal.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
     }
 
-    private func row(_ title: String, _ value: String) -> some View {
+    private func row(_ title: Text, _ value: String) -> some View {
+        row(title, Text(verbatim: value))
+    }
+
+    private func row(_ title: Text, _ value: Text) -> some View {
         HStack {
-            Text(verbatim: title)
+            title
             Spacer()
-            Text(verbatim: value).monospacedDigit().fontWeight(.medium)
+            value.monospacedDigit().fontWeight(.medium)
         }
     }
 }

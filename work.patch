@@ -61,10 +61,10 @@ index 7fc1456ba28712de95774a0e1986240c0d6f6173..6d4153cf92a526efa0373b12f3f37fa3
          ] where count > 0 {
              total += Decimal(count) * rate
 diff --git a/Shared/Resources/Localizable.xcstrings b/Shared/Resources/Localizable.xcstrings
-index 1a0b3e908a45ec8fd42738b945ccea9c59690136..3c982599d9652c50897f4f760c6671f667a48dc5 100644
+index 1a0b3e908a45ec8fd42738b945ccea9c59690136..cd4892d88d20268882027fc397fb1f0fe000ef04 100644
 --- a/Shared/Resources/Localizable.xcstrings
 +++ b/Shared/Resources/Localizable.xcstrings
-@@ -1,1754 +1,4414 @@
+@@ -1,1754 +1,5174 @@
  {
    "sourceLanguage": "en",
    "strings": {
@@ -216,6 +216,82 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..3c982599d9652c50897f4f760c6671f6
 +          "stringUnit": {
 +            "state": "translated",
 +            "value": "oldingi haftaga nisbatan %@"
++          }
++        }
++      }
++    },
++    "%@ tokens priced using the input, cache and output mix of detailed requests.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ Tokens, berechnet mit dem Verhältnis von Eingabe, Cache und Ausgabe der detaillierten Anfragen."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ tokens valorados con la proporción de entrada, caché y salida de las solicitudes detalladas."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ tokens évalués selon la répartition entrée, cache et sortie des requêtes détaillées."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ טוקנים תומחרו לפי יחס הקלט, המטמון והפלט בבקשות המפורטות."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@トークンは、詳細なリクエストの入力・キャッシュ・出力の比率で計算しています。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ токен егжей-тегжейлі сұраулардағы кіріс, кэш және шығыс үлесімен бағаланды."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ 토큰은 상세 요청의 입력, 캐시, 출력 비율로 계산했습니다."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ tokens geprijsd volgens de verhouding invoer, cache en uitvoer van gedetailleerde verzoeken."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ tokens calculados com a proporção de entrada, cache e saída dos pedidos detalhados."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ токенов оценены по доле ввода, кэша и вывода в подробных запросах."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ token için giriş, önbellek ve çıkış oranları ayrıntılı isteklerden tahmin edildi."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "%@ token narxi batafsil so‘rovlardagi kirish, kesh va chiqish nisbati bo‘yicha hisoblandi."
 +          }
 +        }
 +      }
@@ -833,6 +909,158 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..3c982599d9652c50897f4f760c6671f6
 +        }
 +      }
 +    },
++    "Daily chart and requests start on %@": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Tagesdiagramm und Anfragen beginnen am %@"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "El gráfico diario y las solicitudes empiezan el %@"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Le graphique quotidien et les requêtes commencent le %@"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "התרשים היומי והבקשות מתחילים ב-%@"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "日別グラフとリクエスト数の開始日: %@"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Күндік диаграмма мен сұраулар %@ басталады"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "일별 차트와 요청 수 시작일: %@"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Dagelijkse grafiek en verzoeken beginnen op %@"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "O gráfico diário e os pedidos começam em %@"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Дневной график и запросы начинаются с %@"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Günlük grafik ve istek sayısının başlangıcı: %@"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Kunlik grafik va so‘rovlar %@ dan boshlanadi"
++          }
++        }
++      }
++    },
++    "Each thread’s lifetime total is grouped by its start month. Actual monthly usage can differ.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Die Gesamtsumme jedes Threads zählt zu seinem Startmonat. Die tatsächliche monatliche Nutzung kann abweichen."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "El total de cada hilo se agrupa en su mes de inicio. El uso mensual real puede ser distinto."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Le total de chaque fil est compté dans son mois de début. L’utilisation mensuelle réelle peut différer."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "הסכום הכולל של כל שרשור משויך לחודש שבו התחיל. השימוש החודשי בפועל עשוי להיות שונה."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "各スレッドの累計は開始月にまとめています。実際の月間使用量とは異なる場合があります。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Әр тізбектің жалпы қосындысы басталған айына жазылады. Нақты айлық пайдалану өзгеше болуы мүмкін."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "각 스레드의 전체 합계는 시작한 달에 포함됩니다. 실제 월간 사용량은 다를 수 있습니다."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Het totaal van elke thread telt mee in de startmaand. Het werkelijke maandgebruik kan afwijken."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "O total de cada conversa é agrupado no mês em que começou. A utilização mensal real pode ser diferente."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Общий итог каждого треда относится к месяцу его начала. Фактический расход за месяц может отличаться."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Oturumun tüm tokenları açıldığı aya yazılır. Aylık tüketim farklı olabilir."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Har bir suhbatning umumiy jami boshlangan oyiga yoziladi. Haqiqiy oylik sarf farq qilishi mumkin."
++          }
++        }
++      }
++    },
 +    "Enter what you pay to see how much your usage would have cost at API prices.": {
 +      "localizations": {
 +        "de": {
@@ -905,6 +1133,234 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..3c982599d9652c50897f4f760c6671f6
 +          "stringUnit": {
 +            "state": "translated",
 +            "value": "Foydalanishingiz API narxlarida qancha turishini ko‘rish uchun to‘laydigan summangizni kiriting."
++          }
++        }
++      }
++    },
++    "Estimated from thread totals": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Aus Thread-Summen geschätzt"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Estimado a partir de los totales de hilos"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Estimé d’après les totaux des fils"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "הערכה לפי סך השרשורים"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "スレッド合計からの推定"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Тізбек қосындыларынан бағаланған"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "스레드 합계로 추정"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Geschat op basis van threadtotalen"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Estimado a partir dos totais das conversas"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Оценка по итогам тредов"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Eski oturum tahmini"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Suhbatlar jamidan taxmin qilingan"
++          }
++        }
++      }
++    },
++    "Excluded from cost": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Nicht in den Kosten enthalten"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Excluido del coste"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Exclu du coût"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "לא נכלל בעלות"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "費用に含まれない分"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Құнға кірмейді"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "비용에서 제외됨"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Niet in de kosten opgenomen"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Excluído do custo"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Не вошло в стоимость"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Fiyata dahil olmayan"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Narxga kirmagan"
++          }
++        }
++      }
++    },
++    "From request logs": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Aus Anfrageprotokollen"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "De los registros de solicitudes"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "D’après les journaux de requêtes"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "מיומני הבקשות"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "リクエストログから"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Сұрау журналдарынан"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "요청 로그 기준"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Uit verzoeklogboeken"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Dos registos de pedidos"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Из журналов запросов"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "İstek kayıtlarından"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "So‘rovlar jurnalidan"
 +          }
 +        }
 +      }
@@ -2658,623 +3114,927 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..3c982599d9652c50897f4f760c6671f6
 +      }
 +    },
 +    "Switch account set": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Kontogruppe wechseln"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Cambiar grupo de cuentas"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Changer de groupe de comptes"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "החלפת קבוצת חשבונות"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "アカウントセットを切り替える"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Аккаунттар тобын ауыстыру"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "계정 그룹 전환"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Accountgroep wisselen"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Trocar grupo de contas"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Сменить набор аккаунтов"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Hesap grubunu değiştir"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Hisoblar guruhini almaştiriş"
++          }
++        }
++      }
++    },
++    "The Codex thread index couldn’t be read. The total may be incomplete.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Der Codex-Thread-Index konnte nicht gelesen werden. Die Summe ist möglicherweise unvollständig."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "No se pudo leer el índice de hilos de Codex. El total puede estar incompleto."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Impossible de lire l’index des fils de Codex. Le total peut être incomplet."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "לא ניתן לקרוא את אינדקס השרשורים של Codex. ייתכן שהסכום אינו מלא."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Codexのスレッドインデックスを読み取れませんでした。合計が不完全な可能性があります。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Codex тізбектер индексін оқу мүмкін болмады. Қосынды толық болмауы мүмкін."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Codex 스레드 색인을 읽을 수 없습니다. 합계가 불완전할 수 있습니다."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "De Codex-threadindex kon niet worden gelezen. Het totaal is mogelijk onvolledig."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Não foi possível ler o índice de conversas do Codex. O total pode estar incompleto."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Не удалось прочитать индекс тредов Codex. Итог может быть неполным."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Codex oturum dizini okunamadı. Toplam eksik olabilir."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Codex suhbatlar indeksini o‘qib bo‘lmadi. Jami to‘liq bo‘lmasligi mumkin."
++          }
++        }
++      }
++    },
++    "Threads · %@ – %@": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Threads · %1$@ – %2$@"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Hilos · %1$@ – %2$@"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Fils · %1$@ – %2$@"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "שרשורים · %1$@ – %2$@"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "スレッド · %1$@ – %2$@"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Тізбектер · %1$@ – %2$@"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "스레드 · %1$@ – %2$@"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Threads · %1$@ – %2$@"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Conversas · %1$@ – %2$@"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Треды · %1$@ – %2$@"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Oturumlar · %1$@ – %2$@"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Suhbatlar · %1$@ – %2$@"
++          }
++        }
++      }
++    },
++    "Time until reset": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Bis zur Rücksetzung"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Tiempo hasta el reinicio"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Temps avant réinitialisation"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "זמן עד לאיפוס"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "リセットまでの時間"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Жаңартуға дейін"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "초기화까지 남은 시간"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Tijd tot reset"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Tempo até a redefinição"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "До сброса"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Sıfırlamaya kalan süre"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Yangilanişgaça vaqt"
++          }
++        }
++      }
++    },
++    "Tokens by thread start month": {
        "localizations": {
          "de": {
            "stringUnit": {
              "state": "translated",
 -            "value": "5 Std. + Woche"
-+            "value": "Kontogruppe wechseln"
++            "value": "Tokens nach Startmonat des Threads"
            }
          },
          "es": {
            "stringUnit": {
              "state": "translated",
 -            "value": "5 h + semana"
-+            "value": "Cambiar grupo de cuentas"
++            "value": "Tokens por mes de inicio del hilo"
            }
          },
          "fr": {
            "stringUnit": {
              "state": "translated",
 -            "value": "5 h + semaine"
-+            "value": "Changer de groupe de comptes"
++            "value": "Tokens par mois de début du fil"
            }
          },
          "he": {
            "stringUnit": {
              "state": "translated",
 -            "value": "5 שעות + שבוע"
-+            "value": "החלפת קבוצת חשבונות"
++            "value": "טוקנים לפי חודש תחילת השרשור"
            }
          },
          "ja": {
            "stringUnit": {
              "state": "translated",
 -            "value": "5時間＋週間"
-+            "value": "アカウントセットを切り替える"
++            "value": "スレッド開始月別のトークン"
            }
          },
          "kk": {
            "stringUnit": {
              "state": "translated",
 -            "value": "5 сағ + апта"
-+            "value": "Аккаунттар тобын ауыстыру"
++            "value": "Тізбек басталған ай бойынша токендер"
            }
          },
          "ko": {
            "stringUnit": {
              "state": "translated",
 -            "value": "5시간 + 주간"
-+            "value": "계정 그룹 전환"
++            "value": "스레드 시작 월별 토큰"
            }
          },
          "nl": {
            "stringUnit": {
              "state": "translated",
 -            "value": "5 uur + week"
-+            "value": "Accountgroep wisselen"
++            "value": "Tokens per startmaand van de thread"
            }
          },
          "pt": {
            "stringUnit": {
              "state": "translated",
 -            "value": "5 h + semana"
-+            "value": "Trocar grupo de contas"
++            "value": "Tokens por mês de início da conversa"
            }
          },
          "ru": {
            "stringUnit": {
              "state": "translated",
 -            "value": "5 ч + неделя"
-+            "value": "Сменить набор аккаунтов"
++            "value": "Токены по месяцу начала треда"
            }
          },
          "tr": {
            "stringUnit": {
              "state": "translated",
 -            "value": "5 sa. + hafta"
-+            "value": "Hesap grubunu değiştir"
++            "value": "Oturumların başlangıç ayına göre tokenlar"
            }
          },
          "uz": {
            "stringUnit": {
              "state": "translated",
 -            "value": "5 soat + hafta"
-+            "value": "Hisoblar guruhini almaştiriş"
++            "value": "Suhbat boshlangan oy bo‘yicha tokenlar"
            }
          }
        }
      },
 -    "Automatic": {
-+    "Time until reset": {
-       "localizations": {
-         "de": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Automatisch"
-+            "value": "Bis zur Rücksetzung"
-           }
-         },
-         "es": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Automático"
-+            "value": "Tiempo hasta el reinicio"
-           }
-         },
-         "fr": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Automatique"
-+            "value": "Temps avant réinitialisation"
-           }
-         },
-         "he": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "אוטומטי"
-+            "value": "זמן עד לאיפוס"
-           }
-         },
-         "ja": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "自動"
-+            "value": "リセットまでの時間"
-           }
-         },
-         "kk": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Автоматты"
-+            "value": "Жаңартуға дейін"
-           }
-         },
-         "ko": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "자동"
-+            "value": "초기화까지 남은 시간"
-           }
-         },
-         "nl": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Automatisch"
-+            "value": "Tijd tot reset"
-           }
-         },
-         "pt": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Automático"
-+            "value": "Tempo até a redefinição"
-           }
-         },
-         "ru": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Автоматически"
-+            "value": "До сброса"
-           }
-         },
-         "tr": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Otomatik"
-+            "value": "Sıfırlamaya kalan süre"
-           }
-         },
-         "uz": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Avtomatik"
-+            "value": "Yangilanişgaça vaqt"
-           }
-         }
-       }
-     },
--    "Busiest day": {
 +    "Top model": {
        "localizations": {
          "de": {
            "stringUnit": {
              "state": "translated",
--            "value": "Aktivster Tag"
+-            "value": "Automatisch"
 +            "value": "Häufigstes Modell"
            }
          },
          "es": {
            "stringUnit": {
              "state": "translated",
--            "value": "Día de mayor actividad"
+-            "value": "Automático"
 +            "value": "Modelo más usado"
            }
          },
          "fr": {
            "stringUnit": {
              "state": "translated",
--            "value": "Jour le plus actif"
+-            "value": "Automatique"
 +            "value": "Modèle le plus utilisé"
            }
          },
          "he": {
            "stringUnit": {
              "state": "translated",
--            "value": "היום העמוס ביותר"
+-            "value": "אוטומטי"
 +            "value": "המודל המוביל"
            }
          },
          "ja": {
            "stringUnit": {
              "state": "translated",
--            "value": "最も利用した日"
+-            "value": "自動"
 +            "value": "最も使用したモデル"
            }
          },
          "kk": {
            "stringUnit": {
              "state": "translated",
--            "value": "Ең белсенді күн"
+-            "value": "Автоматты"
 +            "value": "Ең көп қолданылған модель"
            }
          },
          "ko": {
            "stringUnit": {
              "state": "translated",
--            "value": "가장 바쁜 날"
+-            "value": "자동"
 +            "value": "가장 많이 쓴 모델"
            }
          },
          "nl": {
            "stringUnit": {
              "state": "translated",
--            "value": "Drukste dag"
+-            "value": "Automatisch"
 +            "value": "Meest gebruikte model"
            }
          },
          "pt": {
            "stringUnit": {
              "state": "translated",
--            "value": "Dia mais ativo"
+-            "value": "Automático"
 +            "value": "Modelo mais usado"
            }
          },
          "ru": {
            "stringUnit": {
              "state": "translated",
--            "value": "Пик активности"
+-            "value": "Автоматически"
 +            "value": "Ведущая модель"
            }
          },
          "tr": {
            "stringUnit": {
              "state": "translated",
--            "value": "En yoğun gün"
+-            "value": "Otomatik"
 +            "value": "En çok kullanılan model"
            }
          },
          "uz": {
            "stringUnit": {
              "state": "translated",
--            "value": "Eng faol kun"
+-            "value": "Avtomatik"
 +            "value": "Eng köp işlatilgan model"
            }
          }
        }
      },
--    "Choose up to four accounts and what each icon shows. Automatic follows the most critical limit.": {
+-    "Busiest day": {
 +    "Top project": {
        "localizations": {
          "de": {
            "stringUnit": {
              "state": "translated",
--            "value": "Wähle bis zu vier Konten und die Anzeige pro Symbol. Automatisch zeigt das knappste Limit."
+-            "value": "Aktivster Tag"
 +            "value": "Top-Projekt"
            }
          },
          "es": {
            "stringUnit": {
              "state": "translated",
--            "value": "Elige hasta cuatro cuentas y qué muestra cada icono. El modo automático sigue el límite más ajustado."
+-            "value": "Día de mayor actividad"
 +            "value": "Proyecto principal"
            }
          },
          "fr": {
            "stringUnit": {
              "state": "translated",
--            "value": "Choisissez jusqu’à quatre comptes et l’affichage de chaque icône. Le mode automatique suit la limite la plus proche de l’épuisement."
+-            "value": "Jour le plus actif"
 +            "value": "Projet principal"
            }
          },
          "he": {
            "stringUnit": {
              "state": "translated",
--            "value": "אפשר לבחור עד ארבעה חשבונות ומה יוצג בכל סמל. מצב אוטומטי מציג את המכסה הקרובה ביותר למיצוי."
+-            "value": "היום העמוס ביותר"
 +            "value": "הפרויקט המוביל"
            }
          },
          "ja": {
            "stringUnit": {
              "state": "translated",
--            "value": "最大4つのアカウントと各アイコンの表示内容を選べます。自動では残りの割合が最も少ない上限を表示します。"
+-            "value": "最も利用した日"
 +            "value": "最も使ったプロジェクト"
            }
          },
          "kk": {
            "stringUnit": {
              "state": "translated",
--            "value": "Төртке дейін аккаунтты және әр белгіше нені көрсететінін таңдаңыз. Автоматты режимде ең аз қалған лимит көрсетіледі."
+-            "value": "Ең белсенді күн"
 +            "value": "Негізгі жоба"
            }
          },
          "ko": {
            "stringUnit": {
              "state": "translated",
--            "value": "계정을 최대 4개 선택하고 각 아이콘에 표시할 내용을 정하세요. 자동 모드는 남은 비율이 가장 낮은 한도를 표시합니다."
+-            "value": "가장 바쁜 날"
 +            "value": "가장 많이 쓴 프로젝트"
            }
          },
          "nl": {
            "stringUnit": {
              "state": "translated",
--            "value": "Kies maximaal vier accounts en wat elk pictogram toont. Automatisch volgt de limiet met het laagste resterende percentage."
+-            "value": "Drukste dag"
 +            "value": "Belangrijkste project"
            }
          },
          "pt": {
            "stringUnit": {
              "state": "translated",
--            "value": "Escolha até quatro contas e o que cada ícone mostra. O modo automático segue o limite com menor percentual restante."
+-            "value": "Dia mais ativo"
 +            "value": "Projeto principal"
            }
          },
          "ru": {
            "stringUnit": {
              "state": "translated",
--            "value": "Выберите до четырёх аккаунтов и настройте каждый значок. В автоматическом режиме виден лимит с наименьшим остатком в процентах."
+-            "value": "Пик активности"
 +            "value": "Главный проект"
            }
          },
          "tr": {
            "stringUnit": {
              "state": "translated",
--            "value": "En fazla dört hesap seçin ve her simgenin ne göstereceğini belirleyin. Otomatik mod en az pay kalan sınırı izler."
+-            "value": "En yoğun gün"
 +            "value": "En çok çalışılan proje"
            }
          },
          "uz": {
            "stringUnit": {
              "state": "translated",
--            "value": "Törttagaça hisob va har bir belgi nimani körsatişini tanlang. Avtomatik rejimda eng kam foiz qolgan limit körsatiladi."
+-            "value": "Eng faol kun"
 +            "value": "Eng ko‘p ishlangan loyiha"
            }
          }
        }
      },
--    "Daily average": {
+-    "Choose up to four accounts and what each icon shows. Automatic follows the most critical limit.": {
 +    "Total": {
        "localizations": {
          "de": {
            "stringUnit": {
              "state": "translated",
--            "value": "Tagesdurchschnitt"
+-            "value": "Wähle bis zu vier Konten und die Anzeige pro Symbol. Automatisch zeigt das knappste Limit."
 +            "value": "Gesamt"
            }
          },
          "es": {
            "stringUnit": {
              "state": "translated",
--            "value": "Promedio diario"
+-            "value": "Elige hasta cuatro cuentas y qué muestra cada icono. El modo automático sigue el límite más ajustado."
 +            "value": "Total"
            }
          },
          "fr": {
            "stringUnit": {
              "state": "translated",
--            "value": "Moyenne par jour"
+-            "value": "Choisissez jusqu’à quatre comptes et l’affichage de chaque icône. Le mode automatique suit la limite la plus proche de l’épuisement."
 +            "value": "Total"
            }
          },
          "he": {
            "stringUnit": {
              "state": "translated",
--            "value": "ממוצע יומי"
+-            "value": "אפשר לבחור עד ארבעה חשבונות ומה יוצג בכל סמל. מצב אוטומטי מציג את המכסה הקרובה ביותר למיצוי."
 +            "value": "סך הכול"
            }
          },
          "ja": {
            "stringUnit": {
              "state": "translated",
--            "value": "1日平均"
+-            "value": "最大4つのアカウントと各アイコンの表示内容を選べます。自動では残りの割合が最も少ない上限を表示します。"
 +            "value": "合計"
            }
          },
          "kk": {
            "stringUnit": {
              "state": "translated",
--            "value": "Күндік орташа мән"
+-            "value": "Төртке дейін аккаунтты және әр белгіше нені көрсететінін таңдаңыз. Автоматты режимде ең аз қалған лимит көрсетіледі."
 +            "value": "Барлығы"
            }
          },
          "ko": {
            "stringUnit": {
              "state": "translated",
--            "value": "일평균"
+-            "value": "계정을 최대 4개 선택하고 각 아이콘에 표시할 내용을 정하세요. 자동 모드는 남은 비율이 가장 낮은 한도를 표시합니다."
 +            "value": "합계"
            }
          },
          "nl": {
            "stringUnit": {
              "state": "translated",
--            "value": "Dagelijks gemiddelde"
+-            "value": "Kies maximaal vier accounts en wat elk pictogram toont. Automatisch volgt de limiet met het laagste resterende percentage."
 +            "value": "Totaal"
            }
          },
          "pt": {
            "stringUnit": {
              "state": "translated",
--            "value": "Média diária"
+-            "value": "Escolha até quatro contas e o que cada ícone mostra. O modo automático segue o limite com menor percentual restante."
 +            "value": "Total"
            }
          },
          "ru": {
            "stringUnit": {
              "state": "translated",
--            "value": "В среднем за день"
+-            "value": "Выберите до четырёх аккаунтов и настройте каждый значок. В автоматическом режиме виден лимит с наименьшим остатком в процентах."
 +            "value": "Итого"
            }
          },
          "tr": {
            "stringUnit": {
              "state": "translated",
--            "value": "Günlük ortalama"
+-            "value": "En fazla dört hesap seçin ve her simgenin ne göstereceğini belirleyin. Otomatik mod en az pay kalan sınırı izler."
 +            "value": "Toplam"
            }
          },
          "uz": {
            "stringUnit": {
              "state": "translated",
--            "value": "Kunlik örtaça"
+-            "value": "Törttagaça hisob va har bir belgi nimani körsatişini tanlang. Avtomatik rejimda eng kam foiz qolgan limit körsatiladi."
 +            "value": "Jami"
            }
          }
        }
      },
--    "Get remaining usage": {
+-    "Daily average": {
 +    "Show where tokens went": {
        "localizations": {
          "de": {
            "stringUnit": {
              "state": "translated",
--            "value": "Restkontingent abrufen"
+-            "value": "Tagesdurchschnitt"
 +            "value": "Zeigen, wohin die Tokens gingen"
            }
          },
          "es": {
            "stringUnit": {
              "state": "translated",
--            "value": "Obtener cuota restante"
+-            "value": "Promedio diario"
 +            "value": "Mostrar en qué se usaron los tokens"
            }
          },
          "fr": {
            "stringUnit": {
              "state": "translated",
--            "value": "Obtenir le quota restant"
+-            "value": "Moyenne par jour"
 +            "value": "Afficher où sont passés les tokens"
            }
          },
          "he": {
            "stringUnit": {
              "state": "translated",
--            "value": "קבלת המכסה שנותרה"
+-            "value": "ממוצע יומי"
 +            "value": "הצגת היעד של הטוקנים"
            }
          },
          "ja": {
            "stringUnit": {
              "state": "translated",
--            "value": "残りの利用枠を取得"
+-            "value": "1日平均"
 +            "value": "トークンの使い道を表示"
            }
          },
          "kk": {
            "stringUnit": {
              "state": "translated",
--            "value": "Қалған лимитті алу"
+-            "value": "Күндік орташа мән"
 +            "value": "Токендер қайда жұмсалғанын көрсету"
            }
          },
          "ko": {
            "stringUnit": {
              "state": "translated",
--            "value": "남은 사용량 가져오기"
+-            "value": "일평균"
 +            "value": "토큰 사용처 보기"
            }
          },
          "nl": {
            "stringUnit": {
              "state": "translated",
--            "value": "Resterend quotum ophalen"
+-            "value": "Dagelijks gemiddelde"
 +            "value": "Tonen waar tokens heen gingen"
            }
          },
          "pt": {
            "stringUnit": {
              "state": "translated",
--            "value": "Obter cota restante"
+-            "value": "Média diária"
 +            "value": "Mostrar para onde foram os tokens"
            }
          },
          "ru": {
            "stringUnit": {
              "state": "translated",
--            "value": "Получить остаток лимита"
+-            "value": "В среднем за день"
 +            "value": "Показывать, на что ушли токены"
            }
          },
          "tr": {
            "stringUnit": {
              "state": "translated",
--            "value": "Kalan kotayı al"
+-            "value": "Günlük ortalama"
 +            "value": "Tokenların nereye gittiğini göster"
            }
          },
          "uz": {
            "stringUnit": {
              "state": "translated",
--            "value": "Qolgan limitni oliş"
+-            "value": "Kunlik örtaça"
 +            "value": "Tokenlar qayerga ketganini körsatiş"
            }
          }
        }
      },
--    "Get reset time": {
+-    "Get remaining usage": {
 +    "A card in Overview with the Claude Code sessions that used the most tokens.": {
        "localizations": {
          "de": {
            "stringUnit": {
              "state": "translated",
--            "value": "Zeitpunkt der Rücksetzung abrufen"
+-            "value": "Restkontingent abrufen"
 +            "value": "Eine Karte in der Übersicht mit den Claude-Code-Sitzungen, die die meisten Tokens verbraucht haben."
            }
          },
          "es": {
            "stringUnit": {
              "state": "translated",
--            "value": "Obtener hora de restablecimiento"
+-            "value": "Obtener cuota restante"
 +            "value": "Una tarjeta en Resumen con las sesiones de Claude Code que más tokens usaron."
            }
          },
          "fr": {
            "stringUnit": {
              "state": "translated",
--            "value": "Obtenir l’heure de réinitialisation"
+-            "value": "Obtenir le quota restant"
 +            "value": "Une carte dans la vue d’ensemble avec les sessions Claude Code qui ont utilisé le plus de tokens."
            }
          },
          "he": {
            "stringUnit": {
              "state": "translated",
--            "value": "קבלת מועד האיפוס"
+-            "value": "קבלת המכסה שנותרה"
 +            "value": "כרטיס בסקירה עם הפעלות Claude Code שהשתמשו בהכי הרבה טוקנים."
            }
          },
          "ja": {
            "stringUnit": {
              "state": "translated",
--            "value": "リセット時刻を取得"
+-            "value": "残りの利用枠を取得"
 +            "value": "最も多くのトークンを使ったClaude Codeセッションを概要にカードで表示します。"
            }
          },
          "kk": {
            "stringUnit": {
              "state": "translated",
--            "value": "Жаңарту уақытын алу"
+-            "value": "Қалған лимитті алу"
 +            "value": "Шолудағы ең көп токен жұмсаған Claude Code сеанстары бар карта."
            }
          },
          "ko": {
            "stringUnit": {
              "state": "translated",
--            "value": "초기화 시간 가져오기"
+-            "value": "남은 사용량 가져오기"
 +            "value": "토큰을 가장 많이 사용한 Claude Code 세션을 개요에 카드로 표시합니다."
            }
          },
          "nl": {
            "stringUnit": {
              "state": "translated",
--            "value": "Resettijd ophalen"
+-            "value": "Resterend quotum ophalen"
 +            "value": "Een kaart in Overzicht met de Claude Code-sessies die de meeste tokens gebruikten."
            }
          },
          "pt": {
            "stringUnit": {
              "state": "translated",
--            "value": "Obter horário de redefinição"
+-            "value": "Obter cota restante"
 +            "value": "Um cartão na visão geral com as sessões do Claude Code que usaram mais tokens."
            }
          },
          "ru": {
            "stringUnit": {
              "state": "translated",
--            "value": "Получить время сброса"
+-            "value": "Получить остаток лимита"
 +            "value": "Карточка в обзоре с сеансами Claude Code, которые израсходовали больше всего токенов."
            }
          },
          "tr": {
            "stringUnit": {
              "state": "translated",
--            "value": "Sıfırlama saatini al"
+-            "value": "Kalan kotayı al"
 +            "value": "Genel bakışta, en çok token kullanan Claude Code oturumlarını gösteren kart."
            }
          },
          "uz": {
            "stringUnit": {
              "state": "translated",
--            "value": "Yangilaniş vaqtini oliş"
+-            "value": "Qolgan limitni oliş"
 +            "value": "Umumiy körinişda eng köp token işlatgan Claude Code seanslari kartasi."
+           }
+         }
+       }
+     },
+-    "Get reset time": {
++    "Unreadable files: %@": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Zeitpunkt der Rücksetzung abrufen"
++            "value": "Nicht lesbare Dateien: %@"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Obtener hora de restablecimiento"
++            "value": "Archivos ilegibles: %@"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Obtenir l’heure de réinitialisation"
++            "value": "Fichiers illisibles : %@"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "קבלת מועד האיפוס"
++            "value": "קבצים שלא ניתן לקרוא: %@"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "リセット時刻を取得"
++            "value": "読み取れないファイル: %@"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Жаңарту уақытын алу"
++            "value": "Оқылмайтын файлдар: %@"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "초기화 시간 가져오기"
++            "value": "읽을 수 없는 파일: %@"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Resettijd ophalen"
++            "value": "Onleesbare bestanden: %@"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Obter horário de redefinição"
++            "value": "Ficheiros ilegíveis: %@"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Получить время сброса"
++            "value": "Нечитаемые файлы: %@"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Sıfırlama saatini al"
++            "value": "Okunamayan dosya sayısı: %@"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Yangilaniş vaqtini oliş"
++            "value": "O‘qib bo‘lmaydigan fayllar: %@"
            }
          }
        }
@@ -4778,7 +5538,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..3c982599d9652c50897f4f760c6671f6
            }
          }
        }
-@@ -20865,7 +23525,6 @@
+@@ -20865,7 +24285,6 @@
        }
      },
      "Save": {
@@ -4786,7 +5546,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..3c982599d9652c50897f4f760c6671f6
        "localizations": {
          "de": {
            "stringUnit": {
-@@ -20920,6 +23579,24 @@
+@@ -20920,6 +24339,24 @@
              "state": "translated",
              "value": "Сохранить"
            }
@@ -4811,7 +5571,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..3c982599d9652c50897f4f760c6671f6
          }
        }
      },
-@@ -27591,6 +30268,82 @@
+@@ -27591,6 +31028,82 @@
          }
        }
      },
@@ -4894,7 +5654,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..3c982599d9652c50897f4f760c6671f6
      "Welcome to Token Lens": {
        "localizations": {
          "de": {
-@@ -28428,6 +31181,82 @@
+@@ -28428,6 +31941,82 @@
          }
        }
      },
@@ -4977,7 +5737,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..3c982599d9652c50897f4f760c6671f6
      "You choose which providers to enable. Connect accounts later in Settings › Providers.": {
        "localizations": {
          "de": {
-@@ -38607,7 +41436,311 @@
+@@ -38607,7 +42196,311 @@
            }
          }
        }
@@ -6731,7 +7491,7 @@ index d80805938d14f2a2ce96891ba98d1e13950b1f60..fa6f7547cccc6a80bf510c8b2ab1d604
 -    }
 -}
 diff --git a/UsageNow.xcodeproj/project.pbxproj b/UsageNow.xcodeproj/project.pbxproj
-index e2b9f8d2c441042b7348389481229127ade4c17c..9a1343f0935c2b4d6bd9f8f4e6415fe44b964f30 100644
+index 3bfdf699616fd37ba7c4d5b4c0d7d312ce1ad6ac..450b9c176131a9bf6a9b28b5b7a44424c0f07339 100644
 --- a/UsageNow.xcodeproj/project.pbxproj
 +++ b/UsageNow.xcodeproj/project.pbxproj
 @@ -405,7 +405,7 @@
@@ -7902,72 +8662,6 @@ index 66e67027ac88cd891532d5e27eb5a719e376da72..46c327222a716a46d561eb7dac10e227
                  }
                  ModelActivityView(models: snapshot.modelActivity)
              case .notAuthenticated, .unavailable, .notInstalled:
-diff --git a/UsageNow/Features/Overview/CodexCostDetails.swift b/UsageNow/Features/Overview/CodexCostDetails.swift
-index ffdc544be0cb4308bfbfcc476a6907dd37ea7581..d2dbd48c94111875732f857c834a375516bb5566 100644
---- a/UsageNow/Features/Overview/CodexCostDetails.swift
-+++ b/UsageNow/Features/Overview/CodexCostDetails.swift
-@@ -9,26 +9,35 @@ struct CodexCostDetails: View {
-         locale.language.languageCode?.identifier == "tr" ? tr : en
-     }
- 
-+    private var dayStyle: Date.FormatStyle {
-+        Date.FormatStyle(date: .abbreviated, time: .omitted, locale: locale)
-+    }
-+
-     var body: some View {
-         VStack(alignment: .leading, spacing: 8) {
-             if let since = history.indexedSince ?? history.days.first?.start {
-                 Text(verbatim: label("Oturumlar · ", "Threads · ") +
--                     since.formatted(date: .abbreviated, time: .omitted) + " – " +
--                     Date.now.formatted(date: .abbreviated, time: .omitted))
-+                     since.formatted(dayStyle) + " – " +
-+                     Date.now.formatted(dayStyle))
-                     .font(.subheadline.weight(.semibold))
-             }
-             if let amount = coverage.detailed {
--                row(label("İstek kayıtlarından", "From request logs"), UsageFormatter.money(amount))
-+                row(label("İstek kayıtlarından", "From request logs"), UsageFormatter.money(amount, locale: locale))
-             }
-             if coverage.inferredTokens > 0 {
--                row(label("Eski oturum tahmini", "Estimated from thread totals"), "≈ " + UsageFormatter.money(coverage.inferred))
--                Text(verbatim: UsageFormatter.tokens(coverage.inferredTokens) +
-+                row(label("Eski oturum tahmini", "Estimated from thread totals"), "≈ " + UsageFormatter.money(coverage.inferred, locale: locale))
-+                Text(verbatim: UsageFormatter.tokens(coverage.inferredTokens, locale: locale) +
-                      label(" token için giriş, önbellek ve çıkış oranları ayrıntılı isteklerden tahmin edildi.",
-                            " tokens priced using the input, cache and output mix of detailed requests."))
-                     .foregroundStyle(.secondary)
-             }
-             if coverage.unpriced > 0 {
--                row(label("Fiyata dahil olmayan", "Excluded from cost"), UsageFormatter.tokens(coverage.unpriced) + " tokens")
-+                row(label("Fiyata dahil olmayan", "Excluded from cost"), UsageFormatter.tokens(coverage.unpriced, locale: locale) + label(" token", " tokens"))
-+            }
-+            if coverage.isIndexUnreadable {
-+                Text(verbatim: label("Codex oturum dizini okunamadı. Toplam eksik olabilir.",
-+                                     "The Codex thread index couldn't be read. The total may be incomplete."))
-+                    .foregroundStyle(.orange)
-             }
-             if coverage.skipped > 0 {
-                 Text(verbatim: label("Okunamayan dosya sayısı ", "Unreadable files ") + String(coverage.skipped))
-@@ -36,8 +45,8 @@ struct CodexCostDetails: View {
-             if !coverage.started.isEmpty {
-                 DisclosureGroup {
-                     ForEach(coverage.started.keys.sorted(), id: \.self) { date in
--                        row(date.formatted(.dateTime.month(.wide).year()),
--                            UsageFormatter.tokens(coverage.started[date] ?? 0))
-+                        row(date.formatted(.dateTime.month(.wide).year().locale(locale)),
-+                            UsageFormatter.tokens(coverage.started[date] ?? 0, locale: locale))
-                     }
-                     Text(verbatim: label("Oturumun tüm tokenları açıldığı aya yazılır. Aylık tüketim farklı olabilir.",
-                                          "Each thread's lifetime total is grouped by its start month. Actual monthly usage can differ."))
-@@ -48,7 +57,7 @@ struct CodexCostDetails: View {
-             }
-             if let first = history.days.first {
-                 Text(verbatim: label("Günlük grafik ve istek sayısının başlangıcı · ", "Daily chart and requests start on ") +
--                    first.start.formatted(date: .abbreviated, time: .omitted))
-+                    first.start.formatted(dayStyle))
-                     .foregroundStyle(.secondary)
-             }
-         }
 diff --git a/UsageNow/Features/Overview/OverviewInsightsView.swift b/UsageNow/Features/Overview/OverviewInsightsView.swift
 index ce04f81ebbed4318d7c61a7540654a8b58662213..01e1a2ec936bae97224bc3b3e35f80020a4dd99e 100644
 --- a/UsageNow/Features/Overview/OverviewInsightsView.swift
