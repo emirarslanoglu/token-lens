@@ -35,6 +35,12 @@ Choose **All Time** in the menu bar popover or switch periods in **Overview**. T
 
 Folder names stay in memory and are read from the sessions again after a launch. Privacy Mode hides the list, and it is left out of the CSV export, the widget and diagnostic reports.
 
+### Where tokens went
+
+This card in **Overview** lists the five Claude Code sessions that used the most tokens in the selected period, with their project, start, tokens and estimated cost. Below are the shares of subagents, MCP results, skills, cache reads and each effort level, as Claude Code recorded them. The first four overlap, so they don't add up. An MCP result counts for the response that worked on it, not the one that called the tool.
+
+Session titles are never read, because they come from the conversation. The names of skills and MCP servers are neither kept nor shown. Privacy Mode hides the card, and it is left out of the CSV export, the widget and diagnostic reports. Turn it off with its close button or in **Settings › General**.
+
 ### Weekly summary and subscription value
 
 The **Weekly summary** card in **Overview** covers the last complete calendar week and compares it with the one before. Turn on **Weekly summary** in **Settings › Notifications** to also get it as a notification at the start of each week. It names no projects.
@@ -62,7 +68,7 @@ The history reader works independently of live quota checks. Missing local recor
 
 ### Reading index
 
-For Claude Code and Codex, Token Lens remembers how far it read each session file, so a launch or All Time only reads what was added since. The index is in `~/Library/Application Support/<bundle identifier>/SessionIndex`, readable only by you. It holds session file names, timestamps, response identifiers, model names and token counts. It also holds the usage limits recorded in the sessions: limit notices from Claude Code, and the plan type and limit windows (length, percent used, reset time) from Codex. It holds no text from sessions and no folder names.
+For Claude Code and Codex, Token Lens remembers how far it read each session file, so a launch or All Time only reads what was added since. The index is in `~/Library/Application Support/<bundle identifier>/SessionIndex`, readable only by you. It holds session file names, timestamps, session and response identifiers, model names and token counts, and for Claude Code the effort and whether a subagent, skill or MCP server was involved, but not which. It also holds the usage limits recorded in the sessions: limit notices from Claude Code, and the plan type and limit windows (length, percent used, reset time) from Codex. It holds no text from sessions and no folder names.
 
 A session still in use is written again only after five quiet minutes or 4 MB of growth, which keeps disk writes small.
 

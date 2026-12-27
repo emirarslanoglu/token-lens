@@ -61,10 +61,10 @@ index 7fc1456ba28712de95774a0e1986240c0d6f6173..6d4153cf92a526efa0373b12f3f37fa3
          ] where count > 0 {
              total += Decimal(count) * rate
 diff --git a/Shared/Resources/Localizable.xcstrings b/Shared/Resources/Localizable.xcstrings
-index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251abf761dd 100644
+index 1a0b3e908a45ec8fd42738b945ccea9c59690136..3c982599d9652c50897f4f760c6671f667a48dc5 100644
 --- a/Shared/Resources/Localizable.xcstrings
 +++ b/Shared/Resources/Localizable.xcstrings
-@@ -1,10 +1,238 @@
+@@ -1,1754 +1,4414 @@
  {
    "sourceLanguage": "en",
    "strings": {
@@ -224,6 +224,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
        "comment": "Date and amount in the activity calendar",
        "shouldTranslate": false
      },
+-    "5h + weekly": {
 +    "%@× your price": {
 +      "localizations": {
 +        "de": {
@@ -300,13 +301,82 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
 +        }
 +      }
 +    },
-     "5h + weekly": {
-       "localizations": {
-         "de": {
-@@ -81,6 +309,158 @@
-         }
-       }
-     },
++    "5h + weekly": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "5 Std. + Woche"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "5 h + semana"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "5 h + semaine"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "5 שעות + שבוע"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "5時間＋週間"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "5 сағ + апта"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "5시간 + 주간"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "5 uur + week"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "5 h + semana"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "5 ч + неделя"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "5 sa. + hafta"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "5 soat + hafta"
++          }
++        }
++      }
++    },
 +    "Add price…": {
 +      "localizations": {
 +        "de": {
@@ -459,13 +529,310 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
 +        }
 +      }
 +    },
-     "Automatic": {
-       "localizations": {
-         "de": {
-@@ -385,6 +765,82 @@
-         }
-       }
-     },
++    "Automatic": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Automatisch"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Automático"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Automatique"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "אוטומטי"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "自動"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Автоматты"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "자동"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Automatisch"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Automático"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Автоматически"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Otomatik"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Avtomatik"
++          }
++        }
++      }
++    },
++    "Busiest day": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Aktivster Tag"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Día de mayor actividad"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Jour le plus actif"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "היום העמוס ביותר"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "最も利用した日"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Ең белсенді күн"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "가장 바쁜 날"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Drukste dag"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Dia mais ativo"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Пик активности"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "En yoğun gün"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Eng faol kun"
++          }
++        }
++      }
++    },
++    "Choose up to four accounts and what each icon shows. Automatic follows the most critical limit.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Wähle bis zu vier Konten und die Anzeige pro Symbol. Automatisch zeigt das knappste Limit."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Elige hasta cuatro cuentas y qué muestra cada icono. El modo automático sigue el límite más ajustado."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Choisissez jusqu’à quatre comptes et l’affichage de chaque icône. Le mode automatique suit la limite la plus proche de l’épuisement."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "אפשר לבחור עד ארבעה חשבונות ומה יוצג בכל סמל. מצב אוטומטי מציג את המכסה הקרובה ביותר למיצוי."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "最大4つのアカウントと各アイコンの表示内容を選べます。自動では残りの割合が最も少ない上限を表示します。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Төртке дейін аккаунтты және әр белгіше нені көрсететінін таңдаңыз. Автоматты режимде ең аз қалған лимит көрсетіледі."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "계정을 최대 4개 선택하고 각 아이콘에 표시할 내용을 정하세요. 자동 모드는 남은 비율이 가장 낮은 한도를 표시합니다."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Kies maximaal vier accounts en wat elk pictogram toont. Automatisch volgt de limiet met het laagste resterende percentage."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Escolha até quatro contas e o que cada ícone mostra. O modo automático segue o limite com menor percentual restante."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Выберите до четырёх аккаунтов и настройте каждый значок. В автоматическом режиме виден лимит с наименьшим остатком в процентах."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "En fazla dört hesap seçin ve her simgenin ne göstereceğini belirleyin. Otomatik mod en az pay kalan sınırı izler."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Törttagaça hisob va har bir belgi nimani körsatişini tanlang. Avtomatik rejimda eng kam foiz qolgan limit körsatiladi."
++          }
++        }
++      }
++    },
++    "Daily average": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Tagesdurchschnitt"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Promedio diario"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Moyenne par jour"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ממוצע יומי"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "1日平均"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Күндік орташа мән"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "일평균"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Dagelijks gemiddelde"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Média diária"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "В среднем за день"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Günlük ortalama"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Kunlik örtaça"
++          }
++        }
++      }
++    },
 +    "Enter what you pay to see how much your usage would have cost at API prices.": {
 +      "localizations": {
 +        "de": {
@@ -542,13 +909,234 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
 +        }
 +      }
 +    },
-     "Get remaining usage": {
-       "localizations": {
-         "de": {
-@@ -613,6 +1069,234 @@
-         }
-       }
-     },
++    "Get remaining usage": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Restkontingent abrufen"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Obtener cuota restante"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Obtenir le quota restant"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "קבלת המכסה שנותרה"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "残りの利用枠を取得"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Қалған лимитті алу"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "남은 사용량 가져오기"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Resterend quotum ophalen"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Obter cota restante"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Получить остаток лимита"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Kalan kotayı al"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Qolgan limitni oliş"
++          }
++        }
++      }
++    },
++    "Get reset time": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Zeitpunkt der Rücksetzung abrufen"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Obtener hora de restablecimiento"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Obtenir l’heure de réinitialisation"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "קבלת מועד האיפוס"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "リセット時刻を取得"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Жаңарту уақытын алу"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "초기화 시간 가져오기"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Resettijd ophalen"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Obter horário de redefinição"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Получить время сброса"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Sıfırlama saatini al"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Yangilaniş vaqtini oliş"
++          }
++        }
++      }
++    },
++    "Hide account and set names, plans and spending. Pause notifications.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Blendet Konto- und Gruppennamen, Tarife und Ausgaben aus. Pausiert Mitteilungen."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Oculta los nombres de cuentas y grupos, los planes y los gastos. Pausa las notificaciones."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Masque les noms des comptes et des groupes, les forfaits et les dépenses. Suspend les notifications."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "מסתיר שמות חשבונות וקבוצות, תוכניות והוצאות. משהה התראות."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "アカウント名、セット名、プラン、支出を非表示にし、通知を一時停止します。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Аккаунттар мен топтардың атауларын, тарифтер мен шығындарды жасырады. Хабарландыруларды кідіртеді."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "계정 및 그룹 이름, 요금제와 지출을 숨기고 알림을 일시 정지합니다."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Verbergt account- en groepsnamen, abonnementen en uitgaven. Pauzeert meldingen."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Oculta nomes de contas e grupos, planos e gastos. Pausa as notificações."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Скрывает названия аккаунтов и наборов, тарифы и расходы. Приостанавливает уведомления."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Hesap ve grup adlarını, planları ve harcamaları gizler. Bildirimleri duraklatır."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Hisob va guruh nomlari, tariflar va xarajatlarni yaşiradi. Bildirişnomalarni vaqtinça töxtatadi."
++          }
++        }
++      }
++    },
 +    "Last week: %@ tokens": {
 +      "localizations": {
 +        "de": {
@@ -777,13 +1365,310 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
 +        }
 +      }
 +    },
-     "No costs reported for this period": {
-       "localizations": {
-         "de": {
-@@ -917,6 +1601,82 @@
-         }
-       }
-     },
++    "No costs reported for this period": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Für diesen Zeitraum liegen keine Kosten vor"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "No hay gastos registrados en este período"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Aucune dépense signalée pour cette période"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "אין דיווח על עלויות לתקופה זו"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "この期間の費用は報告されていません"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Бұл кезеңге шығындар туралы дерек жоқ"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "이 기간에 보고된 비용이 없습니다"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Geen kosten gemeld voor deze periode"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Nenhum custo informado no período"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "За этот период нет данных о расходах"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Bu dönem için maliyet bildirilmedi"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Bu davr uçun xarajatlar haqida maʼlumot yöq"
++          }
++        }
++      }
++    },
++    "No current limit. Refresh usage and try again.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Kein aktuelles Limit. Aktualisiere die Nutzung und versuche es erneut."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "No hay un límite actualizado. Actualiza el uso e inténtalo de nuevo."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Aucune limite à jour. Actualisez l’utilisation et réessayez."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "אין מכסה עדכנית. יש לרענן את נתוני השימוש ולנסות שוב."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "現在の上限を取得できません。使用状況を更新してからもう一度お試しください。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Өзекті лимит жоқ. Деректерді жаңартып, қайталап көріңіз."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "현재 한도 정보가 없습니다. 사용량을 새로 고친 후 다시 시도하세요."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Geen actuele limiet. Vernieuw het gebruik en probeer opnieuw."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Limite atual indisponível. Atualize o uso e tente novamente."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Нет актуального лимита. Обновите данные и повторите попытку."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Güncel sınır yok. Kullanımı yenileyip tekrar deneyin."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Joriy limit yöq. Maʼlumotlarni yangilab, qayta urinib köring."
++          }
++        }
++      }
++    },
++    "Open Overview": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Übersicht öffnen"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Abrir resumen"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Ouvrir la vue d’ensemble"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "פתיחת הסקירה"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "概要を開く"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Шолуды ашу"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "개요 열기"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Overzicht openen"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Abrir visão geral"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Открыть обзор"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Genel bakışı aç"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Umumiy körinişni oçiş"
++          }
++        }
++      }
++    },
++    "Open Token Lens and finish setup first.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Öffne zuerst Token Lens und schließe die Einrichtung ab."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Primero abre Token Lens y completa la configuración."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Ouvrez Token Lens et terminez la configuration."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "תחילה יש לפתוח את Token Lens ולהשלים את ההגדרה."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "先にToken Lensを開いて設定を完了してください。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Алдымен Token Lens қолданбасын ашып, баптауды аяқтаңыз."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "먼저 Token Lens를 열어 설정을 완료하세요."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Open eerst Token Lens en voltooi de configuratie."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Abra o Token Lens e conclua a configuração primeiro."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Сначала откройте Token Lens и завершите настройку."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Önce Token Lens’u açıp kurulumu tamamlayın."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Avval Token Lens ilovasini oçib, sozlaşni yakunlang."
++          }
++        }
++      }
++    },
 +    "Outside projects": {
 +      "localizations": {
 +        "de": {
@@ -860,13 +1745,158 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
 +        }
 +      }
 +    },
-     "Previous 7 days": {
-       "localizations": {
-         "de": {
-@@ -1069,6 +1829,82 @@
-         }
-       }
-     },
++    "Previous 7 days": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Vorige 7 Tage"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "7 días anteriores"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "7 jours précédents"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "7 הימים הקודמים"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "その前の7日間"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Алдыңғы 7 күн"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "이전 7일"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Vorige 7 dagen"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "7 dias anteriores"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Предыдущие 7 дней"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Önceki 7 gün"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Avvalgi 7 kun"
++          }
++        }
++      }
++    },
++    "Privacy Mode": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Privatmodus"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Modo privado"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Mode privé"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "מצב פרטיות"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "プライバシーモード"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Құпия режим"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "개인정보 보호 모드"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Privacymodus"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Modo de privacidade"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Режим приватности"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Gizlilik modu"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Maxfiylik rejimi"
++          }
++        }
++      }
++    },
 +    "Projects": {
 +      "localizations": {
 +        "de": {
@@ -943,13 +1973,462 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
 +        }
 +      }
 +    },
-     "Refresh usage": {
-       "localizations": {
-         "de": {
-@@ -1525,6 +2361,234 @@
-         }
-       }
-     },
++    "Refresh usage": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Nutzung aktualisieren"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Actualizar uso"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Actualiser l’utilisation"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "רענון נתוני שימוש"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "使用状況を更新"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Деректерді жаңарту"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "사용량 새로 고침"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Gebruik vernieuwen"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Atualizar uso"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Обновить данные"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Kullanımı yenile"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Maʼlumotlarni yangilaş"
++          }
++        }
++      }
++    },
++    "Reported API costs · UTC": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Gemeldete API-Kosten · UTC"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Costes de API registrados · UTC"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Coûts API déclarés · UTC"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "עלויות API מדווחות · UTC"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "報告されたAPI費用 · UTC"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "API шығындары туралы есеп · UTC"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "보고된 API 비용 · UTC"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Gemelde API-kosten · UTC"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Custos de API informados · UTC"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Расходы по отчёту API · UTC"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Bildirilen API maliyeti · UTC"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Hisobotdagi API xarajatlari · UTC"
++          }
++        }
++      }
++    },
++    "Requires an OpenAI Admin key. It has broad permissions. Token Lens only reads organization costs.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Erfordert einen OpenAI-Adminschlüssel mit weitreichenden Rechten. Token Lens liest nur die Kosten der Organisation."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Requiere una clave de administrador de OpenAI con permisos amplios. Token Lens solo lee los gastos de la organización."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Une clé d’administration OpenAI aux droits étendus est requise. Token Lens lit uniquement les dépenses de l’organisation."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "נדרש מפתח ניהול של OpenAI עם הרשאות נרחבות. Token Lens קורא רק את הוצאות הארגון."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "強い権限を持つOpenAI管理者キーが必要です。Token Lensは組織の費用のみを読み取ります。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Кең рұқсаттары бар OpenAI әкімші кілті қажет. Token Lens тек ұйымның шығындарын оқиды."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "권한 범위가 넓은 OpenAI 관리자 키가 필요합니다. Token Lens는 조직 비용만 읽습니다."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Een OpenAI-beheersleutel met ruime rechten is vereist. Token Lens leest alleen de organisatiekosten."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Requer uma chave de administrador da OpenAI com permissões amplas. O Token Lens só lê as despesas da organização."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Нужен ключ администратора OpenAI с широкими правами. Token Lens запрашивает только расходы организации."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Geniş yetkili bir OpenAI yönetici anahtarı gerekir. Token Lens yalnızca kuruluşun maliyetlerini okur."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Keng vakolatli OpenAI administrator kaliti kerak. Token Lens faqat taşkilot xarajatlarini öqiydi."
++          }
++        }
++      }
++    },
++    "Reset time unavailable": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Zeitpunkt der Rücksetzung nicht verfügbar"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Hora de restablecimiento no disponible"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Heure de réinitialisation indisponible"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "מועד האיפוס אינו זמין"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "リセット時刻が不明です"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Жаңарту уақыты белгісіз"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "초기화 시간을 알 수 없습니다"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Resettijd niet beschikbaar"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Horário de redefinição indisponível"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Время сброса неизвестно"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Sıfırlama saati bilinmiyor"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Yangilaniş vaqti nomaʼlum"
++          }
++        }
++      }
++    },
++    "Returns the remaining percentage from 0 to 100.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Gibt den verbleibenden Anteil in Prozent von 0 bis 100 zurück."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Devuelve el porcentaje restante de 0 a 100."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Renvoie le pourcentage restant de 0 à 100."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "מחזיר את האחוז שנותר בין 0 ל־100."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "残りの割合を0から100のパーセント値で返します。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Қалдықты 0 мен 100 аралығындағы пайызбен қайтарады."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "남은 비율을 0에서 100 사이의 값으로 반환합니다."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Geeft het resterende percentage van 0 tot 100."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Retorna a porcentagem restante de 0 a 100."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Возвращает остаток в процентах от 0 до 100."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Kalan yüzdeyi 0 ile 100 arasında döndürür."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Qolgan uluşni 0 dan 100 gaça foizda qaytaradi."
++          }
++        }
++      }
++    },
++    "Selected account set unavailable": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Ausgewählte Kontogruppe nicht verfügbar"
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Grupo de cuentas seleccionado no disponible"
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Groupe de comptes sélectionné indisponible"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "קבוצת החשבונות שנבחרה אינה זמינה"
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "選択したアカウントセットを利用できません"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Таңдалған аккаунттар тобы қолжетімсіз"
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "선택한 계정 그룹을 사용할 수 없습니다"
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Gekozen accountgroep niet beschikbaar"
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Grupo de contas selecionado indisponível"
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Выбранный набор аккаунтов недоступен"
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Seçilen hesap grubu kullanılamıyor"
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Tanlangan hisoblar guruhi mavjud emas"
++          }
++        }
++      }
++    },
 +    "Show all": {
 +      "localizations": {
 +        "de": {
@@ -1178,169 +2657,2128 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
 +        }
 +      }
 +    },
-     "Switch account set": {
++    "Switch account set": {
        "localizations": {
          "de": {
-@@ -1753,6 +2817,158 @@
+           "stringUnit": {
+             "state": "translated",
+-            "value": "5 Std. + Woche"
++            "value": "Kontogruppe wechseln"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "5 h + semana"
++            "value": "Cambiar grupo de cuentas"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "5 h + semaine"
++            "value": "Changer de groupe de comptes"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "5 שעות + שבוע"
++            "value": "החלפת קבוצת חשבונות"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "5時間＋週間"
++            "value": "アカウントセットを切り替える"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "5 сағ + апта"
++            "value": "Аккаунттар тобын ауыстыру"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "5시간 + 주간"
++            "value": "계정 그룹 전환"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "5 uur + week"
++            "value": "Accountgroep wisselen"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "5 h + semana"
++            "value": "Trocar grupo de contas"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "5 ч + неделя"
++            "value": "Сменить набор аккаунтов"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "5 sa. + hafta"
++            "value": "Hesap grubunu değiştir"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "5 soat + hafta"
++            "value": "Hisoblar guruhini almaştiriş"
+           }
          }
        }
      },
-+    "Top project": {
-+      "localizations": {
-+        "de": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Top-Projekt"
-+          }
-+        },
-+        "es": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Proyecto principal"
-+          }
-+        },
-+        "fr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Projet principal"
-+          }
-+        },
-+        "he": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "הפרויקט המוביל"
-+          }
-+        },
-+        "ja": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "最も使ったプロジェクト"
-+          }
-+        },
-+        "kk": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Негізгі жоба"
-+          }
-+        },
-+        "ko": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "가장 많이 쓴 프로젝트"
-+          }
-+        },
-+        "nl": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Belangrijkste project"
-+          }
-+        },
-+        "pt": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Projeto principal"
-+          }
-+        },
-+        "ru": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Главный проект"
-+          }
-+        },
-+        "tr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "En çok çalışılan proje"
-+          }
-+        },
-+        "uz": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Eng ko‘p ishlangan loyiha"
-+          }
-+        }
-+      }
-+    },
-+    "Total": {
-+      "localizations": {
-+        "de": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Gesamt"
-+          }
-+        },
-+        "es": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Total"
-+          }
-+        },
-+        "fr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Total"
-+          }
-+        },
-+        "he": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "סך הכול"
-+          }
-+        },
-+        "ja": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "合計"
-+          }
-+        },
-+        "kk": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Барлығы"
-+          }
-+        },
-+        "ko": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "합계"
-+          }
-+        },
-+        "nl": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Totaal"
-+          }
-+        },
-+        "pt": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Total"
-+          }
-+        },
-+        "ru": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Итого"
-+          }
-+        },
-+        "tr": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Toplam"
-+          }
-+        },
-+        "uz": {
-+          "stringUnit": {
-+            "state": "translated",
-+            "value": "Jami"
-+          }
-+        }
-+      }
-+    },
-     "Track organization API costs in USD.": {
+-    "Automatic": {
++    "Time until reset": {
        "localizations": {
          "de": {
-@@ -20865,7 +22081,6 @@
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Automatisch"
++            "value": "Bis zur Rücksetzung"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Automático"
++            "value": "Tiempo hasta el reinicio"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Automatique"
++            "value": "Temps avant réinitialisation"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "אוטומטי"
++            "value": "זמן עד לאיפוס"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "自動"
++            "value": "リセットまでの時間"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Автоматты"
++            "value": "Жаңартуға дейін"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "자동"
++            "value": "초기화까지 남은 시간"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Automatisch"
++            "value": "Tijd tot reset"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Automático"
++            "value": "Tempo até a redefinição"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Автоматически"
++            "value": "До сброса"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Otomatik"
++            "value": "Sıfırlamaya kalan süre"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Avtomatik"
++            "value": "Yangilanişgaça vaqt"
+           }
+         }
+       }
+     },
+-    "Busiest day": {
++    "Top model": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Aktivster Tag"
++            "value": "Häufigstes Modell"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Día de mayor actividad"
++            "value": "Modelo más usado"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Jour le plus actif"
++            "value": "Modèle le plus utilisé"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "היום העמוס ביותר"
++            "value": "המודל המוביל"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "最も利用した日"
++            "value": "最も使用したモデル"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Ең белсенді күн"
++            "value": "Ең көп қолданылған модель"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "가장 바쁜 날"
++            "value": "가장 많이 쓴 모델"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Drukste dag"
++            "value": "Meest gebruikte model"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Dia mais ativo"
++            "value": "Modelo mais usado"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Пик активности"
++            "value": "Ведущая модель"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "En yoğun gün"
++            "value": "En çok kullanılan model"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Eng faol kun"
++            "value": "Eng köp işlatilgan model"
+           }
+         }
+       }
+     },
+-    "Choose up to four accounts and what each icon shows. Automatic follows the most critical limit.": {
++    "Top project": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Wähle bis zu vier Konten und die Anzeige pro Symbol. Automatisch zeigt das knappste Limit."
++            "value": "Top-Projekt"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Elige hasta cuatro cuentas y qué muestra cada icono. El modo automático sigue el límite más ajustado."
++            "value": "Proyecto principal"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Choisissez jusqu’à quatre comptes et l’affichage de chaque icône. Le mode automatique suit la limite la plus proche de l’épuisement."
++            "value": "Projet principal"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "אפשר לבחור עד ארבעה חשבונות ומה יוצג בכל סמל. מצב אוטומטי מציג את המכסה הקרובה ביותר למיצוי."
++            "value": "הפרויקט המוביל"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "最大4つのアカウントと各アイコンの表示内容を選べます。自動では残りの割合が最も少ない上限を表示します。"
++            "value": "最も使ったプロジェクト"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Төртке дейін аккаунтты және әр белгіше нені көрсететінін таңдаңыз. Автоматты режимде ең аз қалған лимит көрсетіледі."
++            "value": "Негізгі жоба"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "계정을 최대 4개 선택하고 각 아이콘에 표시할 내용을 정하세요. 자동 모드는 남은 비율이 가장 낮은 한도를 표시합니다."
++            "value": "가장 많이 쓴 프로젝트"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Kies maximaal vier accounts en wat elk pictogram toont. Automatisch volgt de limiet met het laagste resterende percentage."
++            "value": "Belangrijkste project"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Escolha até quatro contas e o que cada ícone mostra. O modo automático segue o limite com menor percentual restante."
++            "value": "Projeto principal"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Выберите до четырёх аккаунтов и настройте каждый значок. В автоматическом режиме виден лимит с наименьшим остатком в процентах."
++            "value": "Главный проект"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "En fazla dört hesap seçin ve her simgenin ne göstereceğini belirleyin. Otomatik mod en az pay kalan sınırı izler."
++            "value": "En çok çalışılan proje"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Törttagaça hisob va har bir belgi nimani körsatişini tanlang. Avtomatik rejimda eng kam foiz qolgan limit körsatiladi."
++            "value": "Eng ko‘p ishlangan loyiha"
+           }
+         }
+       }
+     },
+-    "Daily average": {
++    "Total": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Tagesdurchschnitt"
++            "value": "Gesamt"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Promedio diario"
++            "value": "Total"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Moyenne par jour"
++            "value": "Total"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "ממוצע יומי"
++            "value": "סך הכול"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "1日平均"
++            "value": "合計"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Күндік орташа мән"
++            "value": "Барлығы"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "일평균"
++            "value": "합계"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Dagelijks gemiddelde"
++            "value": "Totaal"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Média diária"
++            "value": "Total"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "В среднем за день"
++            "value": "Итого"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Günlük ortalama"
++            "value": "Toplam"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Kunlik örtaça"
++            "value": "Jami"
+           }
+         }
+       }
+     },
+-    "Get remaining usage": {
++    "Show where tokens went": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Restkontingent abrufen"
++            "value": "Zeigen, wohin die Tokens gingen"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Obtener cuota restante"
++            "value": "Mostrar en qué se usaron los tokens"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Obtenir le quota restant"
++            "value": "Afficher où sont passés les tokens"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "קבלת המכסה שנותרה"
++            "value": "הצגת היעד של הטוקנים"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "残りの利用枠を取得"
++            "value": "トークンの使い道を表示"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Қалған лимитті алу"
++            "value": "Токендер қайда жұмсалғанын көрсету"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "남은 사용량 가져오기"
++            "value": "토큰 사용처 보기"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Resterend quotum ophalen"
++            "value": "Tonen waar tokens heen gingen"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Obter cota restante"
++            "value": "Mostrar para onde foram os tokens"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Получить остаток лимита"
++            "value": "Показывать, на что ушли токены"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Kalan kotayı al"
++            "value": "Tokenların nereye gittiğini göster"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Qolgan limitni oliş"
++            "value": "Tokenlar qayerga ketganini körsatiş"
+           }
+         }
+       }
+     },
+-    "Get reset time": {
++    "A card in Overview with the Claude Code sessions that used the most tokens.": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Zeitpunkt der Rücksetzung abrufen"
++            "value": "Eine Karte in der Übersicht mit den Claude-Code-Sitzungen, die die meisten Tokens verbraucht haben."
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Obtener hora de restablecimiento"
++            "value": "Una tarjeta en Resumen con las sesiones de Claude Code que más tokens usaron."
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Obtenir l’heure de réinitialisation"
++            "value": "Une carte dans la vue d’ensemble avec les sessions Claude Code qui ont utilisé le plus de tokens."
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "קבלת מועד האיפוס"
++            "value": "כרטיס בסקירה עם הפעלות Claude Code שהשתמשו בהכי הרבה טוקנים."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "リセット時刻を取得"
++            "value": "最も多くのトークンを使ったClaude Codeセッションを概要にカードで表示します。"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Жаңарту уақытын алу"
++            "value": "Шолудағы ең көп токен жұмсаған Claude Code сеанстары бар карта."
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "초기화 시간 가져오기"
++            "value": "토큰을 가장 많이 사용한 Claude Code 세션을 개요에 카드로 표시합니다."
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Resettijd ophalen"
++            "value": "Een kaart in Overzicht met de Claude Code-sessies die de meeste tokens gebruikten."
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Obter horário de redefinição"
++            "value": "Um cartão na visão geral com as sessões do Claude Code que usaram mais tokens."
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Получить время сброса"
++            "value": "Карточка в обзоре с сеансами Claude Code, которые израсходовали больше всего токенов."
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Sıfırlama saatini al"
++            "value": "Genel bakışta, en çok token kullanan Claude Code oturumlarını gösteren kart."
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Yangilaniş vaqtini oliş"
++            "value": "Umumiy körinişda eng köp token işlatgan Claude Code seanslari kartasi."
+           }
+         }
+       }
+     },
+-    "Hide account and set names, plans and spending. Pause notifications.": {
++    "Where tokens went": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Blendet Konto- und Gruppennamen, Tarife und Ausgaben aus. Pausiert Mitteilungen."
++            "value": "Wohin die Tokens gingen"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Oculta los nombres de cuentas y grupos, los planes y los gastos. Pausa las notificaciones."
++            "value": "En qué se usaron los tokens"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Masque les noms des comptes et des groupes, les forfaits et les dépenses. Suspend les notifications."
++            "value": "Où sont passés les tokens"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "מסתיר שמות חשבונות וקבוצות, תוכניות והוצאות. משהה התראות."
++            "value": "לאן הלכו הטוקנים"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "アカウント名、セット名、プラン、支出を非表示にし、通知を一時停止します。"
++            "value": "トークンの使い道"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Аккаунттар мен топтардың атауларын, тарифтер мен шығындарды жасырады. Хабарландыруларды кідіртеді."
++            "value": "Токендер қайда жұмсалды"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "계정 및 그룹 이름, 요금제와 지출을 숨기고 알림을 일시 정지합니다."
++            "value": "토큰 사용처"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Verbergt account- en groepsnamen, abonnementen en uitgaven. Pauzeert meldingen."
++            "value": "Waar tokens heen gingen"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Oculta nomes de contas e grupos, planos e gastos. Pausa as notificações."
++            "value": "Para onde foram os tokens"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Скрывает названия аккаунтов и наборов, тарифы и расходы. Приостанавливает уведомления."
++            "value": "На что ушли токены"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Hesap ve grup adlarını, planları ve harcamaları gizler. Bildirimleri duraklatır."
++            "value": "Tokenlar nereye gitti"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Hisob va guruh nomlari, tariflar va xarajatlarni yaşiradi. Bildirişnomalarni vaqtinça töxtatadi."
++            "value": "Tokenlar qayerga ketdi"
+           }
+         }
+       }
+     },
+-    "No costs reported for this period": {
++    "Claude Code · largest of %@ sessions": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Für diesen Zeitraum liegen keine Kosten vor"
++            "value": "Claude Code · größte von %@ Sitzungen"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "No hay gastos registrados en este período"
++            "value": "Claude Code · las mayores de %@ sesiones"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Aucune dépense signalée pour cette période"
++            "value": "Claude Code · les plus grosses sur %@ sessions"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "אין דיווח על עלויות לתקופה זו"
++            "value": "Claude Code · הגדולות מתוך %@ הפעלות"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "この期間の費用は報告されていません"
++            "value": "Claude Code · %@件のセッション中の上位"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Бұл кезеңге шығындар туралы дерек жоқ"
++            "value": "Claude Code · %@ сеанстың ең ірілері"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "이 기간에 보고된 비용이 없습니다"
++            "value": "Claude Code · 세션 %@개 중 상위"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Geen kosten gemeld voor deze periode"
++            "value": "Claude Code · grootste van %@ sessies"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Nenhum custo informado no período"
++            "value": "Claude Code · as maiores de %@ sessões"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "За этот период нет данных о расходах"
++            "value": "Claude Code · крупнейшие из сеансов (%@)"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Bu dönem için maliyet bildirilmedi"
++            "value": "Claude Code · %@ oturumun en büyükleri"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Bu davr uçun xarajatlar haqida maʼlumot yöq"
++            "value": "Claude Code · %@ seansning eng kattalari"
+           }
+         }
+       }
+     },
+-    "No current limit. Refresh usage and try again.": {
++    "Hide this card": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Kein aktuelles Limit. Aktualisiere die Nutzung und versuche es erneut."
++            "value": "Diese Karte ausblenden"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "No hay un límite actualizado. Actualiza el uso e inténtalo de nuevo."
++            "value": "Ocultar esta tarjeta"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Aucune limite à jour. Actualisez l’utilisation et réessayez."
++            "value": "Masquer cette carte"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "אין מכסה עדכנית. יש לרענן את נתוני השימוש ולנסות שוב."
++            "value": "הסתרת הכרטיס"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "現在の上限を取得できません。使用状況を更新してからもう一度お試しください。"
++            "value": "このカードを隠す"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Өзекті лимит жоқ. Деректерді жаңартып, қайталап көріңіз."
++            "value": "Бұл картаны жасыру"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "현재 한도 정보가 없습니다. 사용량을 새로 고친 후 다시 시도하세요."
++            "value": "이 카드 숨기기"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Geen actuele limiet. Vernieuw het gebruik en probeer opnieuw."
++            "value": "Deze kaart verbergen"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Limite atual indisponível. Atualize o uso e tente novamente."
++            "value": "Ocultar este cartão"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Нет актуального лимита. Обновите данные и повторите попытку."
++            "value": "Скрыть карточку"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Güncel sınır yok. Kullanımı yenileyip tekrar deneyin."
++            "value": "Bu kartı gizle"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Joriy limit yöq. Maʼlumotlarni yangilab, qayta urinib köring."
++            "value": "Bu kartani yaşiriş"
+           }
+         }
+       }
+     },
+-    "Open Overview": {
++    "Hide this card. Settings › General brings it back.": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Übersicht öffnen"
++            "value": "Diese Karte ausblenden. Unter Einstellungen › Allgemein lässt sie sich wieder einblenden."
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Abrir resumen"
++            "value": "Ocultar esta tarjeta. Se vuelve a mostrar en Ajustes › General."
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Ouvrir la vue d’ensemble"
++            "value": "Masquer cette carte. Réglages › Général permet de la réafficher."
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "פתיחת הסקירה"
++            "value": "הסתרת הכרטיס. אפשר להחזיר אותו בהגדרות › כללי."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "概要を開く"
++            "value": "このカードを隠します。設定 › 一般で再表示できます。"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Шолуды ашу"
++            "value": "Бұл картаны жасыру. Оны Баптаулар › Жалпы бөлімінде қайтаруға болады."
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "개요 열기"
++            "value": "이 카드를 숨깁니다. 설정 › 일반에서 다시 표시할 수 있습니다."
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Overzicht openen"
++            "value": "Deze kaart verbergen. Via Instellingen › Algemeen komt hij terug."
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Abrir visão geral"
++            "value": "Ocultar este cartão. Volta a aparecer em Ajustes › Geral."
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Открыть обзор"
++            "value": "Скрыть карточку. Вернуть её можно в разделе «Настройки › Основные»."
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Genel bakışı aç"
++            "value": "Bu kartı gizle. Ayarlar › Genel’den geri açılır."
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Umumiy körinişni oçiş"
++            "value": "Bu kartani yaşiriş. Uni Sozlamalar › Umumiy orqali qaytariş mumkin."
+           }
+         }
+       }
+     },
+-    "Open Token Lens and finish setup first.": {
++    "Project unknown": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Öffne zuerst Token Lens und schließe die Einrichtung ab."
++            "value": "Projekt unbekannt"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Primero abre Token Lens y completa la configuración."
++            "value": "Proyecto desconocido"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Ouvrez Token Lens et terminez la configuration."
++            "value": "Projet inconnu"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "תחילה יש לפתוח את Token Lens ולהשלים את ההגדרה."
++            "value": "פרויקט לא ידוע"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "先にToken Lensを開いて設定を完了してください。"
++            "value": "プロジェクト不明"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Алдымен Token Lens қолданбасын ашып, баптауды аяқтаңыз."
++            "value": "Жоба белгісіз"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "먼저 Token Lens를 열어 설정을 완료하세요."
++            "value": "프로젝트 알 수 없음"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Open eerst Token Lens en voltooi de configuratie."
++            "value": "Project onbekend"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Abra o Token Lens e conclua a configuração primeiro."
++            "value": "Projeto desconhecido"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Сначала откройте Token Lens и завершите настройку."
++            "value": "Проект неизвестен"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Önce Token Lens’u açıp kurulumu tamamlayın."
++            "value": "Proje bilinmiyor"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Avval Token Lens ilovasini oçib, sozlaşni yakunlang."
++            "value": "Loyiha nomaʼlum"
+           }
+         }
+       }
+     },
+-    "Previous 7 days": {
++    "This session is no longer on this Mac, so its project isn’t known.": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Vorige 7 Tage"
++            "value": "Diese Sitzung ist nicht mehr auf diesem Mac, daher ist ihr Projekt nicht bekannt."
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "7 días anteriores"
++            "value": "Esta sesión ya no está en este Mac, así que no se conoce su proyecto."
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "7 jours précédents"
++            "value": "Cette session n’est plus sur ce Mac, son projet n’est donc pas connu."
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "7 הימים הקודמים"
++            "value": "ההפעלה כבר לא נמצאת ב‑Mac הזה, ולכן הפרויקט שלה לא ידוע."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "その前の7日間"
++            "value": "このセッションはこのMacに残っていないため、プロジェクトは不明です。"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Алдыңғы 7 күн"
++            "value": "Бұл сеанс енді осы Mac-та жоқ, сондықтан жобасы белгісіз."
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "이전 7일"
++            "value": "이 세션은 더 이상 이 Mac에 없어 프로젝트를 알 수 없습니다."
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Vorige 7 dagen"
++            "value": "Deze sessie staat niet meer op deze Mac, dus het project is niet bekend."
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "7 dias anteriores"
++            "value": "Esta sessão já não está neste Mac, por isso o projeto não é conhecido."
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Предыдущие 7 дней"
++            "value": "Этого сеанса больше нет на этом Mac, поэтому его проект неизвестен."
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Önceki 7 gün"
++            "value": "Bu oturum artık bu Mac’te yok, bu yüzden projesi bilinmiyor."
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Avvalgi 7 kun"
++            "value": "Bu seans endi bu Mac’da yöq, şuning uçun loyihasi nomaʼlum."
+           }
+         }
+       }
+     },
+-    "Privacy Mode": {
++    "Subagents": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Privatmodus"
++            "value": "Subagenten"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Modo privado"
++            "value": "Subagentes"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Mode privé"
++            "value": "Sous-agents"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "מצב פרטיות"
++            "value": "תת‑סוכנים"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "プライバシーモード"
++            "value": "サブエージェント"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Құпия режим"
++            "value": "Субагенттер"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "개인정보 보호 모드"
++            "value": "하위 에이전트"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Privacymodus"
++            "value": "Subagents"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Modo de privacidade"
++            "value": "Subagentes"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Режим приватности"
++            "value": "Субагенты"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Gizlilik modu"
++            "value": "Alt ajanlar"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Maxfiylik rejimi"
++            "value": "Subagentlar"
+           }
+         }
+       }
+     },
+-    "Refresh usage": {
++    "Responses written by subagents.": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Nutzung aktualisieren"
++            "value": "Antworten, die Subagenten geschrieben haben."
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Actualizar uso"
++            "value": "Respuestas escritas por subagentes."
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Actualiser l’utilisation"
++            "value": "Réponses rédigées par des sous-agents."
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "רענון נתוני שימוש"
++            "value": "תשובות שנכתבו על ידי תת‑סוכנים."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "使用状況を更新"
++            "value": "サブエージェントが書いた応答。"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Деректерді жаңарту"
++            "value": "Субагенттер жазған жауаптар."
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "사용량 새로 고침"
++            "value": "하위 에이전트가 작성한 응답입니다."
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Gebruik vernieuwen"
++            "value": "Antwoorden geschreven door subagents."
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Atualizar uso"
++            "value": "Respostas escritas por subagentes."
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Обновить данные"
++            "value": "Ответы, написанные субагентами."
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Kullanımı yenile"
++            "value": "Alt ajanların yazdığı yanıtlar."
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Maʼlumotlarni yangilaş"
++            "value": "Subagentlar yozgan javoblar."
+           }
+         }
+       }
+     },
+-    "Reported API costs · UTC": {
++    "MCP results": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Gemeldete API-Kosten · UTC"
++            "value": "MCP-Ergebnisse"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Costes de API registrados · UTC"
++            "value": "Resultados de MCP"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Coûts API déclarés · UTC"
++            "value": "Résultats MCP"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "עלויות API מדווחות · UTC"
++            "value": "תוצאות MCP"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "報告されたAPI費用 · UTC"
++            "value": "MCPの結果"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "API шығындары туралы есеп · UTC"
++            "value": "MCP нәтижелері"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "보고된 API 비용 · UTC"
++            "value": "MCP 결과"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Gemelde API-kosten · UTC"
++            "value": "MCP-resultaten"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Custos de API informados · UTC"
++            "value": "Resultados de MCP"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Расходы по отчёту API · UTC"
++            "value": "Результаты MCP"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Bildirilen API maliyeti · UTC"
++            "value": "MCP sonuçları"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Hisobotdagi API xarajatlari · UTC"
++            "value": "MCP natijalari"
+           }
+         }
+       }
+     },
+-    "Requires an OpenAI Admin key. It has broad permissions. Token Lens only reads organization costs.": {
++    "Responses that worked on the result of an MCP tool.": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Erfordert einen OpenAI-Adminschlüssel mit weitreichenden Rechten. Token Lens liest nur die Kosten der Organisation."
++            "value": "Antworten, die das Ergebnis eines MCP-Tools verarbeitet haben."
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Requiere una clave de administrador de OpenAI con permisos amplios. Token Lens solo lee los gastos de la organización."
++            "value": "Respuestas que procesaron el resultado de una herramienta MCP."
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Une clé d’administration OpenAI aux droits étendus est requise. Token Lens lit uniquement les dépenses de l’organisation."
++            "value": "Réponses qui ont traité le résultat d’un outil MCP."
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "נדרש מפתח ניהול של OpenAI עם הרשאות נרחבות. Token Lens קורא רק את הוצאות הארגון."
++            "value": "תשובות שעיבדו תוצאה של כלי MCP."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "強い権限を持つOpenAI管理者キーが必要です。Token Lensは組織の費用のみを読み取ります。"
++            "value": "MCPツールの結果を処理した応答。"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Кең рұқсаттары бар OpenAI әкімші кілті қажет. Token Lens тек ұйымның шығындарын оқиды."
++            "value": "MCP құралының нәтижесін өңдеген жауаптар."
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "권한 범위가 넓은 OpenAI 관리자 키가 필요합니다. Token Lens는 조직 비용만 읽습니다."
++            "value": "MCP 도구의 결과를 처리한 응답입니다."
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Een OpenAI-beheersleutel met ruime rechten is vereist. Token Lens leest alleen de organisatiekosten."
++            "value": "Antwoorden die het resultaat van een MCP-tool verwerkten."
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Requer uma chave de administrador da OpenAI com permissões amplas. O Token Lens só lê as despesas da organização."
++            "value": "Respostas que processaram o resultado de uma ferramenta MCP."
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Нужен ключ администратора OpenAI с широкими правами. Token Lens запрашивает только расходы организации."
++            "value": "Ответы, обработавшие результат инструмента MCP."
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Geniş yetkili bir OpenAI yönetici anahtarı gerekir. Token Lens yalnızca kuruluşun maliyetlerini okur."
++            "value": "Bir MCP aracının sonucunu işleyen yanıtlar."
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Keng vakolatli OpenAI administrator kaliti kerak. Token Lens faqat taşkilot xarajatlarini öqiydi."
++            "value": "MCP vositasi natijasini qayta işlagan javoblar."
+           }
+         }
+       }
+     },
+-    "Reset time unavailable": {
++    "Skills": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Zeitpunkt der Rücksetzung nicht verfügbar"
++            "value": "Skills"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Hora de restablecimiento no disponible"
++            "value": "Skills"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Heure de réinitialisation indisponible"
++            "value": "Skills"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "מועד האיפוס אינו זמין"
++            "value": "Skills"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "リセット時刻が不明です"
++            "value": "スキル"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Жаңарту уақыты белгісіз"
++            "value": "Skills"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "초기화 시간을 알 수 없습니다"
++            "value": "스킬"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Resettijd niet beschikbaar"
++            "value": "Skills"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Horário de redefinição indisponível"
++            "value": "Skills"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Время сброса неизвестно"
++            "value": "Skills"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Sıfırlama saati bilinmiyor"
++            "value": "Skill’ler"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Yangilaniş vaqti nomaʼlum"
++            "value": "Skills"
+           }
+         }
+       }
+     },
+-    "Returns the remaining percentage from 0 to 100.": {
++    "Responses written while a skill was active.": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Gibt den verbleibenden Anteil in Prozent von 0 bis 100 zurück."
++            "value": "Antworten, die bei aktivem Skill geschrieben wurden."
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Devuelve el porcentaje restante de 0 a 100."
++            "value": "Respuestas escritas con una skill activa."
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Renvoie le pourcentage restant de 0 à 100."
++            "value": "Réponses rédigées pendant qu’un skill était actif."
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "מחזיר את האחוז שנותר בין 0 ל־100."
++            "value": "תשובות שנכתבו כש‑skill היה פעיל."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "残りの割合を0から100のパーセント値で返します。"
++            "value": "スキルが有効な間に書かれた応答。"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Қалдықты 0 мен 100 аралығындағы пайызбен қайтарады."
++            "value": "Skill белсенді кезде жазылған жауаптар."
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "남은 비율을 0에서 100 사이의 값으로 반환합니다."
++            "value": "스킬이 활성화된 동안 작성된 응답입니다."
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Geeft het resterende percentage van 0 tot 100."
++            "value": "Antwoorden geschreven terwijl een skill actief was."
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Retorna a porcentagem restante de 0 a 100."
++            "value": "Respostas escritas com uma skill ativa."
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Возвращает остаток в процентах от 0 до 100."
++            "value": "Ответы, написанные при активном skill."
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Kalan yüzdeyi 0 ile 100 arasında döndürür."
++            "value": "Bir skill etkinken yazılan yanıtlar."
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Qolgan uluşni 0 dan 100 gaça foizda qaytaradi."
++            "value": "Skill faol paytda yozilgan javoblar."
+           }
+         }
+       }
+     },
+-    "Selected account set unavailable": {
++    "Cache reads": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Ausgewählte Kontogruppe nicht verfügbar"
++            "value": "Cache-Lesezugriffe"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Grupo de cuentas seleccionado no disponible"
++            "value": "Lecturas de caché"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Groupe de comptes sélectionné indisponible"
++            "value": "Lectures du cache"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "קבוצת החשבונות שנבחרה אינה זמינה"
++            "value": "קריאות מהמטמון"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "選択したアカウントセットを利用できません"
++            "value": "キャッシュ読み取り"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Таңдалған аккаунттар тобы қолжетімсіз"
++            "value": "Кэштен оқу"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "선택한 계정 그룹을 사용할 수 없습니다"
++            "value": "캐시 읽기"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Gekozen accountgroep niet beschikbaar"
++            "value": "Cache gelezen"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Grupo de contas selecionado indisponível"
++            "value": "Leituras de cache"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Выбранный набор аккаунтов недоступен"
++            "value": "Чтение из кэша"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Seçilen hesap grubu kullanılamıyor"
++            "value": "Önbellekten okuma"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Tanlangan hisoblar guruhi mavjud emas"
++            "value": "Keşdan öqiş"
+           }
+         }
+       }
+     },
+-    "Switch account set": {
++    "Tokens read again from the prompt cache, at a lower price.": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Kontogruppe wechseln"
++            "value": "Tokens, die zu einem niedrigeren Preis erneut aus dem Prompt-Cache gelesen wurden."
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Cambiar grupo de cuentas"
++            "value": "Tokens leídos de nuevo desde la caché de prompts, a menor precio."
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Changer de groupe de comptes"
++            "value": "Tokens relus depuis le cache de prompts, à un prix inférieur."
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "החלפת קבוצת חשבונות"
++            "value": "טוקנים שנקראו שוב ממטמון הפרומפטים, במחיר נמוך יותר."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "アカウントセットを切り替える"
++            "value": "プロンプトキャッシュから低価格で再度読み取られたトークン。"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Аккаунттар тобын ауыстыру"
++            "value": "Промпт кэшінен төмен бағамен қайта оқылған токендер."
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "계정 그룹 전환"
++            "value": "프롬프트 캐시에서 더 낮은 가격으로 다시 읽은 토큰입니다."
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Accountgroep wisselen"
++            "value": "Tokens die opnieuw uit de promptcache zijn gelezen, tegen een lagere prijs."
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Trocar grupo de contas"
++            "value": "Tokens lidos novamente da cache de prompts, a um preço mais baixo."
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Сменить набор аккаунтов"
++            "value": "Токены, повторно прочитанные из кэша промптов по более низкой цене."
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Hesap grubunu değiştir"
++            "value": "Prompt önbelleğinden daha düşük fiyatla yeniden okunan tokenlar."
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Hisoblar guruhini almaştiriş"
++            "value": "Prompt keşidan arzonroq narxda qayta öqilgan tokenlar."
+           }
+         }
+       }
+     },
+-    "Time until reset": {
++    "Effort: %@": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Bis zur Rücksetzung"
++            "value": "Effort: %@"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Tiempo hasta el reinicio"
++            "value": "Esfuerzo: %@"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Temps avant réinitialisation"
++            "value": "Effort : %@"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "זמן עד לאיפוס"
++            "value": "מאמץ: %@"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "リセットまでの時間"
++            "value": "エフォート：%@"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Жаңартуға дейін"
++            "value": "Effort: %@"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "초기화까지 남은 시간"
++            "value": "노력 수준: %@"
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Tijd tot reset"
++            "value": "Inspanning: %@"
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Tempo até a redefinição"
++            "value": "Esforço: %@"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "До сброса"
++            "value": "Усилие: %@"
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Sıfırlamaya kalan süre"
++            "value": "Effort: %@"
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Yangilanişgaça vaqt"
++            "value": "Effort: %@"
+           }
+         }
+       }
+     },
+-    "Top model": {
++    "As recorded by Claude Code. Subagents, MCP results, skills and cache reads overlap, so these shares don’t add up.": {
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Häufigstes Modell"
++            "value": "Laut Aufzeichnung von Claude Code. Subagenten, MCP-Ergebnisse, Skills und Cache-Lesezugriffe überschneiden sich, daher lassen sich diese Anteile nicht addieren."
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Modelo más usado"
++            "value": "Según lo registrado por Claude Code. Los subagentes, los resultados de MCP, las skills y las lecturas de caché se solapan, así que estos porcentajes no se suman."
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Modèle le plus utilisé"
++            "value": "D’après les enregistrements de Claude Code. Les sous-agents, résultats MCP, skills et lectures du cache se recoupent : ces parts ne s’additionnent pas."
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "המודל המוביל"
++            "value": "לפי הרישום של Claude Code. תת‑סוכנים, תוצאות MCP,‏ skills וקריאות מהמטמון חופפים, ולכן האחוזים אינם מצטברים."
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "最も使用したモデル"
++            "value": "Claude Codeの記録によります。サブエージェント、MCPの結果、スキル、キャッシュ読み取りは重複するため、割合は合算できません。"
+           }
+         },
+         "kk": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Ең көп қолданылған модель"
++            "value": "Claude Code жазбасы бойынша. Субагенттер, MCP нәтижелері, skills және кэштен оқу қабаттасады, сондықтан бұл үлестер қосылмайды."
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "가장 많이 쓴 모델"
++            "value": "Claude Code 기록 기준입니다. 하위 에이전트, MCP 결과, 스킬, 캐시 읽기는 서로 겹치므로 비율을 합산할 수 없습니다."
+           }
+         },
+         "nl": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Meest gebruikte model"
++            "value": "Zoals vastgelegd door Claude Code. Subagents, MCP-resultaten, skills en cache overlappen, dus deze aandelen tellen niet op."
+           }
+         },
+         "pt": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Modelo mais usado"
++            "value": "Conforme registado pelo Claude Code. Subagentes, resultados de MCP, skills e leituras de cache sobrepõem-se, por isso estas percentagens não se somam."
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Ведущая модель"
++            "value": "По записям Claude Code. Субагенты, результаты MCP, skills и чтение из кэша пересекаются, поэтому эти доли не складываются."
+           }
+         },
+         "tr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "En çok kullanılan model"
++            "value": "Claude Code kaydına göre. Alt ajan, MCP sonucu, skill ve önbellekten okuma örtüşür, bu yüzden bu oranlar toplanmaz."
+           }
+         },
+         "uz": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Eng köp işlatilgan model"
++            "value": "Claude Code yozuvlariga körä. Subagentlar, MCP natijalari, skills va keşdan öqiş ustma-ust tuşadi, şuning uçun bu ulushlar qöşilmaydi."
++          }
++        }
++      }
++    },
++    "Shares leave out older deleted sessions, which don’t say what their tokens were for.": {
++      "localizations": {
++        "de": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Die Anteile lassen ältere gelöschte Sitzungen aus, bei denen nicht vermerkt ist, wofür ihre Tokens waren."
++          }
++        },
++        "es": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Los porcentajes excluyen sesiones antiguas eliminadas, que no indican para qué se usaron sus tokens."
++          }
++        },
++        "fr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Les parts excluent d’anciennes sessions supprimées, qui n’indiquent pas à quoi ont servi leurs tokens."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "האחוזים אינם כוללים הפעלות ישנות שנמחקו, שבהן לא נרשם למה שימשו הטוקנים."
++          }
++        },
++        "ja": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "削除された古いセッションはトークンの用途が不明なため、割合に含まれません。"
++          }
++        },
++        "kk": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Үлестерге ескі жойылған сеанстар кірмейді: олардың токендері неге жұмсалғаны жазылмаған."
++          }
++        },
++        "ko": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "토큰 용도가 기록되지 않은 오래된 삭제 세션은 비율에서 제외됩니다."
++          }
++        },
++        "nl": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "De aandelen laten oudere verwijderde sessies weg, waarbij niet is vastgelegd waar de tokens voor waren."
++          }
++        },
++        "pt": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "As percentagens excluem sessões antigas eliminadas, que não indicam para que serviram os tokens."
++          }
++        },
++        "ru": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Доли не учитывают старые удалённые сеансы: в них не указано, на что ушли токены."
++          }
++        },
++        "tr": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Oranlara eski silinmiş oturumlar girmez, onlarda tokenların ne için kullanıldığı yazmaz."
++          }
++        },
++        "uz": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Ulushlarga eski öçirilgan seanslar kirmaydi: ularda tokenlar nimaga ketgani yozilmagan."
+           }
+         }
+       }
+@@ -20865,7 +23525,6 @@
        }
      },
      "Save": {
@@ -1348,7 +4786,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
        "localizations": {
          "de": {
            "stringUnit": {
-@@ -20920,6 +22135,24 @@
+@@ -20920,6 +23579,24 @@
              "state": "translated",
              "value": "Сохранить"
            }
@@ -1373,7 +4811,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
          }
        }
      },
-@@ -27591,6 +28824,82 @@
+@@ -27591,6 +30268,82 @@
          }
        }
      },
@@ -1456,7 +4894,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
      "Welcome to Token Lens": {
        "localizations": {
          "de": {
-@@ -28428,6 +29737,82 @@
+@@ -28428,6 +31181,82 @@
          }
        }
      },
@@ -1539,7 +4977,7 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
      "You choose which providers to enable. Connect accounts later in Settings › Providers.": {
        "localizations": {
          "de": {
-@@ -38607,6 +39992,310 @@
+@@ -38607,7 +41436,311 @@
            }
          }
        }
@@ -1850,6 +5288,9 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
      }
    },
    "version": "1.0"
+-}
++}
+\ No newline at end of file
 diff --git a/Shared/Widget/PlanningWidgetView.swift b/Shared/Widget/PlanningWidgetView.swift
 index cf7b9d4949502825fb4f0073d3e87960373382c1..fe5840c526a7c0f1e21dc081213982fcebff9246 100644
 --- a/Shared/Widget/PlanningWidgetView.swift
@@ -3290,7 +6731,7 @@ index d80805938d14f2a2ce96891ba98d1e13950b1f60..fa6f7547cccc6a80bf510c8b2ab1d604
 -    }
 -}
 diff --git a/UsageNow.xcodeproj/project.pbxproj b/UsageNow.xcodeproj/project.pbxproj
-index db21c2ea628f55c6b313dd36527d523b318be4e2..58f7903240bda0d1e03b85ce4dab53fdce722034 100644
+index e2b9f8d2c441042b7348389481229127ade4c17c..9a1343f0935c2b4d6bd9f8f4e6415fe44b964f30 100644
 --- a/UsageNow.xcodeproj/project.pbxproj
 +++ b/UsageNow.xcodeproj/project.pbxproj
 @@ -405,7 +405,7 @@
@@ -3420,16 +6861,17 @@ index 559938edb46776f887c65d8b6676e189a5e27ff0..ee7ca66eac2f275a9b9ed1de29b93ada
              financialNotifier.update(states: store.states, enabledProviders: store.enabledProviders,
                  enabled: preferences.notifiesAboutLimits,
 diff --git a/UsageNow/App/UsageNowApp.swift b/UsageNow/App/UsageNowApp.swift
-index 2e7c53d6dbed4a1bf34be681cb3ac53a834239c8..829f42c251b6d815fc5600788f1b7b627efffd46 100644
+index 2e7c53d6dbed4a1bf34be681cb3ac53a834239c8..96a0d5fa9e21976c11226fe2e778cc7bcdc1e6bf 100644
 --- a/UsageNow/App/UsageNowApp.swift
 +++ b/UsageNow/App/UsageNowApp.swift
-@@ -63,7 +63,8 @@ struct UsageNowApp: App {
+@@ -63,7 +63,9 @@ struct UsageNowApp: App {
          providerMenuBarExtra(slot: 3)
  
          Window("Overview", id: "overview") {
 -            OverviewView(store: appState.store, accountSets: appState.accountSets, privacyMode: appState.preferences.privacyMode)
 +            OverviewView(store: appState.store, accountSets: appState.accountSets, privacyMode: appState.preferences.privacyMode,
-+                         subscriptionPrices: Bindable(appState.preferences).subscriptionPrices)
++                         subscriptionPrices: Bindable(appState.preferences).subscriptionPrices,
++                         showsTokenSources: Bindable(appState.preferences).showsTokenSources)
                  .appLanguage(appState.preferences.languageAtLaunch)
                  .environment(\.usageAmountStyle, appState.preferences.usageAmountStyle)
          }
@@ -3548,10 +6990,10 @@ index 0000000000000000000000000000000000000000..b5ce6f0b113aafc911da4e4c0836e98c
 +    }
 +}
 diff --git a/UsageNow/Domain/ActivityHistory.swift b/UsageNow/Domain/ActivityHistory.swift
-index 1642129f3a3ff754b8f250d5bb5f53ca481232a9..c724cf67ad55926120f90a9a902745c1cd025f29 100644
+index 1642129f3a3ff754b8f250d5bb5f53ca481232a9..86044ab31f52c114a40f834cde310120071b097e 100644
 --- a/UsageNow/Domain/ActivityHistory.swift
 +++ b/UsageNow/Domain/ActivityHistory.swift
-@@ -87,8 +87,11 @@ struct ActivityHistory: Sendable, Equatable {
+@@ -87,8 +87,15 @@ struct ActivityHistory: Sendable, Equatable {
          var estimatedCost: Decimal?
          var isCostComplete = true
          var credits: Decimal?
@@ -3561,33 +7003,45 @@ index 1642129f3a3ff754b8f250d5bb5f53ca481232a9..c724cf67ad55926120f90a9a902745c1
 +        /// Tokens per session folder. Shown in Overview and nowhere else:
 +        /// never exported, reported, or handed to the widget.
 +        var folders: [FolderActivity] = []
++        /// Tokens per session and by what they were for, from tools that
++        /// record it. Overview only, like `folders`.
++        var sessions: [SessionActivity] = []
++        var origins: TokenOrigins?
  
          var id: Date { start }
      }
-@@ -136,6 +139,7 @@ extension ActivityHistory {
+@@ -136,6 +143,9 @@ extension ActivityHistory {
          var reader = ActivityRecordReader(prices: prices)
          var finder = DayFinder(period: period)
          var byDay: [Date: ActivityTally] = [:]
 +        var folders: [Date: [String?: FolderActivity]] = [:]
++        var sessions: [Date: [String: SessionActivity]] = [:]
++        var origins: [Date: TokenOrigins] = [:]
          var all = ActivityTally()
          for record in records where record.timestamp >= period.start {
              let day = finder.dayStart(for: record.timestamp)
-@@ -143,6 +147,8 @@ extension ActivityHistory {
+@@ -143,6 +153,12 @@ extension ActivityHistory {
              let reading = reader.read(record)
              byDay[day, default: ActivityTally()].add(reading)
              all.add(reading)
 +            folders[day, default: [:]][record.folder, default: FolderActivity(folder: record.folder)]
 +                .add(tokens: max(0, record.tokens), cost: reading.cost)
++            if let session = record.session {
++                sessions[day, default: [:]][session, default: SessionActivity(id: session, at: record.timestamp)].add(reading)
++            }
++            if let origin = record.origin { origins[day, default: TokenOrigins()].add(record, origin: origin) }
          }
          let days = period.chartDays(byDay.keys).map { start in
              let summary = byDay[start]?.summary ?? ActivitySummary()
-@@ -153,7 +159,8 @@ extension ActivityHistory {
+@@ -153,7 +169,10 @@ extension ActivityHistory {
                  isRequestCountKnown: summary.isRequestCountKnown,
                  estimatedCost: summary.estimatedCost,
                  isCostComplete: summary.isCostComplete,
 -                models: summary.models
 +                models: summary.models,
-+                folders: (folders[start] ?? [:]).values.sorted { ($0.folder ?? "") < ($1.folder ?? "") }
++                folders: (folders[start] ?? [:]).values.sorted { ($0.folder ?? "") < ($1.folder ?? "") },
++                sessions: (sessions[start] ?? [:]).values.sorted { $0.id < $1.id },
++                origins: origins[start]
              )
          }
          let total = all.summary
@@ -3881,10 +7335,10 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..2703c2e3a471527a1ee1005f0d049058
          history.isCostComplete = coverage.unpriced == 0
 diff --git a/UsageNow/Domain/ProjectBreakdown.swift b/UsageNow/Domain/ProjectBreakdown.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..a1eecd3ce04449df843a34b6cca8e85a2bf0164d
+index 0000000000000000000000000000000000000000..373a169c77c6555afe0e1ee3e9921b8906ab9648
 --- /dev/null
 +++ b/UsageNow/Domain/ProjectBreakdown.swift
-@@ -0,0 +1,175 @@
+@@ -0,0 +1,181 @@
 +import Foundation
 +
 +/// What was used in one folder, as the tool recorded the folder.
@@ -4003,6 +7457,8 @@ index 0000000000000000000000000000000000000000..a1eecd3ce04449df843a34b6cca8e85a
 +
 +    /// Largest first, with what belongs to no project last.
 +    private(set) var projects: [Project] = []
++    /// The project of each folder, as the tools recorded the folder.
++    private(set) var names: [String: String] = [:]
 +
 +    var hasProjects: Bool { projects.contains { $0.name != nil } }
 +
@@ -4036,25 +7492,29 @@ index 0000000000000000000000000000000000000000..a1eecd3ce04449df843a34b6cca8e85a
 +    init(sources: [Source], home: String = NSHomeDirectory()) {
 +        let activity = sources.flatMap { source in
 +            source.folders.filter { $0.tokens > 0 }.map { item in
-+                (provider: source.provider, root: item.folder.flatMap { ProjectFolder.root(of: $0, home: home) }, value: item)
++                (provider: source.provider, recorded: item.folder, root: item.folder.flatMap { ProjectFolder.root(of: $0, home: home) }, value: item)
 +            }
 +        }
 +        let roots = Set(activity.compactMap(\.root))
 +        var byKey: [String?: (project: Project, folders: [String: Int64])] = [:]
-+        for (provider, root, value) in activity {
++        var keys: [String: String] = [:]
++        for (provider, recorded, root, value) in activity {
 +            let folder = root.map { ProjectFolder.outermost($0, among: roots, home: home) }
 +            let key = folder.map { ProjectFolder.key(for: ProjectFolder.name(of: $0)) }
 +            byKey[key, default: (Project(), [:])].project.add(value, provider: provider)
 +            if let folder { byKey[key]?.folders[folder, default: 0] += value.tokens }
++            if let recorded, let key { keys[recorded] = key }
 +        }
-+        projects = byKey.values.map { project, folders in
++        let named = byKey.mapValues { project, folders in
 +            var project = project
 +            // The most used folder gives the name.
 +            project.folders = folders.sorted { $0.value == $1.value ? $0.key < $1.key : $0.value > $1.value }.map(\.key)
 +            project.name = project.folders.first.map(ProjectFolder.name)
 +            project.parts.sort { $0.tokens == $1.tokens ? $0.provider < $1.provider : $0.tokens > $1.tokens }
 +            return project
-+        }.sorted {
++        }
++        names = keys.compactMapValues { named[$0]?.name }
++        projects = named.values.sorted {
 +            if ($0.name == nil) != ($1.name == nil) { return $1.name == nil }
 +            return $0.tokens == $1.tokens ? ($0.name ?? "") < ($1.name ?? "") : $0.tokens > $1.tokens
 +        }
@@ -4117,6 +7577,133 @@ index 0000000000000000000000000000000000000000..79e37587dbca238cd5dbce0ff911ecb4
 +    private static func multiple(_ value: Decimal, _ price: Decimal?) -> Double? {
 +        guard let price, price > 0 else { return nil }
 +        return NSDecimalNumber(decimal: value / price).doubleValue
++    }
++}
+diff --git a/UsageNow/Domain/TokenSources.swift b/UsageNow/Domain/TokenSources.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..29dbf2bfe5950d008afb3b7b18b442413f584100
+--- /dev/null
++++ b/UsageNow/Domain/TokenSources.swift
+@@ -0,0 +1,121 @@
++import Foundation
++
++/// What one session used on one day.
++struct SessionActivity: Sendable, Equatable {
++    var id: String
++    /// Its folder, tokens and cost.
++    var usage = FolderActivity()
++    /// The first and last response.
++    var start: Date
++    var end: Date
++
++    init(id: String, at date: Date) {
++        self.id = id
++        start = date
++        end = date
++    }
++
++    mutating func add(_ reading: ActivityRecordReader.Reading) {
++        usage.folder = usage.folder ?? reading.record.folder
++        usage.add(tokens: max(0, reading.record.tokens), cost: reading.cost)
++        start = min(start, reading.record.timestamp)
++        end = max(end, reading.record.timestamp)
++    }
++
++    mutating func add(_ other: SessionActivity) {
++        usage.folder = usage.folder ?? other.usage.folder
++        usage.add(other.usage)
++        start = min(start, other.start)
++        end = max(end, other.end)
++    }
++}
++
++/// Tokens by what the tool recorded them as being for. The parts overlap: a
++/// subagent can use a skill that reads an MCP server's result.
++struct TokenOrigins: Sendable, Equatable {
++    /// Tokens of every response that says what it was for.
++    var tokens: Int64 = 0
++    var subagents: Int64 = 0
++    var skills: Int64 = 0
++    var mcp: Int64 = 0
++    var cacheReads: Int64 = 0
++    /// These don't overlap. Responses without a recorded effort are missing.
++    var efforts: [ActivityOrigin.Effort: Int64] = [:]
++
++    mutating func add(_ record: ActivityRecord, origin: ActivityOrigin) {
++        let count = max(0, record.tokens)
++        tokens += count
++        if origin.isSubagent { subagents += count }
++        if origin.usesSkill { skills += count }
++        if origin.usesMCP { mcp += count }
++        cacheReads += max(0, record.breakdown?.cacheRead ?? 0)
++        if let effort = origin.effort { efforts[effort, default: 0] += count }
++    }
++
++    mutating func add(_ other: TokenOrigins) {
++        tokens += other.tokens
++        subagents += other.subagents
++        skills += other.skills
++        mcp += other.mcp
++        cacheReads += other.cacheReads
++        efforts.merge(other.efforts, uniquingKeysWith: +)
++    }
++
++    func share(_ part: Int64) -> Double { tokens > 0 ? Double(part) / Double(tokens) : 0 }
++}
++
++/// Which Claude Code sessions used a period's tokens, and what for.
++struct TokenSources: Equatable {
++    struct Session: Equatable, Identifiable {
++        var id: String
++        /// `nil` for a general or temporary folder, or an unknown one.
++        var project: String?
++        /// False for deleted sessions: their folder went with them.
++        var isFolderKnown: Bool
++        var start: Date
++        var end: Date
++        var tokens: Int64
++        var cost: Decimal?
++        var isCostComplete: Bool
++    }
++
++    static let limit = 5
++
++    /// The sessions with the most tokens, largest first.
++    private(set) var sessions: [Session] = []
++    private(set) var sessionCount = 0
++    /// Everything Claude Code used in the period.
++    private(set) var tokens: Int64 = 0
++    /// What all sessions add up to, not only those listed. Less than `tokens`
++    /// when a deleted subagent's session isn't known.
++    private(set) var sessionTokens: Int64 = 0
++    private(set) var origins = TokenOrigins()
++
++    /// - Parameter projects: Names the projects as the Projects card does.
++    init(states: [ProviderState], projects: ProjectBreakdown, period: OverviewPeriod, now: Date,
++         calendar: Calendar = .autoupdatingCurrent) {
++        var all: [Session] = []
++        for state in states where state.provider == .claudeCode && !state.isMasked {
++            guard let snapshot = state.snapshot, snapshot.status == .available else { continue }
++            let days = OverviewReading(snapshot: snapshot, period: period, now: now, calendar: calendar).days
++            var byID: [String: SessionActivity] = [:]
++            for day in days {
++                tokens += day.tokens
++                if let value = day.origins { origins.add(value) }
++                for session in day.sessions {
++                    if byID[session.id]?.add(session) == nil { byID[session.id] = session }
++                }
++            }
++            all += byID.values.map { session in
++                Session(id: "\(state.id)/\(session.id)", project: session.usage.folder.flatMap { projects.names[$0] },
++                        isFolderKnown: session.usage.folder != nil, start: session.start, end: session.end,
++                        tokens: session.usage.tokens, cost: session.usage.estimatedCost,
++                        isCostComplete: session.usage.isCostComplete)
++            }
++        }
++        sessionCount = all.count
++        sessionTokens = all.reduce(0) { $0 + $1.tokens }
++        sessions = Array(all.filter { $0.tokens > 0 }
++            .sorted { $0.tokens == $1.tokens ? $0.id < $1.id : $0.tokens > $1.tokens }.prefix(Self.limit))
 +    }
 +}
 diff --git a/UsageNow/Domain/WeeklySummary.swift b/UsageNow/Domain/WeeklySummary.swift
@@ -4419,20 +8006,22 @@ index ce04f81ebbed4318d7c61a7540654a8b58662213..01e1a2ec936bae97224bc3b3e35f8002
                      }
                      .help(Text("\(date) · \(detail)", comment: "Date and amount in the activity calendar"))
 diff --git a/UsageNow/Features/Overview/OverviewView.swift b/UsageNow/Features/Overview/OverviewView.swift
-index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e79cec1059 100644
+index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..4d46d8819196de0be12284b747d5d867e7b49111 100644
 --- a/UsageNow/Features/Overview/OverviewView.swift
 +++ b/UsageNow/Features/Overview/OverviewView.swift
-@@ -5,7 +5,8 @@ struct OverviewView: View {
+@@ -5,7 +5,10 @@ struct OverviewView: View {
      let store: UsageStore
      let accountSets: AccountSets
      var privacyMode = false
 -    @Environment(\.locale) private var locale
 +    /// `nil` leaves out the subscription card.
 +    var subscriptionPrices: Binding<[String: Decimal]>?
++    /// `nil` leaves out the card about where tokens went.
++    var showsTokenSources: Binding<Bool>?
      @State private var comparing = false
      @AppStorage("lens.overview.period") private var period: OverviewPeriod = .week
      @State private var manualSource: SourceKey?
-@@ -42,7 +43,10 @@ struct OverviewView: View {
+@@ -42,7 +45,10 @@ struct OverviewView: View {
          manualSource = source
      }
  
@@ -4444,7 +8033,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e7
          var displayed = accountSets.displaying(store.states, enabled: store.enabledProviders)
          // A personalized widget can show an account outside the current set.
          // This temporary selection must not switch the user's menu or widgets.
-@@ -51,7 +55,7 @@ struct OverviewView: View {
+@@ -51,7 +57,7 @@ struct OverviewView: View {
          }
          return displayed
              .filter { $0.snapshot?.status != .notInstalled }
@@ -4453,7 +8042,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e7
      }
  
      /// Swaps in the full history before Privacy Mode masks its costs.
-@@ -67,41 +71,51 @@ struct OverviewView: View {
+@@ -67,41 +73,57 @@ struct OverviewView: View {
          filteredStates.filter { (selectedSource == nil && linkedID == nil) || $0.id == selectedSource }
      }
  
@@ -4486,7 +8075,6 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e7
 -                        Text(verbatim: (inferred ? "≈ " : (complete ? "" : "≥ ")) + UsageFormatter.money(costs.reduce(0, +), locale: locale))
 -                            .font(.title2.weight(.semibold))
 -                    }
--                }
 +        } else {
 +            let total = ActivityTotal(states: shown, period: period, now: now)
 +            // One source's own card already says the same.
@@ -4497,9 +8085,18 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e7
 +            if projects.hasProjects {
 +                card(ProjectsView(breakdown: projects))
 +            }
-+        }
-+    }
-+
++            if let showsTokenSources, showsTokenSources.wrappedValue {
++                let sources = TokenSources(states: shown, projects: projects, period: period, now: now)
++                if !sources.sessions.isEmpty {
++                    card(TokenSourcesView(sources: sources, isShown: showsTokenSources))
+                 }
+             }
+-            .monospacedDigit()
+-            .padding(16)
+-            .background(Color.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
+         }
+     }
+ 
 +    /// Last week and the subscriptions, side by side where there's room.
 +    @ViewBuilder private func highlights(at now: Date) -> some View {
 +        let shown = Set(visibleStates.map(\.id))
@@ -4516,13 +8113,10 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e7
 +            ViewThatFits(in: .horizontal) {
 +                HStack(alignment: .top, spacing: 18) { cards.frame(minWidth: 285, idealWidth: 285) }.fixedSize(horizontal: false, vertical: true)
 +                VStack(spacing: 18) { cards }
-             }
--            .monospacedDigit()
--            .padding(16)
--            .background(Color.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
-         }
-     }
- 
++            }
++        }
++    }
++
 +    private func card(_ content: some View) -> some View {
 +        content
 +            .background(.background, in: RoundedRectangle(cornerRadius: 14))
@@ -4532,7 +8126,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e7
      var body: some View {
          NavigationSplitView {
              List {
-@@ -167,7 +181,7 @@ struct OverviewView: View {
+@@ -167,7 +189,7 @@ struct OverviewView: View {
                  ToolbarItem {
                      Picker("Period", selection: $period) {
                          ForEach(OverviewPeriod.allCases) { Text($0.title).tag($0) }
@@ -4541,7 +8135,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e7
                  }
              }
              ToolbarItem {
-@@ -227,7 +241,8 @@ struct OverviewView: View {
+@@ -227,7 +249,8 @@ struct OverviewView: View {
                  Text("Local activity recorded on this Mac. History may be incomplete.")
                      .foregroundStyle(.secondary)
              }
@@ -4551,7 +8145,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e7
              if linkedID != nil && linkedState == nil {
                  ContentUnavailableView("Selected account unavailable", systemImage: "person.crop.circle.badge.questionmark")
              } else if states.isEmpty {
-@@ -327,8 +342,7 @@ private struct OverviewAccountCard: View {
+@@ -327,8 +350,7 @@ private struct OverviewAccountCard: View {
          if period == .allTime, let history = snapshot.activity.history, let coverage = history.coverage {
              CodexCostDetails(history: history, coverage: coverage)
          } else if period == .allTime, let first = reading.days.first, let last = reading.days.last {
@@ -4561,7 +8155,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e7
                  .font(.subheadline).foregroundStyle(.secondary)
          }
          if let costs = snapshot.reportedCosts {
-@@ -345,12 +359,19 @@ private struct OverviewAccountCard: View {
+@@ -345,12 +367,19 @@ private struct OverviewAccountCard: View {
              if let metric = reading.metric, !reading.days.isEmpty {
                  Chart(reading.days) { day in
                      BarMark(x: .value("Day", day.start, unit: .day), y: .value(metricName(metric), value(day, metric: metric)))
@@ -4585,7 +8179,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e7
                  .chartXAxis { AxisMarks(values: .automatic(desiredCount: 5)) }
                  .frame(height: 110)
              }
-@@ -361,7 +382,7 @@ private struct OverviewAccountCard: View {
+@@ -361,7 +390,7 @@ private struct OverviewAccountCard: View {
          }
          if period != .allTime, let history = snapshot.activity.history, history.hasActivity {
              OverviewInsightsView(insights: OverviewInsights(history: history, reading: reading, period: period, now: now),
@@ -4594,7 +8188,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e7
          }
          if !reading.models.isEmpty {
              VStack(alignment: .leading, spacing: 8) {
-@@ -419,7 +440,7 @@ private struct OverviewAccountCard: View {
+@@ -419,7 +448,7 @@ private struct OverviewAccountCard: View {
          if let credits = reading.credits { metric("Credits", UsageFormatter.credits(credits, locale: locale)) }
          if let cost = reading.estimatedCost {
              let inferred = period == .allTime && (snapshot.activity.history?.coverage?.inferredTokens ?? 0) > 0
@@ -4603,7 +8197,7 @@ index c14f9e69c8e8d620db24b1469ceb31cd3917d53a..6d4522608036c305f300ad9517dd24e7
          }
      }
  
-@@ -430,6 +451,15 @@ private struct OverviewAccountCard: View {
+@@ -430,6 +459,15 @@ private struct OverviewAccountCard: View {
          }
      }
  
@@ -4821,6 +8415,158 @@ index 0000000000000000000000000000000000000000..a41d8fa1c6d38e228506b4baf75f4af1
 +        save(SubscriptionValue.valid(price))
 +    }
 +}
+diff --git a/UsageNow/Features/Overview/TokenSourcesView.swift b/UsageNow/Features/Overview/TokenSourcesView.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..92c4a119b74abf1f5b780b83f245acfab845f958
+--- /dev/null
++++ b/UsageNow/Features/Overview/TokenSourcesView.swift
+@@ -0,0 +1,146 @@
++import SwiftUI
++
++/// The Claude Code sessions that used the most tokens, and what for.
++struct TokenSourcesView: View {
++    let sources: TokenSources
++    @Binding var isShown: Bool
++    @Environment(\.locale) private var locale
++    @Environment(\.calendar) private var calendar
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 14) {
++            header
++            Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 9) {
++                ForEach(sources.sessions) { row($0) }
++            }
++            if sources.origins.tokens > 0 {
++                Divider()
++                ViewThatFits(in: .horizontal) {
++                    HStack(alignment: .top, spacing: 36) { origins(minWidth: 300) }
++                    VStack(alignment: .leading, spacing: 14) { origins(minWidth: 0) }
++                }
++                Text("As recorded by Claude Code. Subagents, MCP results, skills and cache reads overlap, so these shares don’t add up.")
++                    .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
++                if sources.origins.tokens < sources.tokens {
++                    Text("Shares leave out older deleted sessions, which don’t say what their tokens were for.")
++                        .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
++                }
++            }
++        }
++        .frame(maxWidth: .infinity, alignment: .leading)
++        .padding(20)
++    }
++
++    private var header: some View {
++        HStack(alignment: .firstTextBaseline) {
++            VStack(alignment: .leading, spacing: 2) {
++                Text("Where tokens went").font(.headline)
++                Text("Claude Code · largest of \(UsageFormatter.count(Int64(sources.sessionCount), locale: locale)) sessions",
++                     comment: "The argument is a number of sessions")
++                    .font(.caption).foregroundStyle(.secondary)
++            }
++            Spacer()
++            Button { isShown = false } label: {
++                Label("Hide this card", systemImage: "xmark").labelStyle(.iconOnly)
++            }
++            .buttonStyle(.plain).foregroundStyle(.secondary)
++            .help(Text("Hide this card. Settings › General brings it back."))
++        }
++    }
++
++    private func row(_ session: TokenSources.Session) -> some View {
++        GridRow {
++            name(of: session)
++                .lineLimit(1).truncationMode(.middle)
++                .frame(minWidth: 120, maxWidth: .infinity, alignment: .leading)
++            Text(verbatim: time(of: session)).foregroundStyle(.secondary).lineLimit(1)
++            Text(verbatim: UsageFormatter.tokens(session.tokens, locale: locale))
++                .monospacedDigit().gridColumnAlignment(.trailing)
++            Text(verbatim: cost(of: session))
++                .monospacedDigit().foregroundStyle(.secondary).gridColumnAlignment(.trailing)
++        }
++        .font(.callout)
++        .accessibilityElement(children: .combine)
++    }
++
++    @ViewBuilder private func name(of session: TokenSources.Session) -> some View {
++        if let project = session.project {
++            Text(verbatim: project)
++        } else if session.isFolderKnown {
++            Text("Outside projects").foregroundStyle(.secondary)
++        } else {
++            Text("Project unknown").foregroundStyle(.secondary)
++                .help(Text("This session is no longer on this Mac, so its project isn’t known."))
++        }
++    }
++
++    /// When it started, and the day it ended if that is another one.
++    private func time(of session: TokenSources.Session) -> String {
++        var style = Date.FormatStyle(locale: locale).day().month(.abbreviated).hour().minute()
++        if !calendar.isDate(session.start, equalTo: .now, toGranularity: .year) { style = style.year() }
++        let start = session.start.formatted(style)
++        guard !calendar.isDate(session.start, inSameDayAs: session.end) else { return start }
++        return start + " – " + session.end.formatted(Date.FormatStyle(locale: locale).day().month(.abbreviated))
++    }
++
++    private func cost(of session: TokenSources.Session) -> String {
++        guard let cost = session.cost else { return "—" }
++        return (session.isCostComplete ? "≈ " : "≥ ") + UsageFormatter.money(cost, locale: locale)
++    }
++
++    @ViewBuilder private func origins(minWidth: CGFloat) -> some View {
++        let origins = sources.origins
++        Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 7) {
++            share("Subagents", origins.subagents)
++                .help(Text("Responses written by subagents."))
++            share("MCP results", origins.mcp)
++                .help(Text("Responses that worked on the result of an MCP tool."))
++            share("Skills", origins.skills)
++                .help(Text("Responses written while a skill was active."))
++            share("Cache reads", origins.cacheReads)
++                .help(Text("Tokens read again from the prompt cache, at a lower price."))
++        }
++        .frame(minWidth: minWidth, maxWidth: .infinity)
++        let efforts = ActivityOrigin.Effort.allCases.reversed().filter { origins.efforts[$0, default: 0] > 0 }
++        if !efforts.isEmpty {
++            Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 7) {
++                ForEach(efforts, id: \.self) { effort in
++                    share("Effort: \(effort.name)", origins.efforts[effort, default: 0])
++                }
++            }
++            .frame(minWidth: minWidth, maxWidth: .infinity)
++        }
++    }
++
++    private func share(_ title: LocalizedStringKey, _ tokens: Int64) -> some View {
++        let share = sources.origins.share(tokens)
++        return GridRow {
++            Text(title).fixedSize()
++            GeometryReader { geometry in
++                Capsule().fill(.quaternary)
++                Capsule().fill(ProviderID.claudeCode.chartColor)
++                    .frame(width: min(1, share) * geometry.size.width)
++            }
++            .frame(minWidth: 60).frame(height: 6)
++            .accessibilityHidden(true)
++            Text(verbatim: share.formatted(.percent.precision(.fractionLength(share < 0.1 ? 1 : 0)).locale(locale)))
++                .monospacedDigit().foregroundStyle(.secondary).gridColumnAlignment(.trailing)
++        }
++        .font(.callout)
++        .accessibilityElement(children: .combine)
++    }
++}
++
++private extension ActivityOrigin.Effort {
++    /// As Claude Code writes it.
++    var name: String {
++        switch self {
++        case .low: "low"
++        case .medium: "medium"
++        case .high: "high"
++        case .xhigh: "xhigh"
++        case .max: "max"
++        case .other: "?"
++        }
++    }
++}
 diff --git a/UsageNow/Features/Overview/WeeklySummaryView.swift b/UsageNow/Features/Overview/WeeklySummaryView.swift
 new file mode 100644
 index 0000000000000000000000000000000000000000..80df89686c399bc66cfa0482fc4ceb53e2e8d5aa
@@ -4875,10 +8621,21 @@ index 0000000000000000000000000000000000000000..80df89686c399bc66cfa0482fc4ceb53
 +    }
 +}
 diff --git a/UsageNow/Features/Settings/SettingsView.swift b/UsageNow/Features/Settings/SettingsView.swift
-index 1494a7eade2fc2fc1b77f0fa5723c77438bcdc50..e89cc5e62cb50e9510bdb4608aaebbaf366f0731 100644
+index 1494a7eade2fc2fc1b77f0fa5723c77438bcdc50..bf515bcea04968312f4987ae04bf0973a235ac27 100644
 --- a/UsageNow/Features/Settings/SettingsView.swift
 +++ b/UsageNow/Features/Settings/SettingsView.swift
-@@ -437,7 +437,11 @@ struct NotificationsSettingsView: View {
+@@ -258,6 +258,10 @@ struct GeneralSettingsView: View {
+                     Text("Show the last 30 days")
+                     Text("A chart of daily activity under each provider in the menu bar window. Turn it off to keep the window short.")
+                 }
++                Toggle(isOn: $preferences.showsTokenSources) {
++                    Text("Show where tokens went")
++                    Text("A card in Overview with the Claude Code sessions that used the most tokens.")
++                }
+             }
+ 
+             Section {
+@@ -437,7 +441,11 @@ struct NotificationsSettingsView: View {
                      Text("Notify me about limits")
                      Text("Choose when each provider warns you about remaining limits.")
                  }
@@ -4891,7 +8648,7 @@ index 1494a7eade2fc2fc1b77f0fa5723c77438bcdc50..e89cc5e62cb50e9510bdb4608aaebbaf
                      LabeledContent {
                          Button("Open Notification Settings…") { notifier.openSystemSettings() }
                      } label: {
-@@ -490,7 +494,7 @@ struct NotificationsSettingsView: View {
+@@ -490,7 +498,7 @@ struct NotificationsSettingsView: View {
              }
          }
          .formStyle(.grouped)
@@ -4901,10 +8658,17 @@ index 1494a7eade2fc2fc1b77f0fa5723c77438bcdc50..e89cc5e62cb50e9510bdb4608aaebbaf
      }
  
 diff --git a/UsageNow/Preferences/AppPreferences.swift b/UsageNow/Preferences/AppPreferences.swift
-index f9a1fe6f2affdca1f9053204d79848b43ea45e4e..6179c1b98e953429d79818d2e62fdb52790b1c5a 100644
+index f9a1fe6f2affdca1f9053204d79848b43ea45e4e..8bbefed89b192137a94838dc0f027b4c09f203e3 100644
 --- a/UsageNow/Preferences/AppPreferences.swift
 +++ b/UsageNow/Preferences/AppPreferences.swift
-@@ -24,6 +24,8 @@ final class AppPreferences {
+@@ -18,12 +18,15 @@ final class AppPreferences {
+         static let privacyMode = "privacyMode"
+         static let compactMode = "compactMode"
+         static let showsActivityHistory = "showsActivityHistory"
++        static let showsTokenSources = "showsTokenSources"
+         static let showsServiceStatus = "showsServiceStatus"
+         static let fetchClaudeUsageLimits = "experimental.fetchClaudeUsageLimits"
+         static let claudeLimitsAccounts = "experimental.claudeLimitsAccounts"
          static let notifiesAboutLimits = "notifiesAboutLimits"
          static let notificationPolicy = "notificationPolicy.v1"
          static let financialPolicy = "financialPolicy.v1"
@@ -4913,7 +8677,7 @@ index f9a1fe6f2affdca1f9053204d79848b43ea45e4e..6179c1b98e953429d79818d2e62fdb52
          static let popoverShortcut = "popoverShortcut"
          /// macOS's own per-app language list, the one System Settings writes.
          static let appleLanguages = "AppleLanguages"
-@@ -127,6 +129,17 @@ final class AppPreferences {
+@@ -127,6 +130,22 @@ final class AppPreferences {
          didSet { defaults.set(try? JSONEncoder().encode(financialPolicy), forKey: Key.financialPolicy) }
      }
  
@@ -4921,6 +8685,11 @@ index f9a1fe6f2affdca1f9053204d79848b43ea45e4e..6179c1b98e953429d79818d2e62fdb52
 +    /// `SourceKey.description`. Entered by them and kept on this Mac.
 +    var subscriptionPrices: [String: Decimal] {
 +        didSet { defaults.set(try? JSONEncoder().encode(subscriptionPrices), forKey: Key.subscriptionPrices) }
++    }
++
++    /// The card in Overview about which sessions used the most tokens.
++    var showsTokenSources: Bool {
++        didSet { defaults.set(showsTokenSources, forKey: Key.showsTokenSources) }
 +    }
 +
 +    /// A notification each week about the week before. Off by default.
@@ -4931,7 +8700,15 @@ index f9a1fe6f2affdca1f9053204d79848b43ea45e4e..6179c1b98e953429d79818d2e62fdb52
      /// Opens the menu bar window from any app. None until the person records one.
      var popoverShortcut: GlobalShortcut? {
          didSet { defaults.set(popoverShortcut.flatMap { try? JSONEncoder().encode($0) }, forKey: Key.popoverShortcut) }
-@@ -155,6 +168,9 @@ final class AppPreferences {
+@@ -147,6 +166,7 @@ final class AppPreferences {
+         privacyMode = defaults.bool(forKey: Key.privacyMode)
+         compactMode = defaults.bool(forKey: Key.compactMode)
+         showsActivityHistory = defaults.object(forKey: Key.showsActivityHistory) as? Bool ?? true
++        showsTokenSources = defaults.object(forKey: Key.showsTokenSources) as? Bool ?? true
+         showsServiceStatus = defaults.bool(forKey: Key.showsServiceStatus)
+         fetchClaudeUsageLimits = defaults.bool(forKey: Key.fetchClaudeUsageLimits)
+         claudeLimitsAccounts = Set(defaults.stringArray(forKey: Key.claudeLimitsAccounts) ?? [])
+@@ -155,6 +175,9 @@ final class AppPreferences {
              .flatMap { try? JSONDecoder().decode(NotificationPolicy.self, from: $0) } ?? NotificationPolicy()
          financialPolicy = defaults.data(forKey: Key.financialPolicy)
              .flatMap { try? JSONDecoder().decode(FinancialPolicy.self, from: $0) } ?? FinancialPolicy()
@@ -5127,19 +8904,22 @@ index 737ffe02d4bedddc2e53aa101b4f490968c788d1..5ce40ac728a60d4dfe0be3fc6c86181c
      }
  
 diff --git a/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift b/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
-index c38598d0e5b52cf1689015c20b89147bd309ec76..780f13e3a0c80c217b343b6684ad6a5b1e4adfd7 100644
+index c38598d0e5b52cf1689015c20b89147bd309ec76..bc4eef43f7cae74850db769aa6fae9e631803296 100644
 --- a/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
 +++ b/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
-@@ -4,7 +4,7 @@ import Foundation
+@@ -3,8 +3,9 @@ import Foundation
+ /// Reads local activity from Claude Code session transcripts
  /// (`~/.claude/projects/**/*.jsonl`).
  ///
- /// Only timestamps, request and message identifiers, model identifiers,
+-/// Only timestamps, request and message identifiers, model identifiers,
 -/// and token counts are decoded. Prompts, assistant text, tool inputs, and
-+/// token counts, and the session's folder are decoded. Prompts, assistant text, tool inputs, and
++/// Only timestamps, session, request and message identifiers, model
++/// identifiers, token counts, effort, the session's folder and whether a
++/// subagent, skill or MCP server was involved are decoded. Prompts, assistant text, tool inputs, and
  /// file contents are never decoded or kept.
  ///
  /// Claude Code writes one line per content block of a response, repeating
-@@ -23,24 +23,37 @@ struct ClaudeSessionReader: Sendable {
+@@ -23,24 +24,37 @@ struct ClaudeSessionReader: Sendable {
  
      private let cache = IncrementalFileCache<ClaudeSessionFileState>()
      private let memo = ReadingMemo<Result>()
@@ -5180,20 +8960,38 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..780f13e3a0c80c217b343b6684ad6a5b
                  )
                  batches.append(state.records)
                  for hit in state.limitHits.values where hit.observedAt >= (hits[hit.window.id]?.observedAt ?? .distantPast) {
-@@ -51,8 +64,11 @@ struct ClaudeSessionReader: Sendable {
+@@ -51,8 +65,11 @@ struct ClaudeSessionReader: Sendable {
                  Log.provider.debug("Skipped an unreadable Claude Code session file")
              }
          }
 +        // The last 30 days show what is on this Mac. All Time also counts
 +        // sessions Claude Code has deleted since.
-+        if period.isAllTime, let index { batches += index.deletedSessions().map(\.records) }
++        if period.isAllTime, let index { batches += index.deletedSessions().map(Self.named) }
          // Joined rather than copied into one array of a month of records.
 -        let records = CanonicalRecords(batches.joined())
 +        let records = CanonicalRecords(batches.joined(), since: since)
          let result = Result(
              activity: ActivitySummary(records: records, since: period.today),
              history: ActivityHistory(records: records, period: period),
-@@ -67,6 +83,68 @@ struct ClaudeSessionReader: Sendable {
+@@ -64,9 +81,111 @@ struct ClaudeSessionReader: Sendable {
+     }
+ }
+ 
++extension ClaudeSessionReader {
++    /// Readings written before version 2 don't say which session they are
++    /// of. A session's file is named after it; a subagent's isn't, so those
++    /// responses count toward totals only.
++    static func named(_ deleted: (name: String?, records: [ActivityRecord])) -> [ActivityRecord] {
++        guard let name = deleted.name, !name.hasPrefix("agent-") else { return deleted.records }
++        let session = ClaudeSessionParser.session(fileKey: name)
++        return deleted.records.map { record in
++            var record = record
++            record.session = record.session ?? session
++            return record
++        }
++    }
++}
++
  struct ClaudeSessionFileState: Sendable {
      var records: [ActivityRecord] = []
      var limitHits: [String: ClaudeLimitHit] = [:]
@@ -5235,7 +9033,8 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..780f13e3a0c80c217b343b6684ad6a5b
 +extension ClaudeSessionFileState {
 +    static let codec = SessionIndexCodec<ClaudeSessionFileState>(
 +        name: "claude",
-+        version: 1,
++        // 2 added the session and origin of each record.
++        version: 2,
 +        folder: { $0.folder },
 +        records: { $0.records },
 +        encode: { state, writer in
@@ -5246,6 +9045,16 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..780f13e3a0c80c217b343b6684ad6a5b
 +                writer.write(String(decoding: try JSONEncoder().encode(hit.window), as: UTF8.self))
 +                writer.write(hit.observedAt)
 +            }
++            // Records of one session follow each other.
++            var rest = state.records[...]
++            while let session = rest.first?.session {
++                let count = rest.prefix { $0.session == session }.count
++                writer.write(session)
++                writer.write(UInt64(count))
++                rest = rest.dropFirst(count)
++            }
++            guard rest.isEmpty else { throw SessionIndexWriter.Unsupported() }
++            for record in state.records { writer.write(record.origin.map { UInt64($0.rawValue) + 1 } ?? 0) }
 +        },
 +        decode: { reader, folder in
 +            var state = ClaudeSessionFileState()
@@ -5256,13 +9065,27 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..780f13e3a0c80c217b343b6684ad6a5b
 +                let window = try JSONDecoder().decode(UsageWindow.self, from: Data(try reader.readString().utf8))
 +                state.limitHits[window.id] = ClaudeLimitHit(window: window, observedAt: try reader.readDate())
 +            }
++            guard reader.version >= 2 else { return state }
++            var position = 0
++            while position < state.records.count {
++                let session = try reader.readString(), count = try reader.readCount()
++                guard count > 0, count <= state.records.count - position else { throw SessionIndexReader.Failure() }
++                for index in position..<(position + count) { state.records[index].session = session }
++                position += count
++            }
++            for index in state.records.indices {
++                let value = try reader.readNumber()
++                guard value > 0 else { continue }
++                guard let origin = UInt8(exactly: value - 1).flatMap(ActivityOrigin.init(rawValue:)) else { throw SessionIndexReader.Failure() }
++                state.records[index].origin = origin
++            }
 +            return state
 +        }
 +    )
  }
  
  /// A limit Claude Code reported reaching, from the notice it records when it
-@@ -87,7 +165,8 @@ enum ClaudeSessionParser {
+@@ -87,7 +206,8 @@ enum ClaudeSessionParser {
  
      private static let quotaLimitsMarker = Data(#""quotaLimits""#.utf8)
  
@@ -5272,7 +9095,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..780f13e3a0c80c217b343b6684ad6a5b
          if line.contains(quotaLimitsMarker) {
              foldLimitHit(line, into: &state)
          }
-@@ -106,12 +185,14 @@ enum ClaudeSessionParser {
+@@ -106,14 +226,28 @@ enum ClaudeSessionParser {
          // The copies written per content block follow each other. Only the
          // first is ever counted, so the others aren't worth keeping.
          guard state.records.last?.key != key else { return }
@@ -5284,11 +9107,25 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..780f13e3a0c80c217b343b6684ad6a5b
              model: state.records.sharing(model),
 -            breakdown: usage.breakdown
 +            breakdown: usage.breakdown,
-+            folder: state.folder
++            folder: state.folder,
++            // A resumed or forked session's copies keep the session they are
++            // from, and a subagent's responses name the one that started it.
++            session: state.records.sharing(session: record.sessionId ?? session(fileKey: fileKey)),
++            origin: ActivityOrigin(
++                isSubagent: record.isSidechain ?? false,
++                usesSkill: record.attributionSkill?.isEmpty == false,
++                usesMCP: record.attributionMcpServer?.isEmpty == false,
++                effort: record.effort.map(ActivityOrigin.Effort.init(recorded:))
++            )
          ))
      }
++
++    /// Claude Code names a session's file after the session.
++    static func session(fileKey: String) -> String { (fileKey as NSString).deletingPathExtension }
  }
-@@ -155,8 +236,14 @@ private struct ClaudeSessionLine: Decodable {
+ 
+ extension ClaudeSessionParser {
+@@ -155,8 +289,14 @@ private struct ClaudeSessionLine: Decodable {
      }
  
      struct Usage: Decodable {
@@ -5303,7 +9140,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..780f13e3a0c80c217b343b6684ad6a5b
          var cache_read_input_tokens: Int64?
          var output_tokens: Int64?
  
-@@ -172,14 +259,16 @@ private struct ClaudeSessionLine: Decodable {
+@@ -172,14 +312,16 @@ private struct ClaudeSessionLine: Decodable {
  
          /// The split Claude records, kept apart because each part is priced
          /// differently: a cache read costs a tenth of fresh input, a cache
@@ -5323,11 +9160,19 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..780f13e3a0c80c217b343b6684ad6a5b
              )
          }
      }
-@@ -187,5 +276,6 @@ private struct ClaudeSessionLine: Decodable {
+@@ -187,5 +329,14 @@ private struct ClaudeSessionLine: Decodable {
      var type: String?
      var timestamp: String?
      var requestId: String?
 +    var cwd: String?
++    var sessionId: String?
++    /// Written by a subagent.
++    var isSidechain: Bool?
++    var effort: String?
++    /// The skill in use and the MCP server whose result the response worked
++    /// on. Read only to see whether there is one.
++    var attributionSkill: String?
++    var attributionMcpServer: String?
      var message: Message?
  }
 diff --git a/UsageNow/Providers/Codex/CodexProvider.swift b/UsageNow/Providers/Codex/CodexProvider.swift
@@ -5571,7 +9416,7 @@ index 8a6304e0add7341a2b7610be1de1d519a263b463..7c71a7b9a05fdbcdc1f83536b773bed5
          for source in Self.sources where try connection.hasTable(source.table) {
              records = try Self.records(from: source, in: connection, since: period.start)
 diff --git a/UsageNow/Providers/Shared/ActivityRecord.swift b/UsageNow/Providers/Shared/ActivityRecord.swift
-index 4aa5d6989470d97ab7281a9520cebc0277e41b8a..16bb967ca2a13056dd4a15ecb44f22a997604ca7 100644
+index 4aa5d6989470d97ab7281a9520cebc0277e41b8a..201e11dc337024bc13fe4bcef6586ae88d9bf562 100644
 --- a/UsageNow/Providers/Shared/ActivityRecord.swift
 +++ b/UsageNow/Providers/Shared/ActivityRecord.swift
 @@ -1,7 +1,8 @@
@@ -5585,15 +9430,80 @@ index 4aa5d6989470d97ab7281a9520cebc0277e41b8a..16bb967ca2a13056dd4a15ecb44f22a9
  struct ActivityRecord: Sendable, Equatable {
      /// Identifies the response, so copies (resumed or forked sessions,
      /// repeated streaming records) are counted once.
-@@ -21,6 +22,8 @@ struct ActivityRecord: Sendable, Equatable {
+@@ -21,6 +22,12 @@ struct ActivityRecord: Sendable, Equatable {
      /// it records that (Cline, Grok Build). Used instead of an estimate from
      /// the price table: it's the tool's own figure for the models it ran.
      var cost: Decimal? = nil
 +    /// The folder the session ran in, when the tool records it.
 +    var folder: String? = nil
++    /// The session the response belongs to, when the reader keeps track of it.
++    var session: String? = nil
++    /// What the response was for, when the tool records it.
++    var origin: ActivityOrigin? = nil
  
      /// Everything billed as input: fresh tokens plus cache writes and reads.
      var inputTokens: Int64? {
+@@ -31,6 +38,47 @@ struct ActivityRecord: Sendable, Equatable {
+     var outputTokens: Int64? { breakdown?.output }
+ }
+ 
++/// What Claude Code recorded a response as being for. Says only whether a
++/// skill or MCP server was involved: their names can be personal.
++struct ActivityOrigin: Sendable, Equatable {
++    enum Effort: UInt8, Sendable, CaseIterable {
++        case low = 1, medium, high, xhigh, max
++        /// A level this version of the app doesn't know.
++        case other
++
++        init(recorded name: String) {
++            self = switch name {
++            case "low": .low
++            case "medium": .medium
++            case "high": .high
++            case "xhigh": .xhigh
++            case "max": .max
++            default: .other
++            }
++        }
++    }
++
++    /// One byte, because a month of sessions has a great many records:
++    /// three flags, then the effort.
++    let rawValue: UInt8
++
++    init(isSubagent: Bool = false, usesSkill: Bool = false, usesMCP: Bool = false, effort: Effort? = nil) {
++        rawValue = (isSubagent ? 1 : 0) | (usesSkill ? 2 : 0) | (usesMCP ? 4 : 0) | (effort?.rawValue ?? 0) << 3
++    }
++
++    init?(rawValue: UInt8) {
++        guard rawValue >> 3 <= Effort.other.rawValue else { return nil }
++        self.rawValue = rawValue
++    }
++
++    var isSubagent: Bool { rawValue & 1 != 0 }
++    var usesSkill: Bool { rawValue & 2 != 0 }
++    /// Whether the response worked on the result of an MCP tool.
++    var usesMCP: Bool { rawValue & 4 != 0 }
++    /// `nil` when none was recorded.
++    var effort: Effort? { Effort(rawValue: rawValue >> 3) }
++}
++
+ /// Each response once. A streamed response belongs to one calendar day, so of
+ /// its copies across files the earliest counts, and of equally early ones the
+ /// one with the most tokens.
+@@ -209,6 +257,12 @@ extension [ActivityRecord] {
+         self = filter { $0.timestamp >= date }
+     }
+ 
++    /// `session`, sharing the previous record's copy, like `sharing(_:)`.
++    func sharing(session: String) -> String {
++        guard let previous = last?.session, previous == session else { return session }
++        return previous
++    }
++
+     /// `model`, sharing the previous record's copy of the name. A session has
+     /// thousands of records and rarely changes model; decoding gives each its
+     /// own copy.
 diff --git a/UsageNow/Providers/Shared/ByteSearch.c b/UsageNow/Providers/Shared/ByteSearch.c
 new file mode 100644
 index 0000000000000000000000000000000000000000..203460229ec2720a0bc7d5922ae2afaba1b81f78
@@ -5951,10 +9861,10 @@ index dd21306ff76ee72bdc37fbd2ba16f159558800f9..ed9a390411fc53c28425cc01b66520ab
  }
 diff --git a/UsageNow/Providers/Shared/SessionIndex.swift b/UsageNow/Providers/Shared/SessionIndex.swift
 new file mode 100644
-index 0000000000000000000000000000000000000000..21e66d34a00f6dfb0aa8514777c02030c1bc6478
+index 0000000000000000000000000000000000000000..7370cbbe72f34d063ec9808532c56c676404f651
 --- /dev/null
 +++ b/UsageNow/Providers/Shared/SessionIndex.swift
-@@ -0,0 +1,382 @@
+@@ -0,0 +1,387 @@
 +import CryptoKit
 +import Foundation
 +
@@ -6022,7 +9932,8 @@ index 0000000000000000000000000000000000000000..21e66d34a00f6dfb0aa8514777c02030
 +/// launch or All Time only reads what was added since.
 +///
 +/// Every session file has a small file of its own here, holding timestamps,
-+/// response identifiers, model names and token counts. It never holds text
++/// session and response identifiers, model names, token counts and whether a
++/// subagent, skill or MCP server was involved. It never holds text
 +/// from a session or the name of a folder: files are named after a hash of
 +/// the session's path, and folders are read from the session again.
 +///
@@ -6145,6 +10056,7 @@ index 0000000000000000000000000000000000000000..21e66d34a00f6dfb0aa8514777c02030
 +        guard try reader.read(count: Self.magic.count) == Self.magic[...] else { throw SessionIndexReader.Failure() }
 +        let format = try reader.readNumber(), version = try reader.readNumber()
 +        guard format <= Self.format, version <= UInt64(codec.version) else { throw SessionIndexReader.Failure() }
++        reader.version = Int(version)
 +        let session = format >= 2 ? try reader.readString() : nil
 +        let identity = try reader.readOptionalNumber()
 +        let boundary = try reader.readOptionalNumber()
@@ -6250,6 +10162,9 @@ index 0000000000000000000000000000000000000000..21e66d34a00f6dfb0aa8514777c02030
 +    /// Not something this version of the app wrote.
 +    struct Failure: Error {}
 +
++    /// The codec's version when the file was written, for `decode` to tell
++    /// what it holds.
++    fileprivate(set) var version = 0
 +    private let bytes: [UInt8]
 +    private var position = 0
 +
@@ -6419,14 +10334,16 @@ index 9cfbac9133d7a30a3f637fc2a162b4f13a984b58..60645a2efe6149720780261f34265293
 +    static func returnNow() { malloc_zone_pressure_relief(nil, 0) }
  }
 diff --git a/UsageNow/Services/PrivacyPresentation.swift b/UsageNow/Services/PrivacyPresentation.swift
-index 484b233f6b1c71a2cb217bd858c761be503a4f2f..7cb53eea28d5dfe18ff6b11f0c501171eb20c130 100644
+index 484b233f6b1c71a2cb217bd858c761be503a4f2f..66353ece0a721afea76f07504b0462dad1707be1 100644
 --- a/UsageNow/Services/PrivacyPresentation.swift
 +++ b/UsageNow/Services/PrivacyPresentation.swift
-@@ -32,6 +32,7 @@ extension ProviderState {
+@@ -32,6 +32,9 @@ extension ProviderState {
                  day.estimatedCost = nil
                  day.credits = nil
                  day.models = day.models.withoutCosts
 +                day.folders = []
++                day.sessions = []
++                day.origins = nil
                  return day
              }
              value.activity.history = history
@@ -7254,6 +11171,237 @@ index 85eae139a4429dcc204d1739877518e20f912f19..1e909df4b88aa518bc8a946f7940d482
      }
  
      private func widget(_ provider: ProviderID, used: Double?) -> WidgetProviderSnapshot {
+diff --git a/UsageNowTests/TokenSourcesTests.swift b/UsageNowTests/TokenSourcesTests.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..a2c53e7be203de4f63616568f269b33f6670f78a
+--- /dev/null
++++ b/UsageNowTests/TokenSourcesTests.swift
+@@ -0,0 +1,225 @@
++import AppKit
++import Foundation
++import SwiftUI
++import Testing
++
++@testable import UsageNow
++
++/// Which sessions used the most tokens and what for, from invented sessions.
++struct TokenSourcesTests {
++    private let noon = TestDates.noon
++    private var period: ActivityPeriod { ActivityPeriod(now: noon, calendar: TestDates.utc) }
++    private var allTime: ActivityPeriod { .allTime(now: noon, calendar: TestDates.utc) }
++    private let folder = "/Users/example/Code/app"
++
++    private func line(_ id: Int, _ seconds: Double = 0, session: String = "s-1", output: Int = 40, folder: String? = nil, sidechain: Bool = false,
++                      extra: String = "") -> String {
++        ClaudeFixture.assistant(noon.addingTimeInterval(seconds), messageID: "m-\(id)", requestID: "r-\(id)",
++                                model: "claude-opus-4-8", output: output, sidechain: sidechain)
++            .replacingOccurrences(of: "/tmp/example", with: folder ?? self.folder)
++            .replacingOccurrences(of: #""sessionId":"s-1""#, with: #""sessionId":"\#(session)"\#(extra)"#)
++    }
++
++    private func read(_ sessions: TemporaryDirectory, index: TemporaryDirectory? = nil, _ period: ActivityPeriod) async -> ActivityHistory {
++        await ClaudeSessionReader(indexFolder: index?.url).activity(roots: [sessions.url], period: period).history
++    }
++
++    private func state(_ history: ActivityHistory, _ provider: ProviderID = .claudeCode) -> ProviderState {
++        var snapshot = Fixtures.snapshot(provider, at: noon)
++        snapshot.activity.history = history
++        return ProviderState(provider: provider, snapshot: snapshot)
++    }
++
++    private func sources(_ states: [ProviderState], _ period: OverviewPeriod = .month) -> TokenSources {
++        let projects = ProjectBreakdown(states: states, period: period, now: noon, calendar: TestDates.utc, home: "/Users/example")
++        return TokenSources(states: states, projects: projects, period: period, now: noon, calendar: TestDates.utc)
++    }
++
++    // MARK: Reading
++
++    @Test func readsWhatAResponseWasFor() {
++        func origin(_ extra: String, sidechain: Bool = false) -> ActivityOrigin? {
++            var state = ClaudeSessionFileState()
++            ClaudeSessionParser.fold(Data(line(1, sidechain: sidechain, extra: extra).utf8), into: &state, fileKey: "s.jsonl", since: .distantPast)
++            return state.records.first?.origin
++        }
++        #expect(origin("") == ActivityOrigin())
++        #expect(origin("", sidechain: true) == ActivityOrigin(isSubagent: true))
++        #expect(origin(#","effort":"xhigh","attributionSkill":"private-skill""#) == ActivityOrigin(usesSkill: true, effort: .xhigh))
++        #expect(origin(#","attributionMcpServer":"private-server","attributionSkill":null,"effort":"new""#) == ActivityOrigin(usesMCP: true, effort: .other))
++        #expect(origin(#","attributionMcpServer":"""#) == ActivityOrigin())
++    }
++
++    @Test func anOriginSurvivesItsByte() {
++        for effort in ActivityOrigin.Effort.allCases.map(Optional.some) + [nil] {
++            for flags in 0..<8 {
++                let origin = ActivityOrigin(isSubagent: flags & 1 != 0, usesSkill: flags & 2 != 0, usesMCP: flags & 4 != 0, effort: effort)
++                #expect(ActivityOrigin(rawValue: origin.rawValue) == origin)
++                #expect(origin.effort == effort)
++                #expect([origin.isSubagent, origin.usesSkill, origin.usesMCP] == [flags & 1 != 0, flags & 2 != 0, flags & 4 != 0])
++            }
++        }
++        #expect(ActivityOrigin(rawValue: 0xFF) == nil)
++    }
++
++    /// Subagents have files of their own, and a fork starts with copies of
++    /// the session it came from.
++    @Test func sessionsAddUpToTheTotal() async throws {
++        let dir = try TemporaryDirectory()
++        try dir.writeJSONL("p/s-1.jsonl", lines: [line(1, -90), line(2, -80, extra: #","effort":"high""#)], modified: noon)
++        try dir.writeJSONL("p/s-1/subagents/agent-a.jsonl", lines: [line(3, -70, output: 500, sidechain: true)], modified: noon)
++        try dir.writeJSONL("p/s-2.jsonl", lines: [line(1, -90), line(2, -80), line(4, -60, session: "s-2")], modified: noon)
++        try dir.writeJSONL("p/s-3.jsonl", lines: [line(5, -86_400, session: "s-3"), line(6, -50, session: "s-3")], modified: noon)
++        let history = await read(dir, period)
++        let result = sources([state(history)])
++        #expect(result.sessions.map(\.tokens) == [760, 200, 100])
++        #expect(result.sessionTokens == history.tokens)
++        #expect(result.tokens == history.tokens)
++        #expect(result.sessions.reduce(0) { $0 + ($1.cost ?? 0) } == history.estimatedCost)
++        #expect(result.sessions.map(\.project) == ["app", "app", "app"])
++        #expect(result.sessions[1].start == noon.addingTimeInterval(-86_400))
++        #expect(result.sessions[1].end == noon.addingTimeInterval(-50))
++        #expect(result.origins.tokens == history.tokens)
++        #expect(result.origins.subagents == 560)
++
++        let today = sources([state(history)], .today)
++        #expect(today.sessionTokens == history.tokens - 100, "Only the day's own part of a longer session")
++        #expect(today.sessions.map(\.tokens) == [760, 100, 100])
++        #expect(today.sessions.last?.start == noon.addingTimeInterval(-50))
++    }
++
++    // MARK: The index
++
++    @Test func theIndexKeepsSessionsAndOriginsWithoutNames() async throws {
++        let dir = try TemporaryDirectory(), index = try TemporaryDirectory()
++        try dir.writeJSONL("p/s-1.jsonl", lines: [
++            line(1, -90, extra: #","effort":"max","attributionSkill":"private-skill","attributionMcpServer":"private-server","gitBranch":"private-branch""#),
++            line(2, -80, session: "s-2"), line(3, -70, session: "s-2", sidechain: true),
++        ], modified: noon)
++        let plain = await read(dir, period)
++        #expect(await read(dir, index: index, period) == plain)
++        #expect(await read(dir, index: index, period) == plain, "From the index")
++        #expect(plain.days.last?.sessions.map(\.id) == ["s-1", "s-2"])
++        #expect(plain.days.last?.origins?.efforts == [.max: 100])
++
++        let files = FileManager.default.enumerator(at: index.url, includingPropertiesForKeys: nil)?.allObjects as? [URL] ?? []
++        let written = files.filter { !$0.hasDirectoryPath }
++        #expect(written.count == 1)
++        for file in written { #expect(try Data(contentsOf: file).range(of: Data("private".utf8)) == nil) }
++
++        // Deleted sessions keep all of it but the project.
++        try FileManager.default.removeItem(at: dir.url.appending(path: "p/s-1.jsonl"))
++        let deleted = await read(dir, index: index, allTime)
++        #expect(deleted.days.last?.origins == plain.days.last?.origins)
++        let result = sources([state(deleted)], .allTime)
++        #expect(result.sessionTokens == plain.tokens)
++        #expect(result.sessions.allSatisfy { !$0.isFolderKnown && $0.project == nil })
++    }
++
++    /// The format build 37 wrote, for a session of two responses, 100 and 160 tokens.
++    private static let versionOne = "VExJWAIBC3Mtb2xkLmpzb25sAdvP9WQBjJajhN7B7su2Af8G/wYAAABgEirIQQEAvgMAAQ9jbGF1ZGUtb3B1cy00LTgCCW9sZC0xfHItMQAAgDMSKshBZAEDCigUHgAJb2xkLTJ8ci0yAAAANBIqyEGgAQEDCmQUHgAAzSaA+7+S4T/UVpK5HJ+lFZm487B2dNpW3T4+Bdi2gCM="
++
++    @Test func filesOfTheFirstVersionStillCount() async throws {
++        let dir = try TemporaryDirectory(), folder = try TemporaryDirectory()
++        let old = try #require(Data(base64Encoded: Self.versionOne))
++        let index = try #require(SessionIndex(ClaudeSessionFileState.codec, roots: [dir.url], base: folder.url))
++        let deleted = index.location(of: dir.url.appending(path: "p/s-old.jsonl"))
++        try FileManager.default.createDirectory(at: deleted.deletingLastPathComponent(), withIntermediateDirectories: true)
++        try old.write(to: deleted)
++        try dir.writeJSONL("p/s-1.jsonl", lines: [line(9, -30)], modified: noon)
++
++        for _ in 0..<2 {
++            let history = await read(dir, index: folder, allTime)
++            #expect(history.tokens == 360)
++            #expect(history.requests == 3)
++            let result = sources([state(history)], .allTime)
++            #expect(result.sessions.map(\.tokens) == [260, 100])
++            #expect(result.sessions.map(\.isFolderKnown) == [false, true])
++            #expect(result.sessionTokens == 360)
++            #expect(result.origins.tokens == 100, "The old file doesn't say what its tokens were for")
++            #expect(try Data(contentsOf: deleted) == old, "Never rewritten")
++        }
++        // For a session that still exists it is read again instead.
++        #expect(index.load(dir.url.appending(path: "p/s-old.jsonl")) { _ in "/tmp/example" } == nil)
++    }
++
++    @Test func aDeletedSubagentOfTheFirstVersionHasNoSession() {
++        let record = ActivityRecord(key: "k", timestamp: noon, tokens: 5)
++        #expect(ClaudeSessionReader.named(("agent-a.jsonl", [record])).map(\.session) == [nil])
++        #expect(ClaudeSessionReader.named((nil, [record])).map(\.session) == [nil])
++        #expect(ClaudeSessionReader.named(("s-7.jsonl", [record])).map(\.session) == ["s-7"])
++        let history = ActivityHistory(records: [record], period: period)
++        #expect(sources([state(history)]).sessionTokens == 0)
++        #expect(sources([state(history)]).tokens == 5)
++    }
++
++    // MARK: The card
++
++    private func example() -> ActivityHistory {
++        let records = (0..<12).map { (index: Int) -> ActivityRecord in
++            let million = Int64(index + 1) * 1_000_000
++            var record = ActivityRecord(key: "\(index)", timestamp: noon.addingTimeInterval(Double(index) * -40_000), tokens: million, model: "claude-opus-4-8")
++            record.breakdown = TokenBreakdown(input: 0, output: million / 10, cacheWrite: 0, cacheRead: million / 10 * 9)
++            record.session = "s-\(index % 10)"
++            switch index {
++            case 9: record.folder = nil
++            case 8: record.folder = "/private/tmp/x"
++            default: record.folder = "/Users/example/Code/app-\(index % 3)"
++            }
++            if index > 0 {
++                record.origin = ActivityOrigin(isSubagent: index % 4 == 0, usesSkill: index % 5 == 0, usesMCP: index % 3 == 0,
++                                               effort: index % 2 == 0 ? .high : .medium)
++            }
++            return record
++        }
++        return ActivityHistory(records: records, period: period)
++    }
++
++    @Test func listsTheFiveLargestSessions() {
++        let result = sources([state(example()), state(example(), .codex)])
++        #expect(result.sessionCount == 10)
++        #expect(result.sessions.map(\.tokens) == [14_000_000, 12_000_000, 10_000_000, 9_000_000, 8_000_000])
++        #expect(result.tokens == 78_000_000, "Claude Code alone")
++        #expect(result.origins.tokens == 77_000_000)
++        #expect(result.sessions[2].isFolderKnown == false)
++        #expect(result.sessions[3].isFolderKnown && result.sessions[3].project == nil)
++        #expect(result.origins.efforts.values.reduce(0, +) == result.origins.tokens)
++        #expect(result.origins.share(result.origins.cacheReads) == 0.9)
++    }
++
++    @MainActor @Test func privacyModeAndExportsLeaveItOut() throws {
++        let states = [state(example())]
++        let hidden = states.map { $0.presented(privacyMode: true, among: states) }
++        #expect(sources(hidden).sessions.isEmpty)
++        #expect(hidden[0].snapshot?.activity.history?.days.allSatisfy { $0.sessions.isEmpty && $0.origins == nil } == true)
++
++        var plain = example()
++        for index in plain.days.indices { plain.days[index].sessions = []; plain.days[index].origins = nil }
++        let quota = QuotaHistory(defaults: UserDefaults(suiteName: "TokenSources.\(UUID())")!)
++        func csv(_ history: ActivityHistory) -> Data? {
++            OverviewCSV.data(states: [state(history)], history: quota, period: .month, now: noon)
++        }
++        #expect(csv(example()) == csv(plain))
++    }
++
++    @MainActor @Test func theCardCanBeTurnedOff() throws {
++        let defaults = try #require(UserDefaults(suiteName: "TokenSources.\(UUID())"))
++        let preferences = AppPreferences(defaults: defaults)
++        #expect(preferences.showsTokenSources)
++        preferences.showsTokenSources = false
++        #expect(!AppPreferences(defaults: defaults).showsTokenSources)
++    }
++
++    @MainActor @Test func theCardRenders() throws {
++        let destination = URL(filePath: "/private/tmp/usagenow-1.1-ui", directoryHint: .isDirectory)
++        try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
++        let result = sources([state(example())])
++        for (language, width) in [(AppLanguage.en, 740.0), (.tr, 740), (.de, 520), (.he, 740)] {
++            for dark in [false, true] {
++                try renderOffscreen(TokenSourcesView(sources: result, isShown: .constant(true)).appLanguage(language), width: width, height: 440,
++                                    appearance: dark ? .darkAqua : .aqua,
++                                    to: destination.appending(path: "token-sources-\(language.rawValue)\(dark ? "-dark" : "-light").png"))
++            }
++        }
++    }
++}
 diff --git a/UsageNowTests/VersionFourteenLayoutTests.swift b/UsageNowTests/VersionFourteenLayoutTests.swift
 index e0c88029b311b32b4be8a4a094f652fe0f5b9792..e27b5a5a06e42a1798c363f3a1f0be77038bdfe3 100644
 --- a/UsageNowTests/VersionFourteenLayoutTests.swift
