@@ -112,18 +112,20 @@ main() {
         open "$app"
         exit 1
     fi
-    open "$app"
 
     mkdir -p "$support"
     if [[ -f Config/Local.xcconfig ]]; then
-        install -m 600 Config/Local.xcconfig "$support/Local.xcconfig"
+        install -m 600 Config/Local.xcconfig "$support/Local.xcconfig" || true
     fi
     if [[ -d "$old" ]]; then
-        # One step back, zipped for the same reason as above.
+        # Keep one step back, zipped so that macOS doesn't see a second copy.
+        # Gone before the new copy opens, or its widget could keep running.
         mkdir -p "$work_install/previous"
         mv "$old" "$work_install/previous/$name"
-        ditto -c -k --keepParent "$work_install/previous/$name" "$support/Previous version.zip"
+        ditto -c -k --keepParent "$work_install/previous/$name" "$support/Previous version.zip" || true
+        rm -rf "$work_install/previous"
     fi
+    open "$app"
     echo "Installed build $number in $folder"
 }
 
