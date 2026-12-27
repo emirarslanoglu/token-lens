@@ -1,29 +1,49 @@
-![Token Lens — illustrative token counts for today and the last 30 days](overview.svg)
+![Token Lens — illustrative token counts for today and the last 30 days](docs/overview.svg)
 
 # Token Lens
 
 See how many tokens you used today and over the past 30 days alongside your remaining quota. This independent macOS app based on [UsageNow v1.5.0](https://github.com/usagenow/usagenow/tree/v1.5.0) adds local Antigravity history and brings token totals to macOS widgets for Codex, Claude Code and Antigravity.
 
-[Quick start](#quick-start) · [How it works](#how-it-works) · [Tests](#tests) · [License](#license-and-credits)
+[Quick start](#quick-start) · [Help with your own agent](#help-with-your-own-agent) · [How it works](#how-it-works) · [License](#license-and-credits)
 
-The illustration uses sample data. This repository distributes source changes only.
+The illustration uses sample data.
 
 ## Quick start
 
-You'll need macOS 15 or later, Xcode 26 or later, Git and Python 3.
+You'll need macOS 15 or later and Xcode 26 or later. Open Xcode once so that it can finish its setup.
 
 ```bash
 git clone https://github.com/emirarslanoglu/token-lens.git
 cd token-lens
-./prepare.sh
-open upstream/UsageNow.xcodeproj
+./install.sh
 ```
 
-Select the **UsageNow** scheme and **My Mac**, then press **⌘R**. Enable your providers in Settings. The scheme keeps its upstream name for build compatibility. It produces **Token Lens.app** with a separate bundle identifier, a custom icon and a **Token Lens** widget. The optional CLI is called `tokenlens`.
+This builds the app on your Mac and puts it into your Applications folder. Enable your providers in Settings.
 
-For the desktop widget, copy `upstream/Config/Local.xcconfig.example` to `upstream/Config/Local.xcconfig` and configure your signing team and identity before building. The app and widget need a shared App Group. The default ad-hoc build is enough to explore the menu bar.
+The desktop widget needs an Apple developer team, because the app and the widget share a file. Copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig`, fill in your team and run `./install.sh` again. Everything else works without it. The optional command line tool is called [`tokenlens`](docs/cli.md).
 
-The script downloads [one pinned revision](https://github.com/usagenow/usagenow/commit/11d86e76a989d9b9e91e57a6f887fbe2586ef41b), checks its commit ID and runs the [branding scripts](branding/), which replace the upstream artwork and generate the app icon locally. It then copies [new Swift files, tests and notices](additions/) into the checkout and applies [the patch](changes.patch). Updates from the upstream app are disabled. It stops if `upstream/` already exists.
+### Updates
+
+Token Lens asks GitHub once a day whether there is a new build and shows it in the menu bar window. **Update Now** fetches its source, builds it on your Mac and restarts the app, which takes a few minutes. **Settings › General** has a switch to install new builds by themselves and one to turn the check off. The check sends no information about you.
+
+There is no app to download: macOS blocks downloaded apps that Apple hasn't notarized, and that needs a paid certificate.
+
+## Help with your own agent
+
+You don't need to know how to code. Open Claude Code, Codex or another agent in an empty folder and send it this:
+
+```text
+Help improve Token Lens: https://github.com/emirarslanoglu/token-lens
+
+Get the repository, read AGENTS.md and follow it. Look at the open issues and
+pull requests, then tell me in simple words, in my language, what you could do
+here and which one you would pick. Start after I agree.
+
+Ask me before you post anything on GitHub. Never put my name, my files, my
+projects or my token counts into it.
+```
+
+Ideas, problems and work in progress are all in the [issues](https://github.com/emirarslanoglu/token-lens/issues). [Add yours](https://github.com/emirarslanoglu/token-lens/issues/new/choose), or see [how to help](CONTRIBUTING.md).
 
 ## All Time
 
@@ -59,12 +79,12 @@ Use **Refresh** to look for new activity. Logs deleted before Token Lens read th
 
 | Feature | What changes |
 | --- | --- |
-| Antigravity history | The [reader](additions/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift) scans local IDE and CLI databases in read-only mode and reconciles duplicate request records. |
+| Antigravity history | The [reader](UsageNow/Providers/Antigravity/AntigravityActivityReader.swift) scans local IDE and CLI databases in read-only mode and reconciles duplicate request records. |
 | Widget | Limits are rings or one large percentage. Medium and large also show today's tokens of all chosen providers and 14 days of activity. A provider without a percentage shows its tokens and never an empty ring. |
 | Cost estimates | Model aliases, cache pricing (including Claude's five-minute and one-hour writes) and long-context thresholds feed into API-equivalent estimates. Subscription charges and quota resets are separate. |
 | Refresh | The menu bar spinner animates only during refresh. Widget recovery handles registration after upgrades. |
 
-The history reader works independently of live quota checks. Missing local records can leave gaps in the totals. Provider connections may still use the network as described in the [upstream guide](https://github.com/usagenow/usagenow/blob/v1.5.0/docs/provider-connections.md).
+The history reader works independently of live quota checks. Missing local records can leave gaps in the totals. Provider connections may still use the network as described in [provider connections](docs/provider-connections.md).
 
 ### Reading index
 
@@ -74,26 +94,19 @@ A session still in use is written again only after five quiet minutes or 4 MB of
 
 When Claude Code or Codex deletes old sessions, their counts stay in the index and in All Time, without a folder. The 30-day views only count sessions still on this Mac. To forget deleted sessions, quit the app and delete the index: the next launch reads the remaining sessions again.
 
-## Tests
-
-From the repository root after setup, run the focused Swift tests with synthetic usage records and widget fixtures. Add `--all` for every test.
-
-```bash
-./test.sh
-```
-
-GitHub Actions prepares the sources, builds the app and runs every test on macOS for each pull request.
-
 ## Development
 
-Edit the sources in `upstream/`, then run `./save.sh`. It writes your changes to `work.patch`, which `prepare.sh` applies last. Commit that file. `./sync.sh` pulls new commits and rebuilds `upstream/`, keeping your `Local.xcconfig`.
+Open `UsageNow.xcodeproj`, or work from the command line:
 
-You can edit on any system with Git and Python 3. Building needs a Mac. [AGENTS.md](AGENTS.md) has the instructions for coding agents, and Claude Code cloud sessions prepare the sources at startup.
+```bash
+./test.sh                  # the most important tests, --all for every test
+./scripts/check-repo.sh    # private data, translations, prices
+```
+
+Tests use synthetic records. GitHub Actions builds the app, runs every test and tries an install and an update for each pull request. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains the code and [AGENTS.md](AGENTS.md) how to work on it.
 
 ## License and credits
 
-Source changes are distributed under the [MIT License](LICENSE). The base application is by [UsageNow](https://github.com/usagenow/usagenow). The Antigravity metadata mapping adapts work from [T3 Code v0.1.11](https://github.com/pingdotgg/t3code/tree/v0.1.11) under its [MIT license](additions/UsageNow/Resources/T3-Code-LICENSE.txt).
+Token Lens is available under the [MIT License](LICENSE). It is based on [UsageNow v1.5.0](https://github.com/usagenow/usagenow/tree/v1.5.0), whose source it contains with changes, under the same license and copyright notice. The Antigravity metadata mapping adapts work from [T3 Code v0.1.11](https://github.com/pingdotgg/t3code/tree/v0.1.11) under its [MIT license](UsageNow/Resources/T3-Code-LICENSE.txt). Compressed sessions are read with [Zstandard 1.5.7](https://github.com/facebook/zstd/tree/f8745da6ff1ad1e7bab384bd1f9d742439278e99) under its [BSD license](UsageNow/Resources/Zstandard-LICENSE.txt).
 
-Setup builds a local decoder from [Zstandard 1.5.7](https://github.com/facebook/zstd/tree/f8745da6ff1ad1e7bab384bd1f9d742439278e99) and bundles its [BSD license](https://github.com/facebook/zstd/blob/v1.5.7/LICENSE).
-
-Token Lens is independent of UsageNow and the providers listed above. UsageNow retains its [name, logo, icon and brand assets](https://github.com/usagenow/usagenow/blob/v1.5.0/CONTRIBUTING.md#brand-assets). Those assets are excluded from this repository and its license.
+Token Lens is independent of UsageNow and of the providers it shows. The UsageNow [name, logo, icon and brand assets](https://github.com/usagenow/usagenow/blob/v1.5.0/CONTRIBUTING.md#brand-assets) belong to UsageNow, aren't covered by the license and aren't included here. Provider names and logos belong to their owners and only identify the service.

@@ -1,0 +1,32 @@
+name: Idea
+description: Something Token Lens could do, or do better
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everyone can read this. Leave out names, paths, project names, your own token counts and screenshots of real data.
+        Please search the open and closed issues first.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing or annoying today?
+      description: The situation, not the solution. When does it come up?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Who else wants this?
+      description: Links to similar requests, or "only me so far". Both are fine.
+  - type: textarea
+    id: start
+    attributes:
+      label: Where to start in the code (optional)
+      description: Files, data that is already there, how to tell that it works

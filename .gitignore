@@ -1,6 +1,18 @@
-upstream/
 .DS_Store
-*.xcconfig
-.test-build/
-.test-log
-.previous/
+
+# Xcode and Swift packages
+/build/
+DerivedData/
+xcuserdata/
+*.xcresult
+Package.resolved
+__pycache__/
+
+# This Mac's signing settings
+Config/Local.xcconfig
+
+# Used before the repository held the full sources
+/upstream/
+/.previous/
+/.test-build/
+/.test-log
