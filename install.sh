@@ -121,8 +121,8 @@ main() {
         # Keep one step back, zipped so that macOS doesn't see a second copy.
         # Gone before the new copy opens, or its widget could keep running.
         mkdir -p "$work_install/previous"
-        mv "$old" "$work_install/previous/$name"
-        ditto -c -k --keepParent "$work_install/previous/$name" "$support/Previous version.zip" || true
+        mv "$old" "$work_install/previous/$name" &&
+            ditto -c -k --keepParent "$work_install/previous/$name" "$support/Previous version.zip" || true
         rm -rf "$work_install/previous"
     fi
     open "$app"
