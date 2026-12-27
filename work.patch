@@ -1,3 +1,55 @@
+diff --git a/Shared/Domain/ModelPricing.swift b/Shared/Domain/ModelPricing.swift
+index 7fc1456ba28712de95774a0e1986240c0d6f6173..6d4153cf92a526efa0373b12f3f37fa3d44eb978 100644
+--- a/Shared/Domain/ModelPricing.swift
++++ b/Shared/Domain/ModelPricing.swift
+@@ -12,6 +12,9 @@ struct TokenBreakdown: Sendable, Equatable {
+     var cacheWrite: Int64 = 0
+     /// Tokens read back from a prompt cache, charged well below it.
+     var cacheRead: Int64 = 0
++    /// The part of `cacheWrite` kept for an hour instead of five minutes.
++    /// Already counted in `cacheWrite`, so it only affects the price.
++    var cacheWriteOneHour: Int64 = 0
+ 
+     var isEmpty: Bool { input == 0 && output == 0 && cacheWrite == 0 && cacheRead == 0 }
+ 
+@@ -22,7 +25,8 @@ struct TokenBreakdown: Sendable, Equatable {
+             input: lhs.input + rhs.input,
+             output: lhs.output + rhs.output,
+             cacheWrite: lhs.cacheWrite + rhs.cacheWrite,
+-            cacheRead: lhs.cacheRead + rhs.cacheRead
++            cacheRead: lhs.cacheRead + rhs.cacheRead,
++            cacheWriteOneHour: lhs.cacheWriteOneHour + rhs.cacheWriteOneHour
+         )
+     }
+ }
+@@ -39,6 +43,12 @@ struct ModelPrice: Sendable, Equatable {
+     var longContextThreshold: Int64? = nil
+     var longInputMultiplier: Decimal = 1
+     var longOutputMultiplier: Decimal = 1
++
++    /// Anthropic charges twice the input rate to keep a cache write for an
++    /// hour; `cacheWrite` is its five-minute rate. See "Prompt caching" at
++    /// https://platform.claude.com/docs/en/about-claude/pricing
++    /// A model without a cache write price is charged as input either way.
++    var cacheWriteOneHour: Decimal { cacheWrite == nil ? input : input * 2 }
+ }
+ 
+ /// List prices for the models Token Lens may see in local sessions.
+@@ -133,11 +143,13 @@ struct ModelPriceTable: Sendable {
+             price.cacheRead = price.cacheRead.map { $0 * price.longInputMultiplier }
+             price.cacheWrite = price.cacheWrite.map { $0 * price.longInputMultiplier }
+         }
++        let oneHour = min(max(0, tokens.cacheWriteOneHour), max(0, tokens.cacheWrite))
+         var total = Decimal.zero
+         for (count, rate) in [
+             (tokens.input, price.input),
+             (tokens.output, price.output),
+-            (tokens.cacheWrite, price.cacheWrite ?? price.input),
++            (tokens.cacheWrite - oneHour, price.cacheWrite ?? price.input),
++            (oneHour, price.cacheWriteOneHour),
+             (tokens.cacheRead, price.cacheRead ?? price.input),
+         ] where count > 0 {
+             total += Decimal(count) * rate
 diff --git a/Shared/Resources/Localizable.xcstrings b/Shared/Resources/Localizable.xcstrings
 index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251abf761dd 100644
 --- a/Shared/Resources/Localizable.xcstrings
@@ -3351,7 +3403,7 @@ index f5958092a1ca146b8c52adf87020b0bf414a6d0e..56eee421888bd647ca226453cad2a63f
          let root = try Message(data)
          let entry = step ? root : try root.child(1)
 diff --git a/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift b/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
-index c38598d0e5b52cf1689015c20b89147bd309ec76..1bbf36567c2906567a2c81a88d36bf276c14b603 100644
+index c38598d0e5b52cf1689015c20b89147bd309ec76..352c5b872bb72a7218dd0e3f9efaa6e9633f02eb 100644
 --- a/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
 +++ b/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
 @@ -4,7 +4,7 @@ import Foundation
@@ -3444,7 +3496,42 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..1bbf36567c2906567a2c81a88d36bf27
          ))
      }
  }
-@@ -187,5 +224,6 @@ private struct ClaudeSessionLine: Decodable {
+@@ -155,8 +192,14 @@ private struct ClaudeSessionLine: Decodable {
+     }
+ 
+     struct Usage: Decodable {
++        /// How long the cache writes are kept. Older records don't say.
++        struct CacheCreation: Decodable {
++            var ephemeral_1h_input_tokens: Int64?
++        }
++
+         var input_tokens: Int64?
+         var cache_creation_input_tokens: Int64?
++        var cache_creation: CacheCreation?
+         var cache_read_input_tokens: Int64?
+         var output_tokens: Int64?
+ 
+@@ -172,14 +215,16 @@ private struct ClaudeSessionLine: Decodable {
+ 
+         /// The split Claude records, kept apart because each part is priced
+         /// differently: a cache read costs a tenth of fresh input, a cache
+-        /// write a quarter more.
++        /// write a quarter more, or twice as much when kept for an hour.
+         var breakdown: TokenBreakdown? {
+             guard inputSideTokens != nil || output_tokens != nil else { return nil }
++            let cacheWrite = max(0, cache_creation_input_tokens ?? 0)
+             return TokenBreakdown(
+                 input: max(0, input_tokens ?? 0),
+                 output: max(0, output_tokens ?? 0),
+-                cacheWrite: max(0, cache_creation_input_tokens ?? 0),
+-                cacheRead: max(0, cache_read_input_tokens ?? 0)
++                cacheWrite: cacheWrite,
++                cacheRead: max(0, cache_read_input_tokens ?? 0),
++                cacheWriteOneHour: min(max(0, cache_creation?.ephemeral_1h_input_tokens ?? 0), cacheWrite)
+             )
+         }
+     }
+@@ -187,5 +232,6 @@ private struct ClaudeSessionLine: Decodable {
      var type: String?
      var timestamp: String?
      var requestId: String?
@@ -3764,6 +3851,38 @@ index 0000000000000000000000000000000000000000..0bf9ddc94298070d6c30c709bc7bdf94
 +        #expect(hidden.cost == nil)
 +    }
 +}
+diff --git a/UsageNowTests/ClaudeCodeProviderTests.swift b/UsageNowTests/ClaudeCodeProviderTests.swift
+index d140242754d2573dda5932771cb14a88c6143410..9ae88efd16f540e67d33dabf03eca473b4a90bb1 100644
+--- a/UsageNowTests/ClaudeCodeProviderTests.swift
++++ b/UsageNowTests/ClaudeCodeProviderTests.swift
+@@ -116,6 +116,27 @@ struct ClaudeCodeProviderTests {
+         #expect(snapshot.recentModel == "claude-example-2")
+     }
+ 
++    /// How long a cache write is kept changes its price, never the token count.
++    @Test(arguments: [
++        ("", 0),
++        (#""cache_creation":null,"#, 0),
++        (#""cache_creation":{},"#, 0),
++        (#""cache_creation":{"ephemeral_5m_input_tokens":1000,"ephemeral_1h_input_tokens":0},"#, 0),
++        (#""cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":1000},"#, 1_000),
++        (#""cache_creation":{"ephemeral_5m_input_tokens":400,"ephemeral_1h_input_tokens":600},"#, 600),
++    ] as [(String, Int64)])
++    func readsHowLongCacheWritesAreKept(split: String, oneHour: Int64) throws {
++        var state = ClaudeSessionFileState()
++        let line = ClaudeFixture.assistant(Date(timeIntervalSince1970: 1_800_000_000), messageID: "m", requestID: "r",
++                                           cacheCreation: 1_000, cacheSplit: split)
++        ClaudeSessionParser.fold(Data(line.utf8), into: &state, fileKey: "s", since: .distantPast)
++        let record = try #require(state.records.first)
++        #expect(record.tokens == 1_080)
++        #expect(record.breakdown == TokenBreakdown(input: 10, output: 40, cacheWrite: 1_000, cacheRead: 30,
++                                                   cacheWriteOneHour: oneHour))
++        #expect(record.breakdown?.total == record.tokens)
++    }
++
+     @Test func countsSubagentSessionsAndSkipsSyntheticMessages() async throws {
+         let dir = try TemporaryDirectory()
+         let environment = try environment(dir)
 diff --git a/UsageNowTests/CodexArchiveTests.swift b/UsageNowTests/CodexArchiveTests.swift
 index e96e09494dc943b1313cbeaab39ed1117e64c6b0..b3ae930355e79f94bbc4c8275be532866e94f1fd 100644
 --- a/UsageNowTests/CodexArchiveTests.swift
@@ -3817,6 +3936,46 @@ index e96e09494dc943b1313cbeaab39ed1117e64c6b0..b3ae930355e79f94bbc4c8275be53286
 +        #expect(try load().coverage?.isIndexUnreadable == false, "Nothing to read isn't a failure")
 +    }
  }
+diff --git a/UsageNowTests/ModelPricingTests.swift b/UsageNowTests/ModelPricingTests.swift
+index c7a6ef605766eaef90db51455017b83b8b239714..340dbd07a109f3e7078bdbe02ae8dad61d842578 100644
+--- a/UsageNowTests/ModelPricingTests.swift
++++ b/UsageNowTests/ModelPricingTests.swift
+@@ -39,10 +39,34 @@ struct ModelPricingTests {
+         #expect(table.cost(of: tokens, model: "claude-opus-5") == Decimal(string: "6.25"))
+     }
+ 
++    /// The hour-long part is twice the input rate and isn't counted twice.
++    @Test(arguments: [(0, "6.25"), (1_000_000, "10"), (400_000, "7.75"), (9_000_000, "10"), (-5, "6.25")] as [(Int64, String)])
++    func pricesOneHourCacheWritesAtTwiceTheInput(oneHour: Int64, expected: String) {
++        let tokens = TokenBreakdown(cacheWrite: 1_000_000, cacheWriteOneHour: oneHour)
++        #expect(tokens.total == 1_000_000)
++        #expect(table.cost(of: tokens, model: "claude-opus-5") == Decimal(string: expected))
++    }
++
++    @Test func addingBreakdownsKeepsTheOneHourPart() {
++        let sum = TokenBreakdown(cacheWrite: 10, cacheWriteOneHour: 4) + TokenBreakdown(cacheWrite: 5, cacheWriteOneHour: 5)
++        #expect(sum == TokenBreakdown(cacheWrite: 15, cacheWriteOneHour: 9))
++        #expect(sum.total == 15)
++    }
++
++    /// Haiku 5.5 charges five times as much above 100k input tokens. The
++    /// hour-long part must not count twice toward that limit.
++    @Test func longContextsRaiseOneHourCacheWrites() {
++        let prices = ModelPriceTable.bundled
++        let atLimit = TokenBreakdown(cacheWrite: 100_000, cacheWriteOneHour: 60_000)
++        let overLimit = TokenBreakdown(cacheWrite: 200_000, cacheWriteOneHour: 100_000)
++        #expect(prices.cost(of: atLimit, model: "claude-haiku-5-5") == Decimal(string: "0.017"))
++        #expect(prices.cost(of: overLimit, model: "claude-haiku-5-5") == Decimal(string: "0.1625"))
++    }
++
+     /// OpenAI doesn't charge separately for writing a cache, so those tokens
+     /// are priced as ordinary input rather than dropped.
+     @Test func fallsBackToInputWhenABucketHasNoPrice() {
+-        let tokens = TokenBreakdown(cacheWrite: 1_000_000)
++        let tokens = TokenBreakdown(cacheWrite: 1_000_000, cacheWriteOneHour: 500_000)
+         #expect(table.cost(of: tokens, model: "gpt-5-codex") == Decimal(string: "1.25"))
+     }
+ 
 diff --git a/UsageNowTests/OpenCodeProviderTests.swift b/UsageNowTests/OpenCodeProviderTests.swift
 index 9cdb1e613159d3a2d290167e1cb14aedb3adb7f5..84c8a7be4ec9afa3cbe7470a8fe1bbd75549cd3b 100644
 --- a/UsageNowTests/OpenCodeProviderTests.swift
@@ -4027,6 +4186,23 @@ index 0000000000000000000000000000000000000000..b0319e76ff71fe04a8a80824bdd2e48a
 +    for suffix in ["-wal", "-shm"] { try? FileManager.default.removeItem(atPath: url.path + suffix) }
 +    #expect(throws: ReadOnlyDatabase.Failure.query(SQLITE_CANTOPEN)) { _ = try ReadOnlyDatabase(url: url).hasTable("any") }
 +}
+diff --git a/UsageNowTests/Support/SessionFixtures.swift b/UsageNowTests/Support/SessionFixtures.swift
+index de426228a764740aed5c088037282cd2dee4a96f..041b63547581435d5410a69b9fa1e99abb7be226 100644
+--- a/UsageNowTests/Support/SessionFixtures.swift
++++ b/UsageNowTests/Support/SessionFixtures.swift
+@@ -95,9 +95,10 @@ enum ClaudeFixture {
+         cacheCreation: Int = 20,
+         cacheRead: Int = 30,
+         output: Int = 40,
+-        sidechain: Bool = false
++        sidechain: Bool = false,
++        cacheSplit: String = ""
+     ) -> String {
+-        #"{"parentUuid":"p-1","isSidechain":\#(sidechain),"type":"assistant","timestamp":"\#(TestDates.iso(date))","requestId":"\#(requestID)","message":{"id":"\#(messageID)","type":"message","role":"assistant","model":"\#(model)","content":[{"type":"text","text":"lorem ipsum"}],"usage":{"input_tokens":\#(input),"cache_creation_input_tokens":\#(cacheCreation),"cache_read_input_tokens":\#(cacheRead),"output_tokens":\#(output),"service_tier":"standard","new_field":{"a":1}}},"cwd":"/tmp/example","sessionId":"s-1"}"#
++        #"{"parentUuid":"p-1","isSidechain":\#(sidechain),"type":"assistant","timestamp":"\#(TestDates.iso(date))","requestId":"\#(requestID)","message":{"id":"\#(messageID)","type":"message","role":"assistant","model":"\#(model)","content":[{"type":"text","text":"lorem ipsum"}],"usage":{"input_tokens":\#(input),"cache_creation_input_tokens":\#(cacheCreation),\#(cacheSplit)"cache_read_input_tokens":\#(cacheRead),"output_tokens":\#(output),"service_tier":"standard","new_field":{"a":1}}},"cwd":"/tmp/example","sessionId":"s-1"}"#
+     }
+ 
+     static func user(_ date: Date) -> String {
 diff --git a/UsageNowTests/WarpProviderTests.swift b/UsageNowTests/WarpProviderTests.swift
 index 3fda51ebb698af60a7d50803ded2d805109bc755..f0ccba30772f199ea205db88de9baac780f0faca 100644
 --- a/UsageNowTests/WarpProviderTests.swift

@@ -55,7 +55,7 @@ Use **Refresh** to rescan. Deleted logs cannot supply request details. The regul
 | --- | --- |
 | Antigravity history | The [reader](additions/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift) scans local IDE and CLI databases in read-only mode and reconciles duplicate request records. |
 | Widget | Larger layouts show today's tokens and a rolling 30-day count when available. Compact rows prioritize the 30-day total. |
-| Cost estimates | Model aliases, cache pricing and long-context thresholds feed into API-equivalent estimates. Subscription charges and quota resets are separate. |
+| Cost estimates | Model aliases, cache pricing (including Claude's five-minute and one-hour writes) and long-context thresholds feed into API-equivalent estimates. Subscription charges and quota resets are separate. |
 | Refresh | The menu bar spinner animates only during refresh. Widget recovery handles registration after upgrades. |
 
 The history reader works independently of live quota checks. Missing local records can leave gaps in the totals. Provider connections may still use the network as described in the [upstream guide](https://github.com/usagenow/usagenow/blob/v1.5.0/docs/provider-connections.md).
