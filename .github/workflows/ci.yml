@@ -14,22 +14,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  patches:
-    name: Patches (Linux)
+  repository:
+    name: Repository (Linux)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - run: ./prepare.sh
-      - name: Saving again gives the same patch
-        run: |
-          ./save.sh --check
-          ./save.sh
-          git diff --exit-code
-          test -z "$(git status --porcelain)"
-      - name: Price script tests
-        working-directory: upstream/scripts
-        run: python3 -m unittest test_update_model_prices
+      - run: ./scripts/check-repo.sh
 
   test:
     name: Build and test (macOS)
@@ -37,7 +28,6 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - run: ./prepare.sh
       - name: Test
         run: ./test.sh --all -resultBundlePath "$RUNNER_TEMP/tests.xcresult"
       - if: failure()
@@ -46,3 +36,52 @@ jobs:
           name: test-results
           path: ${{ runner.temp }}/tests.xcresult
           retention-days: 7
+
+  # What a person's Mac does for an update: a Release build without a signing
+  # team, installed over an older copy.
+  install:
+    name: Install (macOS)
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./install.sh --build 1
+      - name: Update that copy the way the app does
+        run: |
+          app="$HOME/Applications/Token Lens.app"
+          [[ -d "$app" ]] || app="/Applications/Token Lens.app"
+          pkill -f "^$app/Contents/MacOS/" || true
+          ./install.sh --build 2 --replace "$app" --from-app | tee steps.txt
+          printf 'STEP build\nSTEP install\nREADY\n' | diff - steps.txt
+          test "$(defaults read "$app/Contents/Info" CFBundleVersion)" = 2
+          codesign --verify --deep --strict "$app"
+          test -f "$HOME/Library/Application Support/Token Lens/Previous version.zip"
+          test ! -e "$(dirname "$app")/.token-lens-old"
+
+  # Every change to the app that reaches main becomes a version the app offers
+  # as an update. There is nothing to download: the update builds this tag.
+  publish:
+    name: Publish
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [repository, test, install]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: |
+          last=$(git tag --list 'build-*' --sort=-version:refname | head -1)
+          if [[ -n "$last" ]] && git diff --quiet "$last" HEAD -- \
+              UsageNow UsageNowWidget Shared CLI Config UsageNow.xcodeproj CHANGELOG.md scripts/build-cli.sh install.sh; then
+            echo "The app is the same as in $last."
+            exit 0
+          fi
+          number=${last#build-}
+          number=$((${number:-39} + 1))
+          gh release create "build-$number" --target "$GITHUB_SHA" --title "Build $number" --latest \
+              --generate-notes ${last:+--notes-start-tag "$last"}
