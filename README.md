@@ -33,7 +33,7 @@ Choose **All Time** in the menu bar popover or switch periods in **Overview**. T
 
 **Overview** splits the tokens of Claude Code, Codex and Antigravity by the folder each session ran in. Working copies under `.claude/worktrees` and subfolders count for their project, and folders with the same name share a row. Hover over a name to see its folders. **Outside projects** holds work in general or temporary folders such as Desktop, and activity whose folder is not recorded.
 
-Folder names stay in memory. Privacy Mode hides the list, and it is left out of the CSV export, the widget and diagnostic reports.
+Folder names stay in memory and are read from the sessions again after a launch. Privacy Mode hides the list, and it is left out of the CSV export, the widget and diagnostic reports.
 
 ### Weekly summary and subscription value
 
@@ -47,7 +47,7 @@ Token Lens streams JSONL and Zstandard archives locally. It deduplicates respons
 
 The thread index can reach further back. If it contains more tokens, only the net difference is allocated across threads with missing data, in proportion to each shortfall. For those tokens the app estimates cost at the thread model's rate on its start date using the observed token mix for that model (at least 20 requests) or the pooled Codex mix. This is a separate estimate. Unpriced models are excluded. The start-month table groups whole thread lifetimes and can differ from actual monthly consumption.
 
-Use **Refresh** to rescan. Deleted logs cannot supply request details. The regular menu bar and widgets keep their rolling 30-day window.
+Use **Refresh** to look for new activity. Deleted logs cannot supply request details. The regular menu bar and widgets keep their rolling 30-day window.
 
 ## How it works
 
@@ -59,6 +59,12 @@ Use **Refresh** to rescan. Deleted logs cannot supply request details. The regul
 | Refresh | The menu bar spinner animates only during refresh. Widget recovery handles registration after upgrades. |
 
 The history reader works independently of live quota checks. Missing local records can leave gaps in the totals. Provider connections may still use the network as described in the [upstream guide](https://github.com/usagenow/usagenow/blob/v1.5.0/docs/provider-connections.md).
+
+### Reading index
+
+For Claude Code and Codex, Token Lens remembers how far it read each session file, so a launch or All Time only reads what was added since. The index is in `~/Library/Caches/<bundle identifier>/SessionIndex`, readable only by you. It holds timestamps, response identifiers, model names, limit notices and token counts. It holds no text from sessions and no folder names. Deleting it is safe: the next launch reads every session again.
+
+A session still in use is written again only after five quiet minutes or 4 MB of growth, which keeps disk writes small. Deleted sessions leave the index, and with it the totals.
 
 ## Tests
 

@@ -1,3 +1,15 @@
+diff --git a/Config/LensArchive.h b/Config/LensArchive.h
+index db4277161284787ed7cdd0c31114ce99cf87b2f4..b262eed20aa966fe355992a3a5083ce0dba76fbe 100644
+--- a/Config/LensArchive.h
++++ b/Config/LensArchive.h
+@@ -1,3 +1,7 @@
+ #include <stddef.h>
+ int lens_archive(const char *path, void *context,
+                  int (*consume)(void *, const unsigned char *, size_t));
++
++/// Whether `marker` appears anywhere in `data`. Compares its first and last
++/// byte with 16 places at a time and looks closer only where both match.
++int lens_contains(const unsigned char *data, size_t size, const unsigned char *marker, size_t length);
 diff --git a/Shared/Domain/ModelPricing.swift b/Shared/Domain/ModelPricing.swift
 index 7fc1456ba28712de95774a0e1986240c0d6f6173..6d4153cf92a526efa0373b12f3f37fa3d44eb978 100644
 --- a/Shared/Domain/ModelPricing.swift
@@ -1840,8 +1852,21 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
      }
    },
    "version": "1.0"
+diff --git a/UsageNow.xcodeproj/project.pbxproj b/UsageNow.xcodeproj/project.pbxproj
+index ccd25da921ca10c3aeac6b9168dafcd953381a39..c76f5e4310b1a1caf6c323c9093a40dfb5a25ce0 100644
+--- a/UsageNow.xcodeproj/project.pbxproj
++++ b/UsageNow.xcodeproj/project.pbxproj
+@@ -405,7 +405,7 @@
+ 				GCC_C_LANGUAGE_STANDARD = gnu17;
+ 				GCC_DYNAMIC_NO_PIC = NO;
+ 				GCC_NO_COMMON_BLOCKS = YES;
+-				GCC_OPTIMIZATION_LEVEL = 0;
++				GCC_OPTIMIZATION_LEVEL = 2;
+ 				GCC_PREPROCESSOR_DEFINITIONS = (
+ 					"DEBUG=1",
+ 					"$(inherited)",
 diff --git a/UsageNow/App/AppState.swift b/UsageNow/App/AppState.swift
-index 559938edb46776f887c65d8b6676e189a5e27ff0..a011454331022cd00d0b9942aca93c828b13ee36 100644
+index 559938edb46776f887c65d8b6676e189a5e27ff0..ee7ca66eac2f275a9b9ed1de29b93adae700ad12 100644
 --- a/UsageNow/App/AppState.swift
 +++ b/UsageNow/App/AppState.swift
 @@ -23,6 +23,7 @@ final class AppState {
@@ -1860,7 +1885,33 @@ index 559938edb46776f887c65d8b6676e189a5e27ff0..a011454331022cd00d0b9942aca93c82
          self.telemetry = TelemetryReporter(client: client, preferences: analyticsPreferences, identity: identity, defaults: defaults)
          self.claudeLimits = claudeLimits
          self.claudeAccountLimits = claudeAccountLimits
-@@ -245,6 +247,7 @@ final class AppState {
+@@ -166,10 +168,11 @@ final class AppState {
+     nonisolated static func makeAccountProvider(_ account: ProviderAccount, claudeLimits: ClaudeAccountLimits, apiKeys: any APIKeyStoring) -> (any UsageProvider)? {
+         switch account.provider {
+         case .codex:
+-            return CodexProvider.reading(account)
++            return CodexProvider.reading(account, indexFolder: SessionIndexFolder.standard)
+         case .claudeCode:
+             let limits = claudeLimits.control(for: account)
+-            return ClaudeCodeProvider.reading(account, limitsClient: limits.client, limitsEnabled: limits.isEnabled)
++            return ClaudeCodeProvider.reading(account, limitsClient: limits.client, limitsEnabled: limits.isEnabled,
++                                              indexFolder: SessionIndexFolder.standard)
+         default:
+             return APIKeyProvider.connected(account.provider, keys: apiKeys)?.reading(account)
+         }
+@@ -192,8 +195,9 @@ final class AppState {
+             ]
+         }
+         return [
+-            CodexProvider(),
+-            ClaudeCodeProvider(limitsClient: claudeLimits?.client, limitsEnabled: claudeLimits?.isEnabled ?? FeatureSwitch(false)),
++            CodexProvider(indexFolder: SessionIndexFolder.standard),
++            ClaudeCodeProvider(limitsClient: claudeLimits?.client, limitsEnabled: claudeLimits?.isEnabled ?? FeatureSwitch(false),
++                               indexFolder: SessionIndexFolder.standard),
+             GeminiProvider(),
+             // Percentages and reset times only, so they survive a relaunch between app runs.
+             AntigravityProvider(
+@@ -245,6 +249,7 @@ final class AppState {
          applyAppearance()
          if preferences.privacyMode { publishWidget() }
          applyLimitNotifications()
@@ -1868,7 +1919,7 @@ index 559938edb46776f887c65d8b6676e189a5e27ff0..a011454331022cd00d0b9942aca93c82
          applyServiceStatusPreference()
          hotKey.action = { [weak self] in self?.toggleShortcutPanel() }
          applyPopoverShortcut()
-@@ -272,6 +275,10 @@ final class AppState {
+@@ -272,6 +277,10 @@ final class AppState {
              self?.publishWidget()
          })
          observe({ [preferences] in _ = preferences.notifiesAboutLimits }, apply: { [weak self] in self?.applyLimitNotifications() })
@@ -1879,7 +1930,7 @@ index 559938edb46776f887c65d8b6676e189a5e27ff0..a011454331022cd00d0b9942aca93c82
          observe({ [limitNotifier] in _ = limitNotifier.permission }, apply: { [weak self] in self?.notifyAboutLimits() })
          observe({ [preferences] in _ = preferences.notificationPolicy }, apply: { [weak self] in self?.notifyAboutLimits() })
          observe({ [preferences] in _ = preferences.financialPolicy }, apply: { [weak self] in self?.notifyAboutLimits() })
-@@ -373,6 +380,8 @@ final class AppState {
+@@ -373,6 +382,8 @@ final class AppState {
              + accounts.map { SourceKey(provider: $0.provider, account: $0.id).description })
          let keptRules = preferences.financialPolicy.rules.filter { valid.contains($0.key) }
          if keptRules != preferences.financialPolicy.rules { preferences.financialPolicy.rules = keptRules }
@@ -1888,7 +1939,7 @@ index 559938edb46776f887c65d8b6676e189a5e27ff0..a011454331022cd00d0b9942aca93c82
          // A removed account's menu bar choice falls back to the provider's own.
          let choice = preferences.menuBarChoice.validated(against: accounts)
          if choice != preferences.menuBarChoice { preferences.menuBarChoice = choice }
-@@ -495,8 +504,24 @@ final class AppState {
+@@ -495,8 +506,24 @@ final class AppState {
          }
      }
  
@@ -2133,11 +2184,54 @@ index 0000000000000000000000000000000000000000..4bfdc6b6e997b09b786075b186ce18c4
 +        parts.sort { $0.tokens == $1.tokens ? $0.provider < $1.provider : $0.tokens > $1.tokens }
 +    }
 +}
+diff --git a/UsageNow/Domain/AllTimeActivity.swift b/UsageNow/Domain/AllTimeActivity.swift
+index f41c333862f5a8a21b1aa73b92a1755c736efffc..ddb19bed3ef2d26fb523ad4b71e45a9c3e5725f4 100644
+--- a/UsageNow/Domain/AllTimeActivity.swift
++++ b/UsageNow/Domain/AllTimeActivity.swift
+@@ -1,17 +1,19 @@
+ import Foundation
+ 
+ /// A separate read keeps the rolling widget, quota and session caches intact.
++/// Claude Code and Codex share the index on disk with them.
+ enum AllTimeActivity {
+-    static func load(_ source: SourceKey, folder: String?, now: Date = .now) async throws -> ActivityHistory? {
++    static func load(_ source: SourceKey, folder: String?, now: Date = .now,
++                     indexFolder: URL? = SessionIndexFolder.standard) async throws -> ActivityHistory? {
+         let period = ActivityPeriod.allTime(now: now)
+         if source.account != nil && folder == nil { return nil }
+         switch source.provider {
+         case .codex:
+             let env = folder.map { CodexEnvironment.discover(environment: ["CODEX_HOME": $0]) } ?? .discover()
+-            return try CodexArchive.load(env, period: period, now: now)
++            return try CodexArchive.load(env, period: period, now: now, indexFolder: indexFolder)
+         case .claudeCode:
+             let env = folder.map { ClaudeCodeEnvironment.discover(environment: ["CLAUDE_CONFIG_DIR": $0]) } ?? .discover()
+-            return await ClaudeSessionReader().activity(roots: env.sessionRoots, period: period).history
++            return await ClaudeSessionReader(indexFolder: indexFolder).activity(roots: env.sessionRoots, period: period).history
+         case .antigravity:
+             let roots = AntigravityEnvironment.discover().conversationRoots
+             guard let records = try await AntigravityActivityReader().records(in: roots, period: period) else { return nil }
 diff --git a/UsageNow/Domain/CodexArchive.swift b/UsageNow/Domain/CodexArchive.swift
-index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..d7448c149c23b7261e4bfee06bd760be5e2462a9 100644
+index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..deb49850c4a8472e29b61b97a050173396add857 100644
 --- a/UsageNow/Domain/CodexArchive.swift
 +++ b/UsageNow/Domain/CodexArchive.swift
-@@ -17,8 +17,12 @@ struct CodexCoverage: Sendable, Equatable {
+@@ -4,7 +4,14 @@ import Foundation
+ private final class ArchiveParser {
+     var state = CodexSessionFileState()
+     let key: String
+-    init(_ key: String) { self.key = key }
++    private let untilFolder: Bool
++    /// Whether what was wanted from the archive is known before its end.
++    var isDone: Bool { untilFolder && state.folder != nil }
++
++    init(_ key: String, untilFolder: Bool) {
++        self.key = key
++        self.untilFolder = untilFolder
++    }
+ 
+     func fold(_ line: Data) {
+         CodexSessionParser.fold(line, into: &state, fileKey: key, since: Date(timeIntervalSince1970: 0))
+@@ -17,8 +24,12 @@ struct CodexCoverage: Sendable, Equatable {
      var inferredTokens: Int64 = 0
      var unpriced: Int64 = 0
      var skipped = 0
@@ -2150,15 +2244,93 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..d7448c149c23b7261e4bfee06bd760be
  }
  
  enum CodexArchive {
-@@ -27,6 +31,7 @@ enum CodexArchive {
+@@ -27,26 +38,62 @@ enum CodexArchive {
          let date: Date
          let model: String
          let tokens: Int64
 +        var folder: String? = nil
      }
  
-     static func read(_ file: URL) throws -> [ActivityRecord] {
-@@ -67,21 +72,32 @@ enum CodexArchive {
+-    static func read(_ file: URL) throws -> [ActivityRecord] {
+-        let compressed = file.pathExtension == "zst"
+-        let parser = ArchiveParser((compressed ? file.deletingPathExtension() : file).lastPathComponent)
+-        if compressed {
+-            let ok = lens_archive(file.path, Unmanaged.passUnretained(parser).toOpaque()) { context, bytes, size in
+-                guard let context, let bytes, !Task.isCancelled else { return 0 }
+-                let reader = Unmanaged<ArchiveParser>.fromOpaque(context).takeUnretainedValue()
+-                autoreleasepool { reader.fold(Data(bytes: bytes, count: size)) }
+-                return 1
+-            }
+-            guard ok == 1 else { throw CocoaError(.fileReadCorruptFile) }
+-        } else {
+-            _ = try JSONLReader.forEachLine(in: file, from: 0) { parser.fold($0) }
++    static func read(_ file: URL, index: SessionIndex<CodexSessionFileState>? = nil) throws -> [ActivityRecord] {
++        // A URL remembers these from when it was first asked.
++        var file = file
++        file.removeAllCachedResourceValues()
++        let values = try file.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey])
++        let session = SessionFile(url: file, size: UInt64(values.fileSize ?? 0), modificationDate: values.contentModificationDate ?? .distantPast)
++        return try file.pathExtension == "zst" ? readCompressed(session, index: index) : readPlain(session, index: index)
++    }
++
++    private static func readPlain(_ file: SessionFile, index: SessionIndex<CodexSessionFileState>?) throws -> [ActivityRecord] {
++        let key = file.url.lastPathComponent
++        let fold: (Data, inout CodexSessionFileState) -> Void = {
++            CodexSessionParser.fold($0, into: &$1, fileKey: key, since: Date(timeIntervalSince1970: 0))
++        }
++        let saved = index?.load(file.url, initial: CodexSessionFileState.init, fold: fold)
++        var reading = saved ?? FileReading(state: CodexSessionFileState())
++        try reading.update(from: file, initial: CodexSessionFileState.init, folder: CodexSessionFileState.codec.folder, fold: fold)
++        if let index, saved?.size != reading.size || saved?.modificationDate != reading.modificationDate,
++           SessionIndex.isWorthSaving(reading, savedOffset: saved?.offset ?? 0) {
++            index.save(reading, for: file.url)
++        }
++        return reading.state.countedRecords
++    }
++
++    /// An archive is complete when Codex writes it, so it is known whole or
++    /// not at all. Its folder is near the start.
++    private static func readCompressed(_ file: SessionFile, index: SessionIndex<CodexSessionFileState>?) throws -> [ActivityRecord] {
++        let identity = (try? FileManager.default.attributesOfItem(atPath: file.url.path)[.systemFileNumber] as? NSNumber)?.uint64Value
++        if let index, let saved = index.load(file.url, folder: { _ in try? decompress(file.url, untilFolder: true).folder }),
++           saved.size == file.size, saved.isContinued(by: file, identity: identity) {
++            return saved.state.countedRecords
+         }
+-        return parser.state.countedRecords
++        let state = try decompress(file.url)
++        index?.save(FileReading(identity: identity, offset: file.size, size: file.size, modificationDate: file.modificationDate,
++                                folderLine: state.folder.map { _ in .init(offset: 0, length: 0) }, state: state), for: file.url)
++        return state.countedRecords
+     }
+ 
+-    static func load(_ env: CodexEnvironment, period: ActivityPeriod, now: Date) throws -> ActivityHistory {
++    private static func decompress(_ file: URL, untilFolder: Bool = false) throws -> CodexSessionFileState {
++        let parser = ArchiveParser(file.deletingPathExtension().lastPathComponent, untilFolder: untilFolder)
++        let ok = lens_archive(file.path, Unmanaged.passUnretained(parser).toOpaque()) { context, bytes, size in
++            guard let context, let bytes, !Task.isCancelled else { return 0 }
++            let reader = Unmanaged<ArchiveParser>.fromOpaque(context).takeUnretainedValue()
++            autoreleasepool { reader.fold(Data(bytes: bytes, count: size)) }
++            return reader.isDone ? 0 : 1
++        }
++        guard ok == 1 || parser.isDone else { throw CocoaError(.fileReadCorruptFile) }
++        return parser.state
++    }
++
++    static func load(_ env: CodexEnvironment, period: ActivityPeriod, now: Date, indexFolder: URL? = nil) throws -> ActivityHistory {
++        let sessions = SessionIndex(CodexSessionFileState.codec, roots: env.sessionRoots, base: indexFolder)
++        sessions?.removeLeftovers()
+         var seen = Set<String>()
+         var records: [ActivityRecord] = []
+         var byThread: [String: Int64] = [:]
+@@ -60,28 +107,39 @@ enum CodexArchive {
+                 guard name.hasSuffix(".jsonl") || name.hasSuffix(".jsonl.zst"),
+                       (try? file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true else { continue }
+                 let id = String(name.components(separatedBy: ".jsonl")[0].suffix(36))
+-                guard let batch = try? read(file) else { skipped += 1; continue }
++                guard let batch = try? read(file, index: sessions) else { skipped += 1; continue }
+                 for record in batch where record.timestamp <= now && seen.insert(record.key).inserted {
+                     records.append(record)
+                     byThread[id, default: 0] += max(0, record.tokens)
                  }
              }
          }
@@ -2201,7 +2373,7 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..d7448c149c23b7261e4bfee06bd760be
          }
      }
  
-@@ -98,6 +114,10 @@ enum CodexArchive {
+@@ -98,6 +156,10 @@ enum CodexArchive {
          }
          var models = Dictionary(uniqueKeysWithValues: ActivitySummary(records: records, since: period.start, prices: prices)
              .models.map { ($0.id, $0) })
@@ -2212,7 +2384,7 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..d7448c149c23b7261e4bfee06bd760be
          var estimator = ModelPriceTable.Estimator(prices)
          let samples = records.filter { record in
              guard let split = record.breakdown, split.total > 0, let model = record.model,
-@@ -128,7 +148,11 @@ enum CodexArchive {
+@@ -128,7 +190,11 @@ enum CodexArchive {
              var model = models[thread.model] ?? ModelActivity(modelID: thread.model, totalTokens: 0, requests: 0)
              model.totalTokens += n
              model.isRequestCountKnown = false
@@ -2225,7 +2397,7 @@ index 9c2b1c2914d31713c2b4dd6c595ae97da7c7ce8c..d7448c149c23b7261e4bfee06bd760be
              guard let price = prices.price(for: thread.model, at: thread.date), !samples.isEmpty else {
                  coverage.unpriced += n
                  continue
-@@ -153,11 +177,13 @@ enum CodexArchive {
+@@ -153,11 +219,13 @@ enum CodexArchive {
              let output = r[2] + r[5] * price.longOutputMultiplier
              let unit = input * price.input + cache * (price.cacheRead ?? price.input) + output * price.output
              let estimate = Decimal(n) * unit / 1_000_000
@@ -3302,7 +3474,7 @@ index f9a1fe6f2affdca1f9053204d79848b43ea45e4e..6179c1b98e953429d79818d2e62fdb52
          let usedBefore = defaults.bool(forKey: "setup.completed.v1") || ["knownProviders", "enabledProviders", "telemetry.lastReportedVersion", Key.refreshInterval]
              .contains { defaults.object(forKey: $0) != nil }
 diff --git a/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift b/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift
-index 992735940dad0b7838442873e8ed009f92f4990b..89fd2a42d2fb6cb8abd3f59e9575b9fc5afafc5c 100644
+index 992735940dad0b7838442873e8ed009f92f4990b..ad405f7b14410647a1576c1adae03c23ff43dcf4 100644
 --- a/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift
 +++ b/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift
 @@ -12,6 +12,7 @@ actor AntigravityActivityReader {
@@ -3313,7 +3485,36 @@ index 992735940dad0b7838442873e8ed009f92f4990b..89fd2a42d2fb6cb8abd3f59e9575b9fc
      }
      private struct Scan {
          var rows: [Observation] = []
-@@ -69,26 +70,7 @@ actor AntigravityActivityReader {
+@@ -22,6 +23,8 @@ actor AntigravityActivityReader {
+         var period: ActivityPeriod
+         var records: [ActivityRecord]
+     }
++    private static let readBeforeRelief: UInt64 = 32 * 1024 * 1024
++
+     private var cache: [URL: DatabaseReadCache<Scan>] = [:]
+     /// Matching every request ever recorded against its copies is slow, and
+     /// gives the same answer until a database changes.
+@@ -47,11 +50,19 @@ actor AntigravityActivityReader {
+         let previous = last
+         last = nil
+         var changed = false
++        var unreturned: UInt64 = 0
+         var scans: [Scan] = []
+         for file in databases.sorted(by: { $0.path < $1.path }) {
+             let item = cache[file] ?? DatabaseReadCache<Scan>()
+             let scan = try item.value(database: file, period: period) {
+                 changed = true
++                // Rows hold whole conversations. The allocator keeps the freed
++                // copies, which added up to most of the app's peak memory.
++                unreturned += FileStamp.of(file)?.size ?? 0
++                if unreturned > Self.readBeforeRelief {
++                    unreturned = 0
++                    MemoryRelief.returnNow()
++                }
+                 return try Self.read(file)
+             }
+             cache[file] = item
+@@ -69,26 +80,7 @@ actor AntigravityActivityReader {
      }
  
      private static func read(_ file: URL) throws -> Scan {
@@ -3341,7 +3542,7 @@ index 992735940dad0b7838442873e8ed009f92f4990b..89fd2a42d2fb6cb8abd3f59e9575b9fc
      }
  
      private static func decode(_ file: URL, using db: ReadOnlyDatabase) throws -> Scan {
-@@ -97,10 +79,14 @@ actor AntigravityActivityReader {
+@@ -97,16 +89,23 @@ actor AntigravityActivityReader {
          let hasSteps = try db.hasTable("steps")
          guard hasGenerations || hasSteps else { return Scan() }
          var trajectory: Date?
@@ -3359,7 +3560,18 @@ index 992735940dad0b7838442873e8ed009f92f4990b..89fd2a42d2fb6cb8abd3f59e9575b9fc
          }
          let fallback = FileStamp.of(file)?.modified ?? .distantPast
          func entries(_ query: String, step: Bool) throws -> [(Int64, AntigravityUsageMetadata)] {
-@@ -125,7 +111,7 @@ actor AntigravityActivityReader {
+             try db.rows(query, bind: []) { row in
+-                guard let idx = row.integer(0), let bytes = row.data(1) else { throw AntigravityDecodeError.malformed }
+-                return (idx, try AntigravityUsageMetadata(data: bytes, step: step))
++                guard let idx = row.integer(0),
++                      let metadata = try row.withBytes(1, { try AntigravityUsageMetadata(data: $0, step: step) }) else {
++                    throw AntigravityDecodeError.malformed
++                }
++                return (idx, metadata)
+             }
+         }
+         let generations = hasGenerations ? try entries("SELECT idx, data FROM gen_metadata WHERE data IS NOT NULL ORDER BY idx", step: false) : []
+@@ -125,7 +124,7 @@ actor AntigravityActivityReader {
                          ?? (kind == "step" && (other?.modelID == id || id == 0) ? other?.model : nil)
                      scan.rows.append(Observation(ids: usage.ids, key: usage.ids.isEmpty ? "\(file.path):\(kind):\(idx):\(offset)" : "",
                          modelID: id, model: model, date: entry.date ?? trajectory ?? fallback,
@@ -3368,7 +3580,7 @@ index 992735940dad0b7838442873e8ed009f92f4990b..89fd2a42d2fb6cb8abd3f59e9575b9fc
                  }
              }
          }
-@@ -162,13 +148,15 @@ actor AntigravityActivityReader {
+@@ -162,13 +161,15 @@ actor AntigravityActivityReader {
              let rank = concrete != nil ? 4 : (learned != nil ? 3 : (mapped != nil ? 2 : (row.model == nil ? 0 : 1)))
              guard var merged = groups[group], let before = merged.record.breakdown else {
                  groups[group] = (ActivityRecord(key: row.ids.first ?? row.key, timestamp: row.date,
@@ -3402,8 +3614,52 @@ index f5958092a1ca146b8c52adf87020b0bf414a6d0e..56eee421888bd647ca226453cad2a63f
      init(data: Data, step: Bool) throws {
          let root = try Message(data)
          let entry = step ? root : try root.child(1)
+diff --git a/UsageNow/Providers/ClaudeCode/ClaudeCodeProvider.swift b/UsageNow/Providers/ClaudeCode/ClaudeCodeProvider.swift
+index 737ffe02d4bedddc2e53aa101b4f490968c788d1..5ce40ac728a60d4dfe0be3fc6c86181c5c71af04 100644
+--- a/UsageNow/Providers/ClaudeCode/ClaudeCodeProvider.swift
++++ b/UsageNow/Providers/ClaudeCode/ClaudeCodeProvider.swift
+@@ -14,7 +14,7 @@ struct ClaudeCodeProvider: UsageProvider {
+     let account: ProviderAccount?
+ 
+     private let discover: @Sendable () -> ClaudeCodeEnvironment
+-    private let sessions = ClaudeSessionReader()
++    private let sessions: ClaudeSessionReader
+     private let limitsClient: ClaudeUsageLimitsClient?
+     private let limitsEnabled: FeatureSwitch
+     private let now: @Sendable () -> Date
+@@ -26,8 +26,10 @@ struct ClaudeCodeProvider: UsageProvider {
+         limitsClient: ClaudeUsageLimitsClient? = nil,
+         limitsEnabled: FeatureSwitch = FeatureSwitch(false),
+         now: @escaping @Sendable () -> Date = { .now },
+-        calendar: Calendar = .autoupdatingCurrent
++        calendar: Calendar = .autoupdatingCurrent,
++        indexFolder: URL? = nil
+     ) {
++        sessions = ClaudeSessionReader(indexFolder: indexFolder)
+         self.account = account
+         self.discover = discover
+         self.limitsClient = limitsClient
+@@ -42,14 +44,16 @@ struct ClaudeCodeProvider: UsageProvider {
+     static func reading(
+         _ account: ProviderAccount,
+         limitsClient: ClaudeUsageLimitsClient? = nil,
+-        limitsEnabled: FeatureSwitch = FeatureSwitch(false)
++        limitsEnabled: FeatureSwitch = FeatureSwitch(false),
++        indexFolder: URL? = nil
+     ) -> ClaudeCodeProvider {
+         let folder = account.folder ?? ""
+         return ClaudeCodeProvider(
+             account: account,
+             discover: { .discover(environment: ["CLAUDE_CONFIG_DIR": folder]) },
+             limitsClient: limitsClient,
+-            limitsEnabled: limitsEnabled
++            limitsEnabled: limitsEnabled,
++            indexFolder: indexFolder
+         )
+     }
+ 
 diff --git a/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift b/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
-index c38598d0e5b52cf1689015c20b89147bd309ec76..352c5b872bb72a7218dd0e3f9efaa6e9633f02eb 100644
+index c38598d0e5b52cf1689015c20b89147bd309ec76..2cbcf46311ff4b40747e11cecba55a3864f114cc 100644
 --- a/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
 +++ b/UsageNow/Providers/ClaudeCode/ClaudeSessionReader.swift
 @@ -4,7 +4,7 @@ import Foundation
@@ -3415,7 +3671,27 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..352c5b872bb72a7218dd0e3f9efaa6e9
  /// file contents are never decoded or kept.
  ///
  /// Claude Code writes one line per content block of a response, repeating
-@@ -35,12 +35,13 @@ struct ClaudeSessionReader: Sendable {
+@@ -23,24 +23,37 @@ struct ClaudeSessionReader: Sendable {
+ 
+     private let cache = IncrementalFileCache<ClaudeSessionFileState>()
+     private let memo = ReadingMemo<Result>()
++    private let indexFolder: URL?
++
++    /// - Parameter indexFolder: Where to remember what was read between
++    ///   launches; `nil` to read everything again.
++    init(indexFolder: URL? = nil) { self.indexFolder = indexFolder }
+ 
+     func activity(roots: [URL], period: ActivityPeriod) async -> Result {
+         let since = period.start
+         let files = SessionFileFinder.jsonlFiles(in: roots, modifiedSince: since)
+-        if let known = memo.value(files: files, period: period) { return known }
++        let index = SessionIndex(ClaudeSessionFileState.codec, roots: roots, base: indexFolder)
+         await cache.retain(only: Set(files.map(\.url)))
++        if let index { await cache.maintain(index) }
++        if let known = memo.value(files: files, period: period) { return known }
+         var isComplete = true
+ 
+         var batches: [[ActivityRecord]] = []
          var hits: [String: ClaudeLimitHit] = [:]
          for file in files {
              let key = file.url.lastPathComponent
@@ -3423,14 +3699,29 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..352c5b872bb72a7218dd0e3f9efaa6e9
              do {
                  let state = try await cache.state(
                      for: file,
++                    index: index,
                      initial: { ClaudeSessionFileState() },
-                     prune: { $0.records.discard(before: since) },
+-                    prune: { $0.records.discard(before: since) },
 -                    fold: { line, state in ClaudeSessionParser.fold(line, into: &state, fileKey: key, since: since) }
-+                    fold: { line, state in ClaudeSessionParser.fold(line, into: &state, fileKey: key, directories: directories, since: since) }
++                    // The index serves All Time as well, so it needs every record.
++                    prune: { if index == nil { $0.records.discard(before: since) } },
++                    fold: { line, state in
++                        ClaudeSessionParser.fold(line, into: &state, fileKey: key, directories: directories,
++                                                 since: index == nil ? since : Date(timeIntervalSince1970: 0))
++                    }
                  )
                  batches.append(state.records)
                  for hit in state.limitHits.values where hit.observedAt >= (hits[hit.window.id]?.observedAt ?? .distantPast) {
-@@ -67,6 +68,39 @@ struct ClaudeSessionReader: Sendable {
+@@ -52,7 +65,7 @@ struct ClaudeSessionReader: Sendable {
+             }
+         }
+         // Joined rather than copied into one array of a month of records.
+-        let records = CanonicalRecords(batches.joined())
++        let records = CanonicalRecords(batches.joined(), since: since)
+         let result = Result(
+             activity: ActivitySummary(records: records, since: period.today),
+             history: ActivityHistory(records: records, period: period),
+@@ -67,6 +80,67 @@ struct ClaudeSessionReader: Sendable {
  struct ClaudeSessionFileState: Sendable {
      var records: [ActivityRecord] = []
      var limitHits: [String: ClaudeLimitHit] = [:]
@@ -3467,10 +3758,38 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..352c5b872bb72a7218dd0e3f9efaa6e9
 +            }
 +        }, as: UTF16.self)
 +    }
++}
++
++extension ClaudeSessionFileState {
++    static let codec = SessionIndexCodec<ClaudeSessionFileState>(
++        name: "claude",
++        version: 1,
++        folder: { $0.folder },
++        encode: { state, writer in
++            writer.write(state.isFolderConfirmed)
++            try writer.write(state.records)
++            writer.write(UInt64(state.limitHits.count))
++            for hit in state.limitHits.values {
++                writer.write(String(decoding: try JSONEncoder().encode(hit.window), as: UTF8.self))
++                writer.write(hit.observedAt)
++            }
++        },
++        decode: { reader, folder in
++            var state = ClaudeSessionFileState()
++            state.folder = folder
++            state.isFolderConfirmed = try reader.readBool()
++            state.records = try reader.readRecords(folder: folder)
++            for _ in 0..<(try reader.readCount()) {
++                let window = try JSONDecoder().decode(UsageWindow.self, from: Data(try reader.readString().utf8))
++                state.limitHits[window.id] = ClaudeLimitHit(window: window, observedAt: try reader.readDate())
++            }
++            return state
++        }
++    )
  }
  
  /// A limit Claude Code reported reaching, from the notice it records when it
-@@ -87,7 +121,8 @@ enum ClaudeSessionParser {
+@@ -87,7 +161,8 @@ enum ClaudeSessionParser {
  
      private static let quotaLimitsMarker = Data(#""quotaLimits""#.utf8)
  
@@ -3480,7 +3799,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..352c5b872bb72a7218dd0e3f9efaa6e9
          if line.contains(quotaLimitsMarker) {
              foldLimitHit(line, into: &state)
          }
-@@ -106,12 +141,14 @@ enum ClaudeSessionParser {
+@@ -106,12 +181,14 @@ enum ClaudeSessionParser {
          // The copies written per content block follow each other. Only the
          // first is ever counted, so the others aren't worth keeping.
          guard state.records.last?.key != key else { return }
@@ -3496,7 +3815,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..352c5b872bb72a7218dd0e3f9efaa6e9
          ))
      }
  }
-@@ -155,8 +192,14 @@ private struct ClaudeSessionLine: Decodable {
+@@ -155,8 +232,14 @@ private struct ClaudeSessionLine: Decodable {
      }
  
      struct Usage: Decodable {
@@ -3511,7 +3830,7 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..352c5b872bb72a7218dd0e3f9efaa6e9
          var cache_read_input_tokens: Int64?
          var output_tokens: Int64?
  
-@@ -172,14 +215,16 @@ private struct ClaudeSessionLine: Decodable {
+@@ -172,14 +255,16 @@ private struct ClaudeSessionLine: Decodable {
  
          /// The split Claude records, kept apart because each part is priced
          /// differently: a cache read costs a tenth of fresh input, a cache
@@ -3531,18 +3850,55 @@ index c38598d0e5b52cf1689015c20b89147bd309ec76..352c5b872bb72a7218dd0e3f9efaa6e9
              )
          }
      }
-@@ -187,5 +232,6 @@ private struct ClaudeSessionLine: Decodable {
+@@ -187,5 +272,6 @@ private struct ClaudeSessionLine: Decodable {
      var type: String?
      var timestamp: String?
      var requestId: String?
 +    var cwd: String?
      var message: Message?
  }
+diff --git a/UsageNow/Providers/Codex/CodexProvider.swift b/UsageNow/Providers/Codex/CodexProvider.swift
+index 0f72626f85f317a1b3ffadad46463fd86525ede6..107c5113ebfa2e6c3ea4701dc81a445dc48d1691 100644
+--- a/UsageNow/Providers/Codex/CodexProvider.swift
++++ b/UsageNow/Providers/Codex/CodexProvider.swift
+@@ -19,7 +19,7 @@ struct CodexProvider: UsageProvider {
+ 
+     private let discover: @Sendable () -> CodexEnvironment
+     private let appServer: AppServerFetch?
+-    private let sessions = CodexSessionReader()
++    private let sessions: CodexSessionReader
+     private let quota = QuotaCache<CodexAppServerClient.Outcome>()
+     private let now: @Sendable () -> Date
+     private let calendar: Calendar
+@@ -30,8 +30,10 @@ struct CodexProvider: UsageProvider {
+         discover: @escaping @Sendable () -> CodexEnvironment = { .discover() },
+         appServer: AppServerFetch? = CodexProvider.liveAppServer,
+         now: @escaping @Sendable () -> Date = { .now },
+-        calendar: Calendar = .autoupdatingCurrent
++        calendar: Calendar = .autoupdatingCurrent,
++        indexFolder: URL? = nil
+     ) {
++        sessions = CodexSessionReader(indexFolder: indexFolder)
+         self.account = account
+         self.discover = discover
+         self.appServer = appServer
+@@ -41,9 +43,9 @@ struct CodexProvider: UsageProvider {
+ 
+     /// An added account: Codex as it runs with `CODEX_HOME` set to the
+     /// account's folder.
+-    static func reading(_ account: ProviderAccount) -> CodexProvider {
++    static func reading(_ account: ProviderAccount, indexFolder: URL? = nil) -> CodexProvider {
+         let folder = account.folder ?? ""
+-        return CodexProvider(account: account, discover: { .discover(environment: ["CODEX_HOME": folder]) })
++        return CodexProvider(account: account, discover: { .discover(environment: ["CODEX_HOME": folder]) }, indexFolder: indexFolder)
+     }
+ 
+     static let liveAppServer: AppServerFetch = { environment in
 diff --git a/UsageNow/Providers/Codex/CodexSessionReader.swift b/UsageNow/Providers/Codex/CodexSessionReader.swift
-index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..4689eafdd0a28ed3765c00312f39972315534ffa 100644
+index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..08788b0e9658e04dd7b57f52b775033bbfe82317 100644
 --- a/UsageNow/Providers/Codex/CodexSessionReader.swift
 +++ b/UsageNow/Providers/Codex/CodexSessionReader.swift
-@@ -3,7 +3,8 @@ import Foundation
+@@ -3,9 +3,10 @@ import Foundation
  /// Reads local activity and the latest recorded rate limits from
  /// Codex session files (`sessions/**/rollout-*.jsonl`).
  ///
@@ -3550,9 +3906,60 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..4689eafdd0a28ed3765c00312f399723
 +/// Only token counts, model identifiers, rate-limit fields, and the session's
 +/// folder are decoded.
  /// Lines holding conversation content are skipped without being decoded,
- /// and nothing read here is stored beyond in-memory aggregates.
+-/// and nothing read here is stored beyond in-memory aggregates.
++/// and nothing read here is stored beyond the counts in `SessionIndex`.
  struct CodexSessionReader: Sendable {
-@@ -88,6 +89,8 @@ struct CodexSessionFileState: Sendable {
+     struct Result: Sendable, Equatable {
+         /// Today's activity.
+@@ -17,13 +18,20 @@ struct CodexSessionReader: Sendable {
+ 
+     private let cache = IncrementalFileCache<CodexSessionFileState>()
+     private let memo = ReadingMemo<Result>()
++    private let indexFolder: URL?
++
++    /// - Parameter indexFolder: Where to remember what was read between
++    ///   launches; `nil` to read everything again.
++    init(indexFolder: URL? = nil) { self.indexFolder = indexFolder }
+ 
+     /// Activity over `period`, from files modified since it began.
+     func activity(roots: [URL], period: ActivityPeriod) async -> Result {
+         let since = period.start
+         let files = SessionFileFinder.jsonlFiles(in: roots, modifiedSince: since)
+-        if let known = memo.value(files: files, period: period) { return known }
++        let index = SessionIndex(CodexSessionFileState.codec, roots: roots, base: indexFolder)
+         await cache.retain(only: Set(files.map(\.url)))
++        if let index { await cache.maintain(index) }
++        if let known = memo.value(files: files, period: period) { return known }
+         var isComplete = true
+ 
+         var states: [CodexSessionFileState] = []
+@@ -32,9 +40,14 @@ struct CodexSessionReader: Sendable {
+             do {
+                 let state = try await cache.state(
+                     for: file,
++                    index: index,
+                     initial: { CodexSessionFileState() },
+-                    prune: { $0.discardRecords(before: since) },
+-                    fold: { line, state in CodexSessionParser.fold(line, into: &state, fileKey: key, since: since) }
++                    // The index serves All Time as well, so it needs every record.
++                    prune: { if index == nil { $0.discardRecords(before: since) } },
++                    fold: { line, state in
++                        CodexSessionParser.fold(line, into: &state, fileKey: key,
++                                                since: index == nil ? since : Date(timeIntervalSince1970: 0))
++                    }
+                 )
+                 states.append(state)
+             } catch {
+@@ -44,7 +57,7 @@ struct CodexSessionReader: Sendable {
+         }
+ 
+         // Joined rather than copied into one array of a month of records.
+-        let records = CanonicalRecords(states.map(\.countedRecords).joined())
++        let records = CanonicalRecords(states.map(\.countedRecords).joined(), since: since)
+         var activity = ActivitySummary(records: records, since: period.today)
+         if let latest = states.compactMap(\.latestModel).max(by: { $0.date < $1.date }) {
+             activity.latestModel = latest.model
+@@ -88,6 +101,8 @@ struct CodexSessionFileState: Sendable {
      var lastLegacyTotal: Int64?
      var latestModel: (model: String, date: Date)?
      var latestRateLimits: CodexRateLimitSnapshot?
@@ -3561,15 +3968,61 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..4689eafdd0a28ed3765c00312f399723
  
      /// Prefers per-response records; falls back to legacy events only for
      /// files that have none, so a response is never counted twice.
-@@ -103,6 +106,7 @@ struct CodexSessionFileState: Sendable {
+@@ -101,8 +116,53 @@ struct CodexSessionFileState: Sendable {
+     }
+ }
  
++extension CodexSessionFileState {
++    static let codec = SessionIndexCodec<CodexSessionFileState>(
++        name: "codex",
++        version: 1,
++        folder: { $0.folder },
++        encode: { state, writer in
++            try writer.write(state.usageRecords)
++            try writer.write(state.legacyRecords)
++            writer.write(state.lastLegacyTotal)
++            writer.write(state.latestModel?.model)
++            writer.write(state.latestModel?.date)
++            writer.write(state.latestRateLimits != nil)
++            guard let limits = state.latestRateLimits else { return }
++            writer.write(limits.capturedAt)
++            writer.write(limits.planType)
++            writer.write(UInt64(limits.windows.count))
++            for window in limits.windows {
++                writer.write(window.usedPercent)
++                writer.write(window.durationMinutes.map(Int64.init))
++                writer.write(window.resetsAt)
++            }
++        },
++        decode: { reader, folder in
++            var state = CodexSessionFileState()
++            state.folder = folder
++            state.usageRecords = try reader.readRecords(folder: folder)
++            state.legacyRecords = try reader.readRecords(folder: folder)
++            state.lastLegacyTotal = try reader.readOptionalInteger()
++            let model = try reader.readOptionalString(), date = try reader.readOptionalDate()
++            if let model, let date { state.latestModel = (model, date) }
++            guard try reader.readBool() else { return state }
++            var limits = CodexRateLimitSnapshot(windows: [], planType: nil, capturedAt: try reader.readDate())
++            limits.planType = try reader.readOptionalString()
++            for _ in 0..<(try reader.readCount()) {
++                limits.windows.append(.init(usedPercent: try reader.readDouble(),
++                                            durationMinutes: try reader.readOptionalInteger().map(Int.init),
++                                            resetsAt: try reader.readOptionalDate()))
++            }
++            state.latestRateLimits = limits
++            return state
++        }
++    )
++}
++
  enum CodexSessionParser {
      private static let tokenMarker = Data(#""token_"#.utf8)
 +    private static let sessionMarker = Data(#""type":"session_meta""#.utf8)
      private static let turnContextMarker = Data(#""turn_context""#.utf8)
      private static let decoder = JSONDecoder()
      /// Conversation content and compacted history — most of a session file's
-@@ -117,6 +121,13 @@ enum CodexSessionParser {
+@@ -117,6 +177,13 @@ enum CodexSessionParser {
          // Cheap filters: only a few record types are relevant.
          let head = line.prefix(headLength)
          guard !contentTypes.contains(where: { head.contains($0) }) else { return }
@@ -3583,7 +4036,7 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..4689eafdd0a28ed3765c00312f399723
          guard line.contains(tokenMarker) || line.contains(turnContextMarker) else { return }
          guard let record = try? decoder.decode(CodexSessionLine.self, from: line),
                let timestamp = SessionTimestamp.parse(record.timestamp) else { return }
-@@ -133,10 +144,12 @@ enum CodexSessionParser {
+@@ -133,10 +200,12 @@ enum CodexSessionParser {
                  timestamp: timestamp,
                  tokens: total,
                  model: state.usageRecords.sharing(payload?.model ?? state.latestModel?.model),
@@ -3597,7 +4050,7 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..4689eafdd0a28ed3765c00312f399723
              if let model = payload?.model, !model.isEmpty, timestamp >= (state.latestModel?.date ?? .distantPast) {
                  state.latestModel = (model, timestamp)
              }
-@@ -160,7 +173,8 @@ enum CodexSessionParser {
+@@ -160,7 +229,8 @@ enum CodexSessionParser {
                  timestamp: timestamp,
                  tokens: last,
                  model: state.latestModel?.model,
@@ -3607,7 +4060,7 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..4689eafdd0a28ed3765c00312f399723
              ))
  
          default:
-@@ -169,6 +183,11 @@ enum CodexSessionParser {
+@@ -169,6 +239,11 @@ enum CodexSessionParser {
      }
  }
  
@@ -3619,7 +4072,7 @@ index 3bd8328a4dfec374aec01c6fd632fae7df4762dc..4689eafdd0a28ed3765c00312f399723
  /// The subset of a Codex session line Token Lens reads. Every field is
  /// optional so schema changes degrade gracefully.
  private struct CodexSessionLine: Decodable {
-@@ -177,6 +196,7 @@ private struct CodexSessionLine: Decodable {
+@@ -177,6 +252,7 @@ private struct CodexSessionLine: Decodable {
          var response_id: String?
          var usage: TokenUsage?
          var model: String?
@@ -3667,8 +4120,297 @@ index 4aa5d6989470d97ab7281a9520cebc0277e41b8a..16bb967ca2a13056dd4a15ecb44f22a9
  
      /// Everything billed as input: fresh tokens plus cache writes and reads.
      var inputTokens: Int64? {
+diff --git a/UsageNow/Providers/Shared/ByteSearch.c b/UsageNow/Providers/Shared/ByteSearch.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..6f93e8479e1a60bfdfae70e76b7f3e855ccd05f4
+--- /dev/null
++++ b/UsageNow/Providers/Shared/ByteSearch.c
+@@ -0,0 +1,30 @@
++// In C because a Swift loop over vectors is only fast with the optimizer on:
++// in a Debug build it takes many times longer than memmem.
++#include <stdint.h>
++#include <string.h>
++#include "../../../Config/LensArchive.h"
++
++typedef uint8_t bytes16 __attribute__((vector_size(16)));
++
++int lens_contains(const unsigned char *data, size_t size, const unsigned char *marker, size_t length) {
++    if (length == 0) return 1;
++    if (size < length) return 0;
++    const unsigned char first = marker[0], last = marker[length - 1];
++    // Every place the marker could start at.
++    const size_t places = size - length + 1;
++    size_t at = 0;
++    for (; at + 16 <= places; at += 16) {
++        bytes16 starts, ends;
++        memcpy(&starts, data + at, 16);
++        memcpy(&ends, data + at + length - 1, 16);
++        const bytes16 match = (bytes16)(starts == first) & (bytes16)(ends == last);
++        uint64_t half[2];
++        memcpy(half, &match, 16);
++        if ((half[0] | half[1]) == 0) continue;
++        for (size_t i = 0; i < 16; ++i)
++            if (match[i] && memcmp(data + at + i, marker, length) == 0) return 1;
++    }
++    for (; at < places; ++at)
++        if (data[at] == first && memcmp(data + at, marker, length) == 0) return 1;
++    return 0;
++}
+diff --git a/UsageNow/Providers/Shared/IncrementalFileCache.swift b/UsageNow/Providers/Shared/IncrementalFileCache.swift
+index 5e655fd815b7a0dd624434d3cc6c297c680a8b21..c076ef7642330788ad06b41e8d98a454d2c3e9f9 100644
+--- a/UsageNow/Providers/Shared/IncrementalFileCache.swift
++++ b/UsageNow/Providers/Shared/IncrementalFileCache.swift
+@@ -1,3 +1,4 @@
++import CryptoKit
+ import Foundation
+ 
+ /// A session file with the attributes used to detect changes.
+@@ -7,76 +8,143 @@ struct SessionFile: Sendable, Hashable {
+     var modificationDate: Date
+ }
+ 
++extension FileReading {
++    /// Folds lines appended to `file` since the last read into the state.
++    ///
++    /// Unchanged files aren't touched. A file that shrank was replaced or
++    /// rewritten, so it's parsed again from the start.
++    ///
++    /// - Parameter folder: The folder a state names. Pass it to have the
++    ///   line it came from remembered.
++    mutating func update(
++        from file: SessionFile,
++        initial: () -> State,
++        folder: ((State) -> String?)? = nil,
++        fold: (Data, inout State) -> Void
++    ) throws {
++        // Same-size rewrites, atomic replacements and truncate-then-grow
++        // must not reuse offsets from a different session.
++        let identity = (try? FileManager.default.attributesOfItem(atPath: file.url.path)[.systemFileNumber] as? NSNumber)?.uint64Value
++        if !isContinued(by: file, identity: identity) { self = FileReading(identity: identity, state: initial()) }
++        guard size != file.size || modificationDate != file.modificationDate else { return }
++        var known = folder?(state)
++        var line: Line?
++        offset = try JSONLReader.forEachLocatedLine(in: file.url, from: offset) { bytes, start in
++            fold(bytes, &state)
++            if let folder, let named = folder(state), named != known {
++                known = named
++                line = Line(offset: start, length: bytes.count)
++            }
++        }
++        folderLine = line ?? folderLine
++        boundary = Self.boundary(in: file.url, at: offset)
++        size = file.size
++        modificationDate = file.modificationDate
++    }
++
++    /// Whether `file` is the one read before, at most with lines added.
++    func isContinued(by file: SessionFile, identity: UInt64?) -> Bool {
++        if self.identity != identity || file.size < size { return false }
++        if file.size == size { return file.modificationDate == modificationDate }
++        return boundary == Self.boundary(in: file.url, at: offset)
++    }
++
++    /// A small fingerprint of the last complete bytes. No session contents
++    /// are retained, even when an incomplete line follows them.
++    private static func boundary(in url: URL, at offset: UInt64) -> UInt64? {
++        guard offset > 0, let file = try? FileHandle(forReadingFrom: url) else { return nil }
++        defer { try? file.close() }
++        let count = min(offset, 256)
++        do {
++            try file.seek(toOffset: offset - count)
++            guard let bytes = try file.read(upToCount: Int(count)) else { return nil }
++            // Not `hashValue`, which differs from launch to launch.
++            return SHA256.hash(data: bytes).prefix(8).reduce(0) { $0 << 8 | UInt64($1) }
++        } catch { return nil }
++    }
++}
++
++extension SessionIndex {
++    /// What the index knows about `file`, with its folder read back from it.
++    func load(_ file: URL, initial: () -> State, fold: (Data, inout State) -> Void) -> FileReading<State>? {
++        load(file) { line in
++            guard line.length > 0, line.length <= JSONLReader.defaultMaxLineBytes,
++                  let handle = try? FileHandle(forReadingFrom: file) else { return nil }
++            defer { try? handle.close() }
++            guard (try? handle.seek(toOffset: line.offset)) != nil,
++                  let bytes = try? handle.read(upToCount: line.length), bytes.count == line.length else { return nil }
++            var state = initial()
++            fold(bytes, &state)
++            return codec.folder(state)
++        }
++    }
++}
++
+ /// Remembers how far each file was read and the state derived from it, so
+-/// a refresh only parses lines appended since the previous one.
++/// a refresh only parses lines appended since the previous one. With a
++/// `SessionIndex`, that lasts beyond a launch.
+ ///
+ /// Parsing happens on this actor, never on the main actor.
+ actor IncrementalFileCache<State: Sendable> {
+-    private struct Entry {
+-        var identity: UInt64?
+-        var boundary: Int?
+-        var offset: UInt64
+-        var size: UInt64
+-        var modificationDate: Date
+-        var state: State
+-    }
+-
+-    private var entries: [URL: Entry] = [:]
++    private var entries: [URL: FileReading<State>] = [:]
++    /// How much of each file the index covers, for those it doesn't cover fully.
++    private var unsaved: [URL: UInt64] = [:]
++    private var lastCleanup: Date?
+ 
+     /// Folds lines appended to `file` since the last read into its state.
+-    ///
+-    /// Unchanged files aren't touched. A file that shrank was replaced or
+-    /// rewritten, so it's parsed again from the start.
+     func state(
+         for file: SessionFile,
++        index: SessionIndex<State>? = nil,
+         initial: @Sendable () -> State,
+-        prune: @Sendable (inout State) -> Void,
++        prune: @Sendable (inout State) -> Void = { _ in },
+         fold: @Sendable (Data, inout State) -> Void
+     ) throws -> State {
+         // Taken out while it changes, so appending a line doesn't first copy
+         // everything known about the file. If reading fails the entry is gone
+         // and the next refresh starts the file over.
+-        var entry = entries.removeValue(forKey: file.url)
+-        // Same-size rewrites, atomic replacements and truncate-then-grow
+-        // must not reuse offsets from a different session.
+-        let identity = (try? FileManager.default.attributesOfItem(atPath: file.url.path)[.systemFileNumber] as? NSNumber)?.uint64Value
+-        if let existing = entry, existing.identity != identity || file.size < existing.size
+-            || (file.size == existing.size && file.modificationDate != existing.modificationDate)
+-            || (file.size > existing.size && existing.boundary != Self.boundary(in: file.url, at: existing.offset)) {
+-            entry = nil
+-        }
+-        var current = entry ?? Entry(identity: identity, boundary: nil, offset: 0, size: 0, modificationDate: .distantPast, state: initial())
+-        entry = nil
+-
+-        if current.size != file.size || current.modificationDate != file.modificationDate {
+-            current.offset = try JSONLReader.forEachLine(in: file.url, from: current.offset) { line in
+-                fold(line, &current.state)
+-            }
+-            current.identity = identity
+-            current.boundary = Self.boundary(in: file.url, at: current.offset)
+-            current.size = file.size
+-            current.modificationDate = file.modificationDate
++        var current: FileReading<State>
++        if let known = entries.removeValue(forKey: file.url) {
++            current = known
++        } else {
++            let saved = index?.load(file.url, initial: initial, fold: fold)
++            unsaved[file.url] = saved == nil ? 0 : nil
++            current = saved ?? FileReading(state: initial())
+         }
++        let before = (offset: current.offset, size: current.size, date: current.modificationDate)
++        try current.update(from: file, initial: initial, folder: index?.codec.folder, fold: fold)
+         prune(&current.state)
+         entries[file.url] = current
++        if let index {
++            if before.size != current.size || before.date != current.modificationDate {
++                // Read from the start again: the index is of no use.
++                let covered = current.offset < before.offset ? 0 : before.offset
++                unsaved[file.url] = min(unsaved[file.url] ?? covered, covered)
++            }
++            save(file.url, to: index)
++        }
+         return current.state
+     }
+ 
+-    /// A small in-memory fingerprint of the last complete bytes. No session
+-    /// contents are retained, even when an incomplete line follows them.
+-    private static func boundary(in url: URL, at offset: UInt64) -> Int? {
+-        guard offset > 0, let file = try? FileHandle(forReadingFrom: url) else { return nil }
+-        defer { try? file.close() }
+-        let count = min(offset, 256)
+-        do {
+-            try file.seek(toOffset: offset - count)
+-            return try file.read(upToCount: Int(count))?.hashValue
+-        } catch { return nil }
+-    }
+-
+     /// Forgets files that are no longer relevant, such as yesterday's sessions.
+     func retain(only files: Set<URL>) {
+         entries = entries.filter { files.contains($0.key) }
++        unsaved = unsaved.filter { files.contains($0.key) }
++    }
++
++    /// Writes readings of sessions that have been quiet since they were read,
++    /// and once a day removes those of deleted sessions.
++    func maintain(_ index: SessionIndex<State>, now: Date = .now) {
++        for file in unsaved.keys { save(file, to: index, now: now) }
++        if let lastCleanup, now.timeIntervalSince(lastCleanup) < 24 * 3600 { return }
++        lastCleanup = now
++        index.removeLeftovers(now: now)
++    }
++
++    private func save(_ file: URL, to index: SessionIndex<State>, now: Date = .now) {
++        guard let covered = unsaved[file], let reading = entries[file],
++              SessionIndex.isWorthSaving(reading, savedOffset: covered, now: now) else { return }
++        index.save(reading, for: file)
++        unsaved[file] = nil
+     }
+ }
+ 
+diff --git a/UsageNow/Providers/Shared/JSONLReader.swift b/UsageNow/Providers/Shared/JSONLReader.swift
+index cf405a111db0ee14e113eafe5f3b5a0d99435ced..40cbb9a662cb940399a331d46b4214a66a4a6ef7 100644
+--- a/UsageNow/Providers/Shared/JSONLReader.swift
++++ b/UsageNow/Providers/Shared/JSONLReader.swift
+@@ -17,6 +17,16 @@ enum JSONLReader {
+         from offset: UInt64,
+         maxLineBytes: Int = defaultMaxLineBytes,
+         _ body: (Data) -> Void
++    ) throws -> UInt64 {
++        try forEachLocatedLine(in: url, from: offset, maxLineBytes: maxLineBytes) { line, _ in body(line) }
++    }
++
++    /// Also passes the offset each line starts at.
++    static func forEachLocatedLine(
++        in url: URL,
++        from offset: UInt64,
++        maxLineBytes: Int = defaultMaxLineBytes,
++        _ body: (Data, UInt64) -> Void
+     ) throws -> UInt64 {
+         let handle = try FileHandle(forReadingFrom: url)
+         defer { try? handle.close() }
+@@ -50,7 +60,7 @@ enum JSONLReader {
+             var lineStart = 0
+             for newline in newlineOffsets(in: buffer, from: searchFrom) {
+                 if newline > lineStart, newline - lineStart <= maxLineBytes {
+-                    body(buffer[(base + lineStart)..<(base + newline)])
++                    body(buffer[(base + lineStart)..<(base + newline)], consumed)
+                 }
+                 consumed += UInt64(newline - lineStart + 1)
+                 lineStart = newline + 1
+@@ -106,14 +116,15 @@ enum JSONLReader {
+ }
+ 
+ extension Data {
+-    /// Whether `marker` appears anywhere in the data, via `memmem`. Used to
+-    /// skip lines before decoding them, so it runs on every line read.
++    /// Whether `marker` appears anywhere in the data. Used to skip lines
++    /// before decoding them, so it runs on every line read. `memmem` took
++    /// most of the time of a first read.
+     func contains(_ marker: Data) -> Bool {
+-        guard !marker.isEmpty else { return true }
+-        return withUnsafeBytes { haystack in
+-            marker.withUnsafeBytes { needle in
+-                guard let h = haystack.baseAddress, let n = needle.baseAddress else { return false }
+-                return memmem(h, haystack.count, n, needle.count) != nil
++        withUnsafeBytes { bytes in
++            marker.withUnsafeBytes { wanted in
++                guard let wantedBytes = wanted.bindMemory(to: UInt8.self).baseAddress else { return true }
++                guard let base = bytes.bindMemory(to: UInt8.self).baseAddress else { return false }
++                return lens_contains(base, bytes.count, wantedBytes, wanted.count) != 0
+             }
+         }
+     }
 diff --git a/UsageNow/Providers/Shared/ReadOnlyDatabase.swift b/UsageNow/Providers/Shared/ReadOnlyDatabase.swift
-index dd21306ff76ee72bdc37fbd2ba16f159558800f9..d298a0aff072fdb3a1a08f2eace75a797710c34c 100644
+index dd21306ff76ee72bdc37fbd2ba16f159558800f9..ed9a390411fc53c28425cc01b66520ab4f3efbf6 100644
 --- a/UsageNow/Providers/Shared/ReadOnlyDatabase.swift
 +++ b/UsageNow/Providers/Shared/ReadOnlyDatabase.swift
 @@ -4,7 +4,8 @@ import SQLite3
@@ -3681,7 +4423,22 @@ index dd21306ff76ee72bdc37fbd2ba16f159558800f9..d298a0aff072fdb3a1a08f2eace75a79
  /// Queries select the columns they need by name, so text a tool stores
  /// beside them — prompts, replies — is never read.
  final class ReadOnlyDatabase {
-@@ -99,4 +100,30 @@ final class ReadOnlyDatabase {
+@@ -36,6 +37,14 @@ final class ReadOnlyDatabase {
+             return Data(bytes: bytes, count: Int(sqlite3_column_bytes(statement, column)))
+         }
+ 
++        /// The column's bytes without a copy, for rows of many megabytes.
++        /// Only valid while `body` runs.
++        func withBytes<T>(_ column: Int32, _ body: (Data) throws -> T) rethrows -> T? {
++            guard let bytes = sqlite3_column_blob(statement, column) else { return nil }
++            return try body(Data(bytesNoCopy: UnsafeMutableRawPointer(mutating: bytes),
++                                 count: Int(sqlite3_column_bytes(statement, column)), deallocator: .none))
++        }
++
+         /// `nil` for NULL, so a missing field isn't mistaken for zero.
+         func integer(_ column: Int32) -> Int64? {
+             isNull(column) ? nil : sqlite3_column_int64(statement, column)
+@@ -99,4 +108,30 @@ final class ReadOnlyDatabase {
      func hasTable(_ name: String) throws -> Bool {
          try !rows("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", bind: [name]) { _ in true }.isEmpty
      }
@@ -3712,6 +4469,371 @@ index dd21306ff76ee72bdc37fbd2ba16f159558800f9..d298a0aff072fdb3a1a08f2eace75a79
 +        }
 +    }
  }
+diff --git a/UsageNow/Providers/Shared/SessionIndex.swift b/UsageNow/Providers/Shared/SessionIndex.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..007917f52a95f88220ab6ad92fd65a5715c1dd97
+--- /dev/null
++++ b/UsageNow/Providers/Shared/SessionIndex.swift
+@@ -0,0 +1,359 @@
++import CryptoKit
++import Foundation
++
++/// How far a session file was read and what was learned from it.
++struct FileReading<State: Sendable>: Sendable {
++    /// Where the line that named the session's folder is, so the folder can
++    /// be read from the session again instead of being written to the index.
++    struct Line: Sendable, Equatable {
++        var offset: UInt64
++        var length: Int
++    }
++
++    var identity: UInt64?
++    /// A fingerprint of the last bytes read.
++    var boundary: UInt64?
++    var offset: UInt64 = 0
++    var size: UInt64 = 0
++    var modificationDate: Date = .distantPast
++    var folderLine: Line?
++    var state: State
++}
++
++/// How a reader's state is written to the index.
++struct SessionIndexCodec<State: Sendable>: Sendable {
++    /// Names the reader's part of the index.
++    var name: String
++    /// Raise it when the parser learns something new from a line, so that
++    /// files are read again.
++    var version: Int
++    var folder: @Sendable (State) -> String?
++    var encode: @Sendable (State, inout SessionIndexWriter) throws -> Void
++    /// Records come back without a folder; the closure's argument is the one
++    /// read from the session.
++    var decode: @Sendable (inout SessionIndexReader, String?) throws -> State
++}
++
++enum SessionIndexFolder {
++    /// In Caches: everything here can be worked out from the sessions again.
++    /// None in unit tests, which run inside the app.
++    static var standard: URL? {
++        guard !UserDefaults.standard.bool(forKey: "UsageNowTesting"),
++              let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first,
++              let bundle = Bundle.main.bundleIdentifier else { return nil }
++        return caches.appending(path: bundle).appending(path: "SessionIndex", directoryHint: .isDirectory)
++    }
++}
++
++/// Remembers between launches how far each session file was read, so that a
++/// launch or All Time only reads what was added since.
++///
++/// Every session file has a small file of its own here, holding timestamps,
++/// response identifiers, model names and token counts. It never holds text
++/// from a session or the name of a folder: files are named after a hash of
++/// the session's path, and folders are read from the session again.
++///
++/// Nothing here is needed. A missing, damaged or outdated file only means
++/// that its session is read from the start.
++struct SessionIndex<State: Sendable>: Sendable {
++    /// What a session may grow before its reading is written again.
++    static var growthBeforeSaving: UInt64 { 4 * 1024 * 1024 }
++    /// How long a session has to be left alone for its reading to be written
++    /// before it has grown that much.
++    static var quietBeforeSaving: TimeInterval { 5 * 60 }
++    /// Indexes of folders not seen for this long are removed.
++    private static var unusedLifetime: TimeInterval { 60 * 24 * 3600 }
++
++    let codec: SessionIndexCodec<State>
++    private let base: URL
++    private let roots: [URL]
++    private let directory: URL
++
++    init?(_ codec: SessionIndexCodec<State>, roots: [URL], base: URL?) {
++        guard let base else { return nil }
++        self.codec = codec
++        self.base = base
++        self.roots = roots
++        directory = base.appending(path: "\(codec.name)-\(Self.hash(roots.map(\.path).joined(separator: "\n")))", directoryHint: .isDirectory)
++    }
++
++    /// Whether to write `reading` now. A session in use grows all the time;
++    /// writing it on every refresh would add up to gigabytes a day. What
++    /// isn't written is read again after a launch: at most a few megabytes
++    /// per session.
++    static func isWorthSaving(_ reading: FileReading<State>, savedOffset: UInt64, now: Date = .now) -> Bool {
++        reading.offset >= savedOffset + growthBeforeSaving
++            || now.timeIntervalSince(reading.modificationDate) >= quietBeforeSaving
++    }
++
++    // MARK: Files
++
++    func location(of file: URL) -> URL {
++        directory.appending(path: Self.hash(file.path), directoryHint: .notDirectory)
++    }
++
++    /// - Parameter folder: Reads the session's folder from its line again.
++    func load(_ file: URL, folder: (FileReading<State>.Line) -> String?) -> FileReading<State>? {
++        guard let data = try? Data(contentsOf: location(of: file)) else { return nil }
++        return try? decode(data, folder: folder)
++    }
++
++    func save(_ reading: FileReading<State>, for file: URL) {
++        do {
++            let data = try encode(reading)
++            let manager = FileManager.default
++            try manager.createDirectory(at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
++            let location = location(of: file)
++            try data.write(to: location, options: .atomic)
++            try manager.setAttributes([.posixPermissions: 0o600], ofItemAtPath: location.path)
++        } catch {
++            Log.provider.debug("Could not write a session index file")
++        }
++    }
++
++    /// Removes what is kept for sessions that no longer exist, and for
++    /// folders that haven't been read in a long time.
++    func removeLeftovers(now: Date = .now) {
++        let manager = FileManager.default
++        guard let kept = try? manager.contentsOfDirectory(atPath: directory.path) else { return }
++        var known = Set<String>()
++        for root in roots where manager.fileExists(atPath: root.path) {
++            guard manager.isReadableFile(atPath: root.path) else { return }
++            autoreleasepool {
++                let files = manager.enumerator(at: root, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles, .skipsPackageDescendants])
++                while let file = files?.nextObject() as? URL {
++                    if file.lastPathComponent.contains(".jsonl") { known.insert(Self.hash(file.path)) }
++                }
++            }
++        }
++        for name in kept where !known.contains(name) {
++            try? manager.removeItem(at: directory.appending(path: name))
++        }
++        try? manager.setAttributes([.modificationDate: now], ofItemAtPath: directory.path)
++        for other in (try? manager.contentsOfDirectory(at: base, includingPropertiesForKeys: [.contentModificationDateKey])) ?? [] {
++            guard let used = try? other.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate,
++                  now.timeIntervalSince(used) > Self.unusedLifetime else { continue }
++            try? manager.removeItem(at: other)
++        }
++    }
++
++    // MARK: Format
++
++    private static var magic: [UInt8] { Array("TLIX".utf8) }
++    private static var format: UInt64 { 1 }
++
++    func encode(_ reading: FileReading<State>) throws -> Data {
++        var writer = SessionIndexWriter()
++        writer.bytes += Self.magic
++        writer.write(Self.format)
++        writer.write(UInt64(codec.version))
++        writer.write(reading.identity)
++        writer.write(reading.boundary)
++        writer.write(reading.offset)
++        writer.write(reading.size)
++        writer.write(reading.modificationDate)
++        writer.write(reading.folderLine?.offset)
++        writer.write(UInt64(reading.folderLine?.length ?? 0))
++        try codec.encode(reading.state, &writer)
++        return Data(writer.bytes) + Data(SHA256.hash(data: writer.bytes))
++    }
++
++    func decode(_ data: Data, folder: (FileReading<State>.Line) -> String?) throws -> FileReading<State> {
++        let body = data.dropLast(SHA256.byteCount)
++        guard body.count > Self.magic.count, SHA256.hash(data: body) == data.suffix(SHA256.byteCount) else {
++            throw SessionIndexReader.Failure()
++        }
++        var reader = SessionIndexReader(bytes: [UInt8](body))
++        guard try reader.read(count: Self.magic.count) == Self.magic[...],
++              try reader.readNumber() == Self.format,
++              try reader.readNumber() == UInt64(codec.version) else { throw SessionIndexReader.Failure() }
++        let identity = try reader.readOptionalNumber()
++        let boundary = try reader.readOptionalNumber()
++        let offset = try reader.readNumber()
++        let size = try reader.readNumber()
++        let modificationDate = try reader.readDate()
++        let lineOffset = try reader.readOptionalNumber()
++        let lineLength = try reader.readCount()
++        let line = lineOffset.map { FileReading<State>.Line(offset: $0, length: lineLength) }
++        let name = line.flatMap(folder)
++        // The session no longer says what it did.
++        guard (line == nil) == (name == nil) else { throw SessionIndexReader.Failure() }
++        return FileReading(identity: identity, boundary: boundary, offset: offset, size: size,
++                           modificationDate: modificationDate, folderLine: line, state: try codec.decode(&reader, name))
++    }
++
++    private static func hash(_ text: String) -> String {
++        SHA256.hash(data: Data(text.utf8)).prefix(16).map { String(format: "%02x", $0) }.joined()
++    }
++}
++
++/// Writes the few kinds of values the index holds. Compact, because a month
++/// of sessions has a great many records.
++struct SessionIndexWriter {
++    /// A record the index has no place for.
++    struct Unsupported: Error {}
++
++    fileprivate(set) var bytes: [UInt8] = []
++
++    /// Seven bits per byte, lowest first.
++    mutating func write(_ value: UInt64) {
++        var rest = value
++        while rest >= 0x80 {
++            bytes.append(UInt8(truncatingIfNeeded: rest) | 0x80)
++            rest >>= 7
++        }
++        bytes.append(UInt8(rest))
++    }
++
++    mutating func write(_ value: Int64) { write(UInt64(bitPattern: value)) }
++
++    mutating func write(_ value: Bool) { bytes.append(value ? 1 : 0) }
++
++    mutating func write(_ value: Double) {
++        withUnsafeBytes(of: value.bitPattern.littleEndian) { bytes.append(contentsOf: $0) }
++    }
++
++    mutating func write(_ value: Date) { write(value.timeIntervalSinceReferenceDate) }
++
++    mutating func write(_ value: String) {
++        write(UInt64(value.utf8.count))
++        bytes.append(contentsOf: value.utf8)
++    }
++
++    mutating func write(_ value: UInt64?) {
++        write(value != nil)
++        if let value { write(value) }
++    }
++
++    mutating func write(_ value: Int64?) { write(value.map { UInt64(bitPattern: $0) }) }
++
++    mutating func write(_ value: Date?) {
++        write(value != nil)
++        if let value { write(value) }
++    }
++
++    mutating func write(_ value: String?) {
++        write(value != nil)
++        if let value { write(value) }
++    }
++
++    /// Records of one model response each. Only whether a record has a
++    /// folder is written, not which.
++    mutating func write(_ records: [ActivityRecord]) throws {
++        var models: [String: Int] = [:]
++        var names: [String] = []
++        for model in records.lazy.compactMap(\.model) where models[model] == nil {
++            models[model] = names.count
++            names.append(model)
++        }
++        write(UInt64(names.count))
++        for name in names { write(name) }
++        write(UInt64(records.count))
++        for record in records {
++            guard record.requests == 1, record.cost == nil else { throw Unsupported() }
++            write(record.key)
++            write(record.timestamp)
++            write(record.tokens)
++            write(UInt64(record.model.flatMap { models[$0] }.map { $0 + 1 } ?? 0))
++            bytes.append((record.breakdown == nil ? 0 : 1) | (record.folder == nil ? 0 : 2))
++            guard let split = record.breakdown else { continue }
++            write(split.input)
++            write(split.output)
++            write(split.cacheWrite)
++            write(split.cacheRead)
++            write(split.cacheWriteOneHour)
++        }
++    }
++}
++
++struct SessionIndexReader {
++    /// Not something this version of the app wrote.
++    struct Failure: Error {}
++
++    private let bytes: [UInt8]
++    private var position = 0
++
++    init(bytes: [UInt8]) { self.bytes = bytes }
++
++    mutating func read(count: Int) throws -> ArraySlice<UInt8> {
++        guard count >= 0, count <= bytes.count - position else { throw Failure() }
++        defer { position += count }
++        return bytes[position..<(position + count)]
++    }
++
++    mutating func readNumber() throws -> UInt64 {
++        var value: UInt64 = 0
++        var shift: UInt64 = 0
++        while shift < 64 {
++            guard position < bytes.count else { throw Failure() }
++            let byte = bytes[position]
++            position += 1
++            value |= UInt64(byte & 0x7F) << shift
++            if byte < 0x80 { return value }
++            shift += 7
++        }
++        throw Failure()
++    }
++
++    /// A number of things that follow, each at least a byte long, or the
++    /// length of a line.
++    mutating func readCount() throws -> Int {
++        guard let count = Int(exactly: try readNumber()) else { throw Failure() }
++        return count
++    }
++
++    mutating func readInteger() throws -> Int64 { Int64(bitPattern: try readNumber()) }
++
++    mutating func readBool() throws -> Bool { try read(count: 1).first == 1 }
++
++    mutating func readDouble() throws -> Double {
++        let bits = try read(count: 8).withUnsafeBytes { $0.loadUnaligned(as: UInt64.self) }
++        return Double(bitPattern: UInt64(littleEndian: bits))
++    }
++
++    mutating func readDate() throws -> Date { Date(timeIntervalSinceReferenceDate: try readDouble()) }
++
++    mutating func readString() throws -> String {
++        String(decoding: try read(count: try readCount()), as: UTF8.self)
++    }
++
++    mutating func readOptionalNumber() throws -> UInt64? { try readBool() ? try readNumber() : nil }
++
++    mutating func readOptionalInteger() throws -> Int64? { try readBool() ? try readInteger() : nil }
++
++    mutating func readOptionalDate() throws -> Date? { try readBool() ? try readDate() : nil }
++
++    mutating func readOptionalString() throws -> String? { try readBool() ? try readString() : nil }
++
++    mutating func readRecords(folder: String?) throws -> [ActivityRecord] {
++        let names = try (0..<readBoundedCount()).map { _ in try readString() }
++        let count = try readBoundedCount()
++        var records: [ActivityRecord] = []
++        records.reserveCapacity(count)
++        for _ in 0..<count {
++            let key = try readString()
++            let timestamp = try readDate()
++            let tokens = try readInteger()
++            let model = try readCount()
++            guard model <= names.count, let flags = try read(count: 1).first else { throw Failure() }
++            var split: TokenBreakdown?
++            if flags & 1 != 0 {
++                split = TokenBreakdown(input: try readInteger(), output: try readInteger(), cacheWrite: try readInteger(),
++                                       cacheRead: try readInteger(), cacheWriteOneHour: try readInteger())
++            }
++            guard flags & 2 == 0 || folder != nil else { throw Failure() }
++            records.append(ActivityRecord(key: key, timestamp: timestamp, tokens: tokens,
++                                          model: model == 0 ? nil : names[model - 1], breakdown: split,
++                                          folder: flags & 2 == 0 ? nil : folder))
++        }
++        return records
++    }
++
++    /// Never more than the bytes left, so a damaged count can't reserve
++    /// memory for billions of records.
++    private mutating func readBoundedCount() throws -> Int {
++        let count = try readCount()
++        guard count <= bytes.count - position else { throw Failure() }
++        return count
++    }
++}
 diff --git a/UsageNow/Providers/Warp/WarpActivityReader.swift b/UsageNow/Providers/Warp/WarpActivityReader.swift
 index a83492a1ccf21b2cc09ab1c015099e92d482d013..1346b18c82847a3b8e6ebb4400ed98b9e6bc2bb9 100644
 --- a/UsageNow/Providers/Warp/WarpActivityReader.swift
@@ -3777,6 +4899,22 @@ index e99fd98fda57b00b660c3f99e936ed6f95f5ed02..6a295f91eb2891d0accd130ab83d1b6c
      /// Token Lens has no windows to be "in front" with, but macOS counts it as
      /// frontmost while its menu bar window or Settings is open — and hides
      /// notifications from the frontmost app unless asked not to.
+diff --git a/UsageNow/Services/MemoryRelief.swift b/UsageNow/Services/MemoryRelief.swift
+index 9cfbac9133d7a30a3f637fc2a162b4f13a984b58..60645a2efe6149720780261f34265293bf8b9509 100644
+--- a/UsageNow/Services/MemoryRelief.swift
++++ b/UsageNow/Services/MemoryRelief.swift
+@@ -6,7 +6,8 @@ import Darwin
+ /// 100 MB more in Activity Monitor after reading a month of session files.
+ /// On a Mac with 8 GB, other apps need it more. Runs off the main actor.
+ enum MemoryRelief {
+-    static func returnFreedMemory() async {
+-        malloc_zone_pressure_relief(nil, 0)
+-    }
++    static func returnFreedMemory() async { returnNow() }
++
++    /// For a reader that isn't on the main actor and has more to read.
++    static func returnNow() { malloc_zone_pressure_relief(nil, 0) }
+ }
 diff --git a/UsageNow/Services/PrivacyPresentation.swift b/UsageNow/Services/PrivacyPresentation.swift
 index 484b233f6b1c71a2cb217bd858c761be503a4f2f..7cb53eea28d5dfe18ff6b11f0c501171eb20c130 100644
 --- a/UsageNow/Services/PrivacyPresentation.swift
@@ -4163,6 +5301,296 @@ index 0000000000000000000000000000000000000000..f179cff309d3976a351fd11c1fbf06be
 +        #expect(AntigravityUsageMetadata.workspace(Data(workspace("https://example.com/a"))) == nil)
 +        #expect(AntigravityUsageMetadata.workspace(Data([0xFF])) == nil)
 +        #expect(AntigravityUsageMetadata.workspace(nil) == nil)
++    }
++}
+diff --git a/UsageNowTests/SessionIndexTests.swift b/UsageNowTests/SessionIndexTests.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..e5e49f248bdd6561ddbea6b3d3236917cb12bb6d
+--- /dev/null
++++ b/UsageNowTests/SessionIndexTests.swift
+@@ -0,0 +1,284 @@
++import Foundation
++import Testing
++
++@testable import UsageNow
++
++/// What is remembered between launches gives the same totals as reading the
++/// sessions again, and never holds more than counts.
++struct SessionIndexTests {
++    private let noon = TestDates.noon
++    private var period: ActivityPeriod { ActivityPeriod(now: noon, calendar: TestDates.utc) }
++    private var allTime: ActivityPeriod { .allTime(now: noon, calendar: TestDates.utc) }
++
++    private struct Fixture {
++        let sessions: TemporaryDirectory
++        let index: TemporaryDirectory
++
++        init() throws {
++            sessions = try TemporaryDirectory()
++            index = try TemporaryDirectory()
++        }
++
++        var files: [URL] {
++            let found = FileManager.default.enumerator(at: index.url, includingPropertiesForKeys: [.isRegularFileKey])
++            return (found?.allObjects as? [URL] ?? []).filter { (try? $0.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true }
++        }
++
++        /// A reader of its own, as after a launch.
++        func claude(_ period: ActivityPeriod) async -> ClaudeSessionReader.Result {
++            await ClaudeSessionReader(indexFolder: index.url).activity(roots: [sessions.url], period: period)
++        }
++
++        func codex(_ period: ActivityPeriod) async -> CodexSessionReader.Result {
++            await CodexSessionReader(indexFolder: index.url).activity(roots: [sessions.url], period: period)
++        }
++    }
++
++    private func line(_ id: Int, _ seconds: Double, input: Int = 10, split: String = "") -> String {
++        ClaudeFixture.assistant(noon.addingTimeInterval(seconds), messageID: "m-\(id)", requestID: "r-\(id)",
++                                model: "claude-opus-4-8", input: input, cacheSplit: split)
++    }
++
++    /// Changes bytes in place, so the file stays the same one.
++    private func overwrite(_ text: String, with other: String, in file: URL) throws {
++        try #require(text.utf8.count == other.utf8.count)
++        let range = try #require(try Data(contentsOf: file).range(of: Data(text.utf8)))
++        let handle = try FileHandle(forWritingTo: file)
++        try handle.seek(toOffset: UInt64(range.lowerBound))
++        try handle.write(contentsOf: Data(other.utf8))
++        try handle.close()
++    }
++
++    @Test func aLaunchReadsOnlyWhatWasAdded() async throws {
++        let fixture = try Fixture()
++        let file = try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: [line(1, -90, input: 111), line(2, -80), line(3, -70)], modified: noon)
++        let before = await fixture.claude(period)
++        #expect(before.activity.requests == 3)
++        #expect(await fixture.claude(period) == before)
++
++        // Reading the start again would find another number there.
++        try overwrite(#""input_tokens":111"#, with: #""input_tokens":999"#, in: file)
++        try fixture.sessions.append([line(4, -60)], to: file, modified: noon.addingTimeInterval(1))
++        let after = await fixture.claude(period)
++        #expect(after.activity.requests == 4)
++        #expect(after.activity.tokens == before.activity.tokens + 100)
++    }
++
++    @Test func keepsOneHourCacheWritesAndLimitHits() async throws {
++        let fixture = try Fixture()
++        let hit = #"{"type":"assistant","timestamp":"\#(TestDates.iso(noon))","quotaLimits":{"status":"rejected","rateLimitType":"five_hour","resetsAt":\#(Int(noon.timeIntervalSince1970) + 3600)}}"#
++        try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: [
++            line(1, -90, split: #""cache_creation":{"ephemeral_5m_input_tokens":5,"ephemeral_1h_input_tokens":15},"#), hit,
++        ], modified: noon)
++        let plain = await ClaudeSessionReader().activity(roots: [fixture.sessions.url], period: period)
++        let first = await fixture.claude(period), second = await fixture.claude(period)
++        #expect(plain.limitHits.count == 1)
++        #expect(first == plain)
++        #expect(second == plain)
++
++        let session = try #require(SessionFileFinder.jsonlFiles(in: [fixture.sessions.url], modifiedSince: .distantPast).first)
++        let index = try #require(SessionIndex(ClaudeSessionFileState.codec, roots: [fixture.sessions.url], base: fixture.index.url))
++        let saved = try #require(index.load(session.url) { _ in "/tmp/example" })
++        #expect(saved.state.records.first?.breakdown?.cacheWriteOneHour == 15)
++        #expect(saved.state.records.first?.breakdown?.cacheWrite == 20)
++    }
++
++    @Test func foldersComeBackButAreNeverWritten() async throws {
++        let fixture = try Fixture()
++        try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: [line(1, -90), line(2, -80)], modified: noon)
++        let first = await fixture.claude(period)
++        #expect(await fixture.claude(period) == first)
++        #expect(first.history.days.last?.folders.map(\.folder) == ["/tmp/example"])
++
++        let file = try #require(fixture.files.first)
++        #expect(fixture.files.count == 1)
++        for name in ["example", "lorem"] {
++            #expect(try Data(contentsOf: file).range(of: Data(name.utf8)) == nil)
++            #expect(!file.path.dropFirst(fixture.index.url.path.count).contains(name))
++        }
++        let attributes = try FileManager.default.attributesOfItem(atPath: file.path)
++        #expect((attributes[.posixPermissions] as? NSNumber)?.intValue == 0o600)
++        let folder = try FileManager.default.attributesOfItem(atPath: file.deletingLastPathComponent().path)
++        #expect((folder[.posixPermissions] as? NSNumber)?.intValue == 0o700)
++    }
++
++    @Test func damagedOrOutdatedFilesAreReadAgain() async throws {
++        let fixture = try Fixture()
++        try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: [line(1, -90), line(2, -80)], modified: noon)
++        let expected = await fixture.claude(period)
++        let file = try #require(fixture.files.first)
++        let good = try Data(contentsOf: file)
++        var flipped = good
++        flipped[good.count / 2] ^= 0xFF
++        for bad in [Data(), Data("TLIX".utf8), good.dropLast(), flipped, Data(repeating: 0xFF, count: 400)] {
++            try bad.write(to: file)
++            #expect(await fixture.claude(period) == expected)
++            #expect(try Data(contentsOf: file) == good, "Written again")
++        }
++
++        let session = try #require(SessionFileFinder.jsonlFiles(in: [fixture.sessions.url], modifiedSince: .distantPast).first).url
++        var newer = ClaudeSessionFileState.codec
++        newer.version += 1
++        let index = try #require(SessionIndex(newer, roots: [fixture.sessions.url], base: fixture.index.url))
++        #expect(index.load(session) { _ in "/tmp/example" } == nil)
++    }
++
++    @Test func replacedAndShortenedSessionsStartOver() async throws {
++        let fixture = try Fixture()
++        let file = try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: [line(1, -90), line(2, -80), line(3, -70)], modified: noon)
++        #expect(await fixture.claude(period).activity.requests == 3)
++        try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: [line(9, -90)], modified: noon.addingTimeInterval(1))
++        #expect(await fixture.claude(period).activity.requests == 1)
++
++        try FileManager.default.removeItem(at: file)
++        try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: (10..<20).map { line($0, -60) }, modified: noon.addingTimeInterval(2))
++        #expect(await fixture.claude(period).activity.requests == 10)
++    }
++
++    @Test func deletedSessionsLeaveTheTotalsAndTheIndex() async throws {
++        let fixture = try Fixture()
++        let file = try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: [line(1, -90)], modified: noon)
++        try fixture.sessions.writeJSONL("-tmp-example/b.jsonl", lines: [line(2, -90)], modified: noon)
++        #expect(await fixture.claude(allTime).history.requests == 2)
++        #expect(fixture.files.count == 2)
++        try FileManager.default.removeItem(at: file)
++        #expect(await fixture.claude(allTime).history.requests == 1)
++        #expect(fixture.files.count == 1)
++    }
++
++    /// The 30-day reading and All Time use the same files.
++    @Test func thirtyDaysAndAllTimeShareTheIndex() async throws {
++        let fixture = try Fixture()
++        try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: [line(1, -50 * 86_400), line(2, -80)], modified: noon)
++        for _ in 0..<2 {
++            #expect(await fixture.claude(period).history.requests == 1)
++            #expect(await fixture.claude(allTime).history.requests == 2)
++        }
++        #expect(fixture.files.count == 1)
++    }
++
++    /// Writing on every refresh is what makes such an index expensive.
++    @Test func aSessionInUseIsNotWrittenOnEveryRefresh() async throws {
++        let fixture = try Fixture()
++        let reader = ClaudeSessionReader(indexFolder: fixture.index.url)
++        let file = try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: [line(1, -90)], modified: .now)
++        for id in 2..<6 {
++            _ = await reader.activity(roots: [fixture.sessions.url], period: period)
++            try fixture.sessions.append([line(id, -80)], to: file, modified: .now)
++        }
++        #expect(await reader.activity(roots: [fixture.sessions.url], period: period).activity.requests == 5)
++        #expect(fixture.files.isEmpty)
++
++        func isSaved(offset: UInt64, quietFor seconds: Double) -> Bool {
++            let reading = FileReading(offset: offset, modificationDate: noon, state: ClaudeSessionFileState())
++            return SessionIndex.isWorthSaving(reading, savedOffset: 1_000, now: noon.addingTimeInterval(seconds))
++        }
++        #expect(!isSaved(offset: 2_000, quietFor: 60))
++        #expect(isSaved(offset: 2_000, quietFor: 600))
++        #expect(isSaved(offset: 1_000 + 4 * 1024 * 1024, quietFor: 0))
++    }
++
++    @Test func codexGoesOnWithTheModelAndCounterItKnew() async throws {
++        let fixture = try Fixture()
++        let limits = CodexFixture.limits(primaryPercent: 40, primaryMinutes: 300, resetsAt: noon.addingTimeInterval(3600))
++        let file = try fixture.sessions.writeJSONL("rollout-a.jsonl", lines: [
++            CodexFixture.turnContext(noon.addingTimeInterval(-90), model: "gpt-example"),
++            CodexFixture.tokenCount(noon.addingTimeInterval(-80), cumulative: 500, last: 500, limits: limits),
++        ], modified: noon)
++        let first = await fixture.codex(period)
++        #expect(first.latestRateLimits?.windows.first?.usedPercent == 40)
++        #expect(await fixture.codex(period) == first)
++        try fixture.sessions.append([
++            CodexFixture.tokenCount(noon.addingTimeInterval(-70), cumulative: 500, last: 500),
++            CodexFixture.tokenCount(noon.addingTimeInterval(-60), cumulative: 700, last: 200),
++        ], to: file, modified: noon.addingTimeInterval(1))
++        let after = await fixture.codex(period)
++        #expect(after.activity.tokens == 700)
++        #expect(after.activity.models.map(\.modelID) == ["gpt-example"])
++        #expect(after.history.days.last?.folders.map(\.folder) == ["/tmp/example"])
++    }
++
++    @Test func codexArchivesAreReadOnce() throws {
++        let fixture = try Fixture()
++        let file = fixture.sessions.url.appending(path: "session.jsonl.zst")
++        let bytes = try #require(Data(base64Encoded: "KLUv/SDdfQQA8kcaGnBpHYi9xQ7TDS1UruT/qkIZMW+x4Sf977oigGVZVI+233980oK0+KBWpSl0YFB6+gQ+1ni1e+dPlthfQ+eYCYNybTdlYQGpEpBjBNRAjh7o9p0d+zRFrtiKY2LDepIeI/rToGSofCYCDgBHWAUWw3kOBIJPL8FrVVWADRegydoo02ZaI2WXrlXMqso="))
++        try bytes.write(to: file)
++        let index = try #require(SessionIndex(CodexSessionFileState.codec, roots: [fixture.sessions.url], base: fixture.index.url))
++        let plain = try CodexArchive.read(file)
++        #expect(try CodexArchive.read(file, index: index) == plain)
++        #expect(try CodexArchive.read(file, index: index) == plain)
++        #expect(fixture.files.count == 1)
++        // A damaged archive is never answered for from an older reading.
++        try bytes.dropLast().write(to: file)
++        #expect(throws: (any Error).self) { try CodexArchive.read(file, index: index) }
++    }
++
++    @Test func numbersAndDatesSurviveExactly() throws {
++        var writer = SessionIndexWriter()
++        let numbers: [UInt64] = [0, 1, 127, 128, 300, .max]
++        let record = ActivityRecord(key: "k|ü", timestamp: noon.addingTimeInterval(0.123456789), tokens: -5, model: nil,
++                                    breakdown: TokenBreakdown(input: 1, output: .max, cacheWrite: 3, cacheRead: 4, cacheWriteOneHour: 2))
++        for number in numbers { writer.write(number) }
++        try writer.write([record])
++        var reader = SessionIndexReader(bytes: writer.bytes)
++        for number in numbers { #expect(try reader.readNumber() == number) }
++        #expect(try reader.readRecords(folder: nil) == [record])
++        #expect(throws: SessionIndexReader.Failure.self) { try reader.readNumber() }
++
++        var costed = record
++        costed.cost = 1
++        #expect(throws: SessionIndexWriter.Unsupported.self) { try writer.write([costed]) }
++    }
++}
++
++struct ByteSearchTests {
++    private func reference(_ data: Data, _ marker: Data) -> Bool {
++        data.withUnsafeBytes { bytes in
++            marker.withUnsafeBytes { memmem(bytes.baseAddress!, bytes.count, $0.baseAddress!, $0.count) != nil }
++        }
++    }
++
++    @Test func agreesWithMemmem() {
++        var random = SystemRandomNumberGenerator()
++        for _ in 0..<4_000 {
++            // Few different bytes, so that near misses and matches are common.
++            let data = Data((0..<Int.random(in: 1...120, using: &random)).map { _ in UInt8.random(in: 0...2, using: &random) })
++            let marker = Data((0..<Int.random(in: 1...6, using: &random)).map { _ in UInt8.random(in: 0...2, using: &random) })
++            #expect(data.contains(marker) == reference(data, marker), "\(Array(data)) \(Array(marker))")
++        }
++    }
++
++    @Test func findsAMarkerAtEveryPlace() {
++        let marker = Data(#""usage""#.utf8)
++        for size in 0..<80 {
++            let blank = Data(repeating: 0x20, count: size)
++            #expect(!blank.contains(marker))
++            for place in 0...size {
++                let data = blank.prefix(place) + marker + blank.dropFirst(place)
++                #expect(data.contains(marker))
++                // A slice, as lines are, that ends inside the marker.
++                #expect(!data.prefix(place + marker.count - 1).contains(marker))
++                #expect(!data.dropFirst(place + 1).contains(marker))
++            }
++        }
++        #expect(Data().contains(Data()))
++        #expect(!Data().contains(marker))
++    }
++
++    /// Offsets point at the line even across chunks and skipped lines.
++    @Test func linesKnowWhereTheyStart() throws {
++        let dir = try TemporaryDirectory()
++        let long = String(repeating: "x", count: JSONLReader.chunkSize + 9)
++        let huge = String(repeating: "y", count: JSONLReader.chunkSize * 3)
++        let url = try dir.writeJSONL("a.jsonl", lines: ["first", long, "", huge, "last"], modified: .now)
++        let bytes = try Data(contentsOf: url)
++        var count = 0
++        for start in [0, UInt64(6)] {
++            _ = try JSONLReader.forEachLocatedLine(in: url, from: start, maxLineBytes: JSONLReader.chunkSize * 2) { line, offset in
++                #expect(bytes[Int(offset)..<(Int(offset) + line.count)] == line)
++                count += 1
++            }
++        }
++        #expect(count == 5)
 +    }
 +}
 diff --git a/UsageNowTests/Support/ClosedDatabase.swift b/UsageNowTests/Support/ClosedDatabase.swift
