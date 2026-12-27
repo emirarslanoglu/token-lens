@@ -54,7 +54,7 @@ Use **Refresh** to look for new activity. Deleted logs cannot supply request det
 | Feature | What changes |
 | --- | --- |
 | Antigravity history | The [reader](additions/UsageNow/Providers/Antigravity/AntigravityActivityReader.swift) scans local IDE and CLI databases in read-only mode and reconciles duplicate request records. |
-| Widget | Larger layouts show today's tokens and a rolling 30-day count when available. Compact rows prioritize the 30-day total. |
+| Widget | Limits are rings or one large percentage. Medium and large also show today's tokens of all chosen providers and 14 days of activity. A provider without a percentage shows its tokens and never an empty ring. |
 | Cost estimates | Model aliases, cache pricing (including Claude's five-minute and one-hour writes) and long-context thresholds feed into API-equivalent estimates. Subscription charges and quota resets are separate. |
 | Refresh | The menu bar spinner animates only during refresh. Widget recovery handles registration after upgrades. |
 

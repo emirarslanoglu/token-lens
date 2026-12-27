@@ -1850,8 +1850,1447 @@ index 1a0b3e908a45ec8fd42738b945ccea9c59690136..7fa2b82c38e0f6e2298beac192e84251
      }
    },
    "version": "1.0"
+diff --git a/Shared/Widget/PlanningWidgetView.swift b/Shared/Widget/PlanningWidgetView.swift
+index cf7b9d4949502825fb4f0073d3e87960373382c1..fe5840c526a7c0f1e21dc081213982fcebff9246 100644
+--- a/Shared/Widget/PlanningWidgetView.swift
++++ b/Shared/Widget/PlanningWidgetView.swift
+@@ -49,6 +49,7 @@ struct PlanningWidgetView: View {
+     let now: Date
+     let family: WidgetFamily
+     @Environment(\.locale) private var locale
++    @Environment(\.usageAmountStyle) private var style
+ 
+     private var capacity: Int {
+         switch family {
+@@ -61,41 +62,35 @@ struct PlanningWidgetView: View {
+     var body: some View {
+         let rows = snapshot.planningRows(for: kind, at: now)
+         if let first = rows.first {
+-            VStack(alignment: .leading, spacing: 6) {
+-                HStack(spacing: 4) {
+-                    Image(systemName: kind == .allowance ? "calendar" : "clock.arrow.circlepath")
+-                        .foregroundStyle(Color.accentColor).accessibilityHidden(true)
+-                    kind.title.fontWeight(.semibold).lineLimit(1).minimumScaleFactor(0.7)
+-                    Spacer(minLength: 0)
+-                }
+-                .font(.caption)
++            VStack(alignment: .leading, spacing: 0) {
++                kind.title
++                    .font(WidgetLayout.title).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.85)
+                 if family == .systemSmall {
+                     Spacer(minLength: 0)
+                     account(first)
+-                    value(first)
+-                        .font(.title2.bold())
+-                        .frame(maxWidth: .infinity, alignment: .leading)
+-                    Spacer(minLength: 0)
++                    value(first, size: 30)
+                     detail(first)
+                 } else {
+-                    ForEach(rows.prefix(capacity)) { row in
+-                        Divider()
++                    ForEach(Array(rows.prefix(capacity).enumerated()), id: \.element.id) { index, row in
++                        if index > 0 { Divider() }
+                         Link(destination: WidgetRoute.destination(for: row.provider)) {
+                             HStack(spacing: 8) {
+                                 account(row)
+                                 Spacer(minLength: 0)
+-                                VStack(alignment: .trailing, spacing: 2) {
+-                                    value(row).font(.body.bold())
++                                VStack(alignment: .trailing, spacing: 1) {
++                                    value(row, size: 17)
+                                     detail(row)
+                                 }
+-                                .frame(maxWidth: 130, alignment: .trailing)
++                                .frame(maxWidth: 140, alignment: .trailing)
+                             }
+                             .contentShape(Rectangle())
+-                        }.buttonStyle(.plain)
++                        }
++                        .buttonStyle(.plain)
++                        .frame(maxHeight: .infinity)
+                     }
+-                    Spacer(minLength: 0)
+                 }
+             }
++            .frame(maxWidth: .infinity, alignment: .leading)
+         } else if kind == .allowance {
+             WidgetMessageView(title: "Daily allowance", message: "Requires a fresh multi-day limit with a reset time.")
+         } else {
+@@ -104,15 +99,13 @@ struct PlanningWidgetView: View {
+     }
+ 
+     private func account(_ row: PlanningWidgetRow) -> some View {
+-        VStack(alignment: .leading, spacing: 2) {
+-            WidgetProviderName(provider: row.provider.provider, name: row.provider.displayName,
+-                               updatedAt: row.provider.updatedAt, now: now)
+-            row.window.scopedTitle
+-                .font(.caption).foregroundStyle(.secondary).lineLimit(1)
++        VStack(alignment: .leading, spacing: 1) {
++            WidgetProviderName(provider: row.provider, now: now)
++            row.window.scopedTitle.widgetCaption()
+         }
+     }
+ 
+-    private func value(_ row: PlanningWidgetRow) -> some View {
++    private func value(_ row: PlanningWidgetRow, size: CGFloat) -> some View {
+         Group {
+             if kind == .allowance, let allowance = row.allowance {
+                 Text(verbatim: allowance.formatted(locale: locale))
+@@ -120,18 +113,24 @@ struct PlanningWidgetView: View {
+                 WidgetCountdown(resetsAt: row.reset, now: now)
+             }
+         }
+-        .monospacedDigit().lineLimit(1).minimumScaleFactor(0.68)
++        .widgetNumber(size)
+     }
+ 
+     @ViewBuilder private func detail(_ row: PlanningWidgetRow) -> some View {
+         if kind == .allowance {
+-            WidgetResetLabel(resetsAt: row.reset, now: now)
+-                .font(.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.75)
++            WidgetResetLine(resetsAt: row.reset, now: now)
+         } else if let usage = row.window.usage,
+                   now.timeIntervalSince(row.window.observedAt ?? row.provider.updatedAt ?? snapshot.generatedAt) <= WidgetSnapshot.staleThreshold {
+-            WidgetRemainingLabel(usage: usage, font: .caption, compact: true)
++            HStack(spacing: 3) {
++                if let symbol = usage.level.symbolName {
++                    Image(systemName: symbol).foregroundStyle(usage.level.widgetTint).accessibilityHidden(true)
++                }
++                Text(verbatim: style.percent(usage)).monospacedDigit()
++                style.compactUnit
++            }
++            .widgetCaption()
+         } else {
+-            Text("Waiting for update").font(.caption).foregroundStyle(.secondary).lineLimit(1)
++            Text("Waiting for update").widgetCaption()
+         }
+     }
+ }
+diff --git a/Shared/Widget/UsageNowWidgetEntryView.swift b/Shared/Widget/UsageNowWidgetEntryView.swift
+index a9d8b1cadd974136dd983a4081e89bb02a74d29f..d42a27fce7eb8a781cf38f1721134a7f1153e841 100644
+--- a/Shared/Widget/UsageNowWidgetEntryView.swift
++++ b/Shared/Widget/UsageNowWidgetEntryView.swift
+@@ -54,11 +54,11 @@ struct UsageNowWidgetEntryView: View {
+                 } else if let planning {
+                     PlanningWidgetView(kind: planning, snapshot: snapshot, now: entry.date, family: family)
+                 } else if family == .systemSmall {
+-                    SmallUsageWidgetView(providers: providers, snapshot: snapshot, now: entry.date)
++                    SmallUsageWidgetView(snapshot: snapshot, now: entry.date)
+                 } else if family == .systemLarge {
+                     LargeUsageWidgetView(snapshot: snapshot, now: entry.date)
+                 } else {
+-                    MediumUsageWidgetView(providers: providers, snapshot: snapshot, now: entry.date)
++                    MediumUsageWidgetView(snapshot: snapshot, now: entry.date)
+                 }
+             }
+         } else {
+@@ -78,246 +78,257 @@ private extension View {
+     }
+ }
+ 
+-/// Four detailed rows leave space for two windows and reset times per account.
+-struct LargeUsageWidgetView: View {
+-    nonisolated static let maxRows = 4
++/// One main thing: a limit as a large number, two limits as rings, or
++/// today's tokens when no provider reports a percentage.
++struct SmallUsageWidgetView: View {
++    nonisolated static let maxRows = 2
++
+     let snapshot: WidgetSnapshot
+     let now: Date
+ 
+     var body: some View {
+-        let providers = snapshot.providers(fitting: Self.maxRows)
+-        VStack(alignment: .leading, spacing: 10) {
+-            WidgetHeader(updatedAt: staleReadingDate(providers), now: now)
+-            ForEach(providers) { provider in
+-                VStack(alignment: .leading, spacing: 4) {
+-                    HStack {
+-                        WidgetProviderName(provider: provider.provider, name: provider.displayName, updatedAt: provider.updatedAt, now: now)
+-                        Spacer(minLength: 2)
+-                        WidgetTokenSummary(provider: provider)
+-                    }
+-                    let windows = Array(provider.windows.sortedForDisplay().prefix(2))
+-                    if windows.isEmpty {
+-                        if !provider.showsTokenSummary {
+-                            WidgetActivityLabel(provider: provider)
+-                                .font(.caption2)
+-                                .foregroundStyle(.secondary)
+-                        } else if let days = provider.recentDays {
+-                            WidgetActivityChart(days: days, height: 12)
+-                        }
+-                        if provider.activityText() == nil { WidgetUnavailableLabel() }
+-                    } else {
+-                        HStack(alignment: .top, spacing: 16) {
+-                            ForEach(windows) { window in
+-                                WidgetWindowRow(window: window, now: now)
+-                                    .frame(maxWidth: .infinity, alignment: .leading)
+-                            }
+-                        }
+-                    }
+-                }
+-                .accountLink(provider)
+-            }
+-            Spacer(minLength: 0)
++        let limits = snapshot.rows(fitting: Self.maxRows, limitsOnly: true)
++        if snapshot.providers.count > 1, limits.count > 1 {
++            rings(limits)
++        } else if let row = snapshot.providers.count == 1 ? tightest : limits.first,
++                  let window = row.window, let usage = window.usage {
++            single(row, window: window, usage: usage)
++        } else {
++            activity
+         }
+     }
+ 
+-    private func staleReadingDate(_ providers: [WidgetProviderSnapshot]) -> Date? {
+-        let oldest = providers.compactMap(\.updatedAt).min() ?? snapshot.generatedAt
+-        return now.timeIntervalSince(oldest) > WidgetSnapshot.staleThreshold ? oldest : nil
++    /// A provider chosen on its own shows its tightest limit, not two rings.
++    private var tightest: WidgetSummaryRow? {
++        guard let provider = snapshot.providers.first, let window = provider.mostRelevantWindow else { return nil }
++        return WidgetSummaryRow(provider: provider, window: window)
+     }
+-}
+ 
+-/// A glance: the tightest window of each provider, and the next reset.
+-struct SmallUsageWidgetView: View {
+-    let providers: [WidgetProviderSnapshot]
+-    let snapshot: WidgetSnapshot
+-    let now: Date
+-
+-    private let formatter = ResetTimeFormatter()
+-    @Environment(\.usageAmountStyle) private var style
+-
+-    /// Two rows leave room for the next reset; three fill the widget.
+-    nonisolated static let maxRows = 3
+-
+-    var body: some View {
+-        VStack(alignment: .leading, spacing: WidgetLayout.contentSpacing) {
+-            WidgetHeader(updatedAt: staleReadingDate, now: now, compactNote: true)
+-            if providers.count == 1, let provider = providers.first {
+-                single(provider)
+-            } else {
+-                ForEach(snapshot.providers(fitting: Self.maxRows)) { provider in
+-                    compact(provider).accountLink(provider)
+-                }
+-                Spacer(minLength: 0)
+-                if providers.count == 2 {
+-                    nextReset
+-                }
++    private func single(_ row: WidgetSummaryRow, window: UsageWindow, usage: UsagePercentage) -> some View {
++        VStack(alignment: .leading, spacing: 0) {
++            title(row.provider)
++            window.scopedTitle.widgetCaption()
++            Spacer(minLength: 0)
++            WidgetSinglePercentage(usage: usage)
++            WidgetLimitBar(usage: usage)
++                .padding(.top, 2)
++                .padding(.bottom, 7)
++            if row.isStale(at: now), let captured = window.observedAt ?? row.provider.updatedAt {
++                WidgetUpdatedLine(updatedAt: captured, now: now)
++            } else if let resetsAt = window.resetsAt {
++                WidgetResetLine(resetsAt: resetsAt, now: now)
+             }
+         }
++        .frame(maxWidth: .infinity, alignment: .leading)
++        .widgetLimitAccessibility(row, now: now)
+     }
+ 
+-    /// One provider gets room for its window name and reset time.
+-    @ViewBuilder
+-    private func single(_ provider: WidgetProviderSnapshot) -> some View {
+-        WidgetProviderName(provider: provider.provider, name: provider.displayName, font: .callout, updatedAt: provider.updatedAt, now: now)
+-        WidgetTokenSummary(provider: provider)
+-        if let window = provider.mostRelevantWindow ?? provider.windows.sortedForDisplay().first {
+-            WidgetRemainingLabel(usage: window.usage, font: .title2)
+-            UsageProgressView(usage: window.usage, height: WidgetLayout.barHeight)
+-            Text(window.kind.titleKey)
+-                .font(.caption)
+-                .foregroundStyle(.secondary)
+-            if let resetsAt = window.resetsAt {
+-                WidgetResetLabel(resetsAt: resetsAt, now: now)
+-                    .font(.caption2)
+-                    .foregroundStyle(.tertiary)
++    private func rings(_ limits: [WidgetSummaryRow]) -> some View {
++        VStack(spacing: 0) {
++            HStack(alignment: .top, spacing: 4) {
++                ForEach(limits) { WidgetRingCell(row: $0, now: now, size: 52) }
+             }
+-        } else {
+-            if provider.totals?.isEmpty != false { WidgetUnavailableLabel() }
+-            if !provider.showsTokenSummary { activity(provider) }
+-            if let days = provider.recentDays {
+-                Spacer(minLength: 0)
+-                WidgetActivityChart(days: days, height: 22)
++            Spacer(minLength: 0)
++            if let stale = snapshot.staleReadingDate(at: now) {
++                WidgetUpdatedLine(updatedAt: stale, now: now)
++            } else if let next = limits.compactMap(\.window?.resetsAt).filter({ $0 > now }).min() {
++                ViewThatFits(in: .horizontal) {
++                    HStack(spacing: 4) {
++                        Text("Next reset")
++                        WidgetCountdown(resetsAt: next, now: now)
++                    }
++                    HStack(spacing: 3) {
++                        Image(systemName: "arrow.clockwise")
++                        WidgetCountdown(resetsAt: next, now: now)
++                    }
++                }
++                .widgetCaption()
++                .accessibilityElement(children: .combine)
+             }
+         }
+-        Spacer(minLength: 0)
++        .frame(maxWidth: .infinity)
+     }
+ 
+-    /// Several providers: one line each.
+-    @ViewBuilder
+-    private func compact(_ provider: WidgetProviderSnapshot) -> some View {
+-        VStack(alignment: .leading, spacing: 3) {
+-            HStack(alignment: .firstTextBaseline) {
+-                WidgetProviderName(provider: provider.provider, name: provider.displayName, font: .caption, updatedAt: provider.updatedAt, now: now)
+-                Spacer(minLength: 4)
+-                if provider.mostRelevantWindow != nil {
+-                    // The bar carries the warning color; keep the name and
+-                    // its stale-reading marker readable in a small widget.
+-                    WidgetRemainingLabel(usage: provider.mostRelevantWindow?.usage, font: .caption, showsLevelSymbol: false, compact: true)
+-                        .fixedSize(horizontal: true, vertical: false)
++    @ViewBuilder private var activity: some View {
++        let single = snapshot.providers.count == 1 ? snapshot.providers.first : nil
++        VStack(alignment: .leading, spacing: 0) {
++            if let single { title(single) }
++            if let tokens = snapshot.tokensToday {
++                WidgetTotal(tokens: tokens, size: 34, showsTitle: single == nil, staleSince: snapshot.staleReadingDate(at: now), now: now)
++            } else {
++                ForEach(snapshot.providers.prefix(3)) { provider in
++                    if single == nil { title(provider).padding(.top, 2) }
++                    WidgetProviderStatus(provider: provider)
+                 }
+             }
+-            WidgetTokenSummary(provider: provider, compact: true)
+-            if let window = provider.mostRelevantWindow {
+-                UsageProgressView(usage: window.usage, height: WidgetLayout.barHeight)
+-            } else if let days = provider.recentDays {
+-                WidgetActivityChart(days: days, height: 10)
+-            } else if provider.totals?.isEmpty == false {
+-                activity(provider)
+-                    .lineLimit(1)
+-                    .minimumScaleFactor(0.7)
++            if let days = snapshot.recentDays {
++                WidgetActivityChart(days: days, spacing: 2.5).padding(.top, 8)
+             } else {
+-                WidgetUnavailableLabel()
++                Spacer(minLength: 0)
+             }
+         }
+-        .accessibilityElement(children: .ignore)
+-        .accessibilityLabel(Text(verbatim: provider.displayName))
+-        .accessibilityValue(accessibilityValue(for: provider))
++        .frame(maxWidth: .infinity, alignment: .leading)
+     }
+ 
+-    @ViewBuilder
+-    private var nextReset: some View {
+-        if let next = snapshot.nextReset(after: now) {
+-            HStack(alignment: .firstTextBaseline) {
+-                Text("Next reset")
+-                    .font(.caption2)
+-                    .foregroundStyle(.secondary)
+-                Spacer(minLength: 4)
+-                WidgetCountdown(resetsAt: next.resetsAt, now: now)
+-                    .font(.caption.weight(.medium))
+-                    .monospacedDigit()
+-            }
+-            .accessibilityElement(children: .combine)
++    private func title(_ provider: WidgetProviderSnapshot) -> some View {
++        HStack(spacing: 4) {
++            Text(verbatim: provider.displayName).font(WidgetLayout.title).lineLimit(1)
++            Spacer(minLength: 0)
++            WidgetLogo(provider: provider.provider, size: 15)
+         }
+     }
++}
+ 
+-    @ViewBuilder
+-    private func activity(_ provider: WidgetProviderSnapshot) -> some View {
+-        WidgetActivityLabel(provider: provider)
+-            .font(.caption2)
+-            .foregroundStyle(.secondary)
+-    }
+-
+-    private var staleReadingDate: Date? {
+-        let oldest = snapshot.providers(fitting: Self.maxRows).compactMap(\.updatedAt).min() ?? snapshot.generatedAt
+-        guard now.timeIntervalSince(oldest) > WidgetSnapshot.staleThreshold else { return nil }
+-        return oldest
+-    }
++/// "11% left", as large as the small widget allows.
++private struct WidgetSinglePercentage: View {
++    let usage: UsagePercentage
++    @Environment(\.usageAmountStyle) private var style
+ 
+-    private func accessibilityValue(for provider: WidgetProviderSnapshot) -> String {
+-        guard let window = provider.mostRelevantWindow, let usage = window.usage else {
+-            return provider.activityText() ?? String(localized: "Usage limits unavailable")
+-        }
+-        var parts = [style.accessibilityDescription(usage)]
+-        if let resetsAt = window.resetsAt {
+-            parts.append(formatter.accessibleResetDescription(for: resetsAt, now: now))
++    var body: some View {
++        HStack(alignment: .firstTextBaseline, spacing: 4) {
++            WidgetPercentage(usage: usage, size: 40, showsSymbol: false).layoutPriority(1)
++            ViewThatFits(in: .horizontal) {
++                style.unit
++                style.compactUnit
++            }
++            .font(WidgetLayout.title.weight(.regular))
++            .foregroundStyle(.secondary)
++            .lineLimit(1)
++            // Above the word, where it takes no width from either.
++            .overlay(alignment: .topLeading) {
++                if let symbol = usage.level.symbolName {
++                    Image(systemName: symbol)
++                        .font(.system(size: 14, weight: .semibold))
++                        .foregroundStyle(usage.level.widgetTint)
++                        .widgetAccentable()
++                        .offset(y: -17)
++                }
++            }
+         }
+-        return parts.joined(separator: ", ")
+     }
+ }
+ 
+-/// More detail: each provider's windows side by side, or one row per
+-/// provider when three or more don't fit as readable columns.
++/// Today's tokens and two weeks of activity, beside up to three rings.
+ struct MediumUsageWidgetView: View {
+-    /// Keeps the columns readable; the app shows everything.
+-    static let maxWindowsPerProvider = 2
+-    /// Columns stay readable up to this many providers.
+-    nonisolated static let maxColumns = 2
+-    nonisolated static let maxRows = 4
++    nonisolated static let maxRows = 3
+ 
+-    let providers: [WidgetProviderSnapshot]
+     let snapshot: WidgetSnapshot
+     let now: Date
+ 
+     var body: some View {
+-        VStack(alignment: .leading, spacing: WidgetLayout.contentSpacing) {
+-            WidgetHeader(updatedAt: staleReadingDate, now: now)
+-            if providers.count <= Self.maxColumns {
+-                HStack(alignment: .top, spacing: 16) {
+-                    ForEach(providers) { provider in
+-                        column(provider).accountLink(provider)
++        let limits = snapshot.rows(fitting: Self.maxRows, limitsOnly: true)
++        let tokens = snapshot.tokensToday
++        HStack(spacing: 12) {
++            if let tokens {
++                total(tokens)
++                    .frame(minWidth: 88, maxWidth: .infinity, alignment: .leading)
++            }
++            if !limits.isEmpty {
++                HStack(alignment: .top, spacing: 2) {
++                    ForEach(limits) { row in
++                        WidgetRingCell(row: row, now: now, size: ringSize(limits.count), isDetailed: tokens == nil)
++                            .accountLink(row.provider)
++                            .frame(maxWidth: tokens == nil ? .infinity : cellWidth(limits.count))
+                     }
+                 }
+-            } else {
+-                Spacer(minLength: 0)
+-                VStack(alignment: .leading, spacing: 14) {
++                .layoutPriority(1)
++            } else if tokens == nil || snapshot.providers.count > 1 {
++                VStack(alignment: .leading, spacing: 8) {
+                     ForEach(snapshot.providers(fitting: Self.maxRows)) { provider in
+-                        WidgetProviderRow(provider: provider, now: now).accountLink(provider)
++                        activity(provider).accountLink(provider)
+                     }
+                 }
++                .frame(maxWidth: .infinity, alignment: .leading)
+             }
+-            Spacer(minLength: 0)
+         }
++        .frame(maxHeight: .infinity)
+     }
+ 
+-    private func column(_ provider: WidgetProviderSnapshot) -> some View {
+-        VStack(alignment: .leading, spacing: 6) {
+-            WidgetProviderName(provider: provider.provider, name: provider.displayName, updatedAt: provider.updatedAt, now: now)
+-            WidgetTokenSummary(provider: provider)
+-            let windows = Array(provider.windows.sortedForDisplay().prefix(Self.maxWindowsPerProvider))
+-            if windows.isEmpty {
+-                if provider.totals?.isEmpty != false { WidgetUnavailableLabel() }
+-                if !provider.showsTokenSummary {
+-                    WidgetActivityLabel(provider: provider)
+-                        .font(.caption2)
+-                        .foregroundStyle(.secondary)
+-                }
+-            } else {
+-                ForEach(windows) { window in
+-                    WidgetWindowRow(window: window, now: now)
+-                }
++    private func ringSize(_ count: Int) -> CGFloat { count == 1 ? 68 : count == 2 ? 58 : 52 }
++
++    private func cellWidth(_ count: Int) -> CGFloat { count == 1 ? 110 : count == 2 ? 84 : 74 }
++
++    private func total(_ tokens: Int64) -> some View {
++        VStack(alignment: .leading, spacing: 0) {
++            WidgetTotal(tokens: tokens, staleSince: snapshot.staleReadingDate(at: now), now: now)
++            if let days = snapshot.recentDays {
++                WidgetActivityChart(days: days).padding(.top, 8)
+             }
+-            Spacer(minLength: 0)
+-            // Two windows fill a column; with fewer there's room for the chart.
+-            if windows.count < Self.maxWindowsPerProvider, let days = provider.recentDays {
+-                WidgetActivityChart(days: days)
++        }
++    }
++
++    private func activity(_ provider: WidgetProviderSnapshot) -> some View {
++        HStack(spacing: 8) {
++            WidgetLogo(provider: provider.provider, size: 16)
++            VStack(alignment: .leading, spacing: 0) {
++                Text(verbatim: provider.displayName).font(WidgetLayout.title).lineLimit(1)
++                WidgetProviderStatus(provider: provider)
+             }
+         }
+-        .frame(maxWidth: .infinity, alignment: .leading)
++        .accessibilityElement(children: .combine)
+     }
++}
++
++/// The total and its chart, then one row per limit. The chart takes the
++/// height the rows leave, so few rows never mean an empty half.
++struct LargeUsageWidgetView: View {
++    nonisolated static let maxRows = 4
++    /// Without a total on top there is room for more.
++    nonisolated static let maxRowsWithoutTotal = 6
+ 
+-    private var staleReadingDate: Date? {
+-        let oldest = snapshot.providers(fitting: Self.maxRows).compactMap(\.updatedAt).min() ?? snapshot.generatedAt
+-        guard now.timeIntervalSince(oldest) > WidgetSnapshot.staleThreshold else { return nil }
+-        return oldest
++    let snapshot: WidgetSnapshot
++    let now: Date
++    @Environment(\.locale) private var locale
++
++    var body: some View {
++        let tokens = snapshot.tokensToday
++        let days = tokens == nil ? nil : snapshot.recentDays
++        let rows = snapshot.rows(fitting: tokens == nil ? Self.maxRowsWithoutTotal : Self.maxRows)
++        if tokens == nil, rows.count <= 2, rows.allSatisfy({ $0.window != nil }) {
++            HStack(alignment: .top, spacing: 12) {
++                ForEach(rows) { row in
++                    WidgetRingCell(row: row, now: now, size: rows.count == 1 ? 180 : 124, isDetailed: true)
++                        .accountLink(row.provider)
++                }
++            }
++            .frame(maxHeight: .infinity)
++        } else {
++            list(rows, tokens: tokens, days: days)
++        }
++    }
++
++    private func list(_ rows: [WidgetSummaryRow], tokens: Int64?, days: [Double]?) -> some View {
++        VStack(alignment: .leading, spacing: 0) {
++            if let tokens {
++                WidgetTotal(tokens: tokens, size: 36, unitBeside: true, staleSince: snapshot.staleReadingDate(at: now), now: now)
++            }
++            if let days {
++                WidgetActivityChart(days: days, spacing: 4)
++                    .frame(minHeight: 36, maxHeight: .infinity)
++                    .padding(.top, 6)
++                HStack {
++                    if let first = Calendar.current.date(byAdding: .day, value: 1 - days.count, to: now) {
++                        Text(verbatim: UzbekOrthography.dateText(
++                            first.formatted(.dateTime.day().month(.abbreviated).locale(locale)), locale: locale))
++                    }
++                    Spacer(minLength: 4)
++                    Text("Today")
++                }
++                .widgetCaption()
++                .accessibilityHidden(true)
++                .padding(.top, 3)
++                .padding(.bottom, 8)
++            }
++            ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
++                if index > 0 {
++                    Divider()
++                        .padding(.leading, WidgetSummaryRowView.markSize + 10)
++                        .padding(.vertical, 5)
++                }
++                WidgetSummaryRowView(row: row, now: now)
++                    .accountLink(row.provider)
++                    .frame(maxHeight: days == nil && (tokens != nil || rows.count > 2) ? .infinity : nil)
++            }
++        }
+     }
+ }
+diff --git a/Shared/Widget/WidgetSnapshot.swift b/Shared/Widget/WidgetSnapshot.swift
+index 941b118ba24398fb5249e855b91ce34a13488fec..4fe896d4aab85e86011ac019947bf0865c6708e5 100644
+--- a/Shared/Widget/WidgetSnapshot.swift
++++ b/Shared/Widget/WidgetSnapshot.swift
+@@ -106,6 +106,7 @@ struct WidgetSnapshot: Codable, Sendable, Equatable {
+                 provider.requestsToday = nil
+                 provider.creditsToday = nil
+                 provider.recentDays = nil
++                provider.recentPeakTokens = nil
+             }
+             return provider
+         })
+@@ -171,6 +172,9 @@ struct WidgetProviderSnapshot: Codable, Sendable, Equatable, Identifiable {
+     /// amounts. `nil` when the app's charts are turned off or there's no
+     /// history; optional, so snapshots from earlier versions still read.
+     var recentDays: [Double]? = nil
++    /// Tokens on the busiest of those days, so several providers can share
++    /// one chart. `nil` when the days don't measure tokens.
++    var recentPeakTokens: Int64? = nil
+     /// When these displayed values were obtained, not when another
+     /// provider caused the app to write the file. Optional for old readers.
+     var updatedAt: Date? = nil
+@@ -253,7 +257,7 @@ extension WidgetSnapshot.State {
+ 
+ extension WidgetProviderSnapshot {
+     private enum CodingKeys: String, CodingKey {
+-        case provider, selectionID, accountName, planName, modelName, windows, activityDay, tokensToday, tokensLast30Days, requestsToday, creditsToday, quotaUnavailableReason, recentDays, updatedAt, totals
++        case provider, selectionID, accountName, planName, modelName, windows, activityDay, tokensToday, tokensLast30Days, requestsToday, creditsToday, quotaUnavailableReason, recentDays, recentPeakTokens, updatedAt, totals
+     }
+ 
+     /// An unknown provider fails, so the list can skip it; an unknown window
+@@ -273,6 +277,7 @@ extension WidgetProviderSnapshot {
+         creditsToday = try container.decodeIfPresent(Decimal.self, forKey: .creditsToday)
+         quotaUnavailableReason = try? container.decodeIfPresent(QuotaUnavailableReason.self, forKey: .quotaUnavailableReason)
+         recentDays = try? container.decodeIfPresent([Double].self, forKey: .recentDays)
++        recentPeakTokens = try? container.decodeIfPresent(Int64.self, forKey: .recentPeakTokens)
+         updatedAt = try? container.decodeIfPresent(Date.self, forKey: .updatedAt)
+         totals = (try? container.decodeIfPresent([Skippable<UsageTotal>].self, forKey: .totals))?.compactMap(\.value)
+     }
+diff --git a/Shared/Widget/WidgetSummary.swift b/Shared/Widget/WidgetSummary.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..46833eb3e65148b19ecead5ca1880a93cb46ac9b
+--- /dev/null
++++ b/Shared/Widget/WidgetSummary.swift
+@@ -0,0 +1,81 @@
++import Foundation
++
++/// One line of a widget: a provider and the limit shown for it. Without a
++/// known percentage there is no limit, so no gauge is ever drawn empty.
++struct WidgetSummaryRow: Identifiable, Equatable {
++    let provider: WidgetProviderSnapshot
++    var window: UsageWindow?
++
++    var id: String { "\(provider.id)|\(window?.id ?? "")" }
++
++    func isStale(at date: Date) -> Bool {
++        guard let captured = window?.observedAt ?? provider.updatedAt else { return false }
++        return date.timeIntervalSince(captured) > WidgetSnapshot.staleThreshold
++    }
++}
++
++extension WidgetSnapshot {
++    /// The rows for a widget with room for `limit` of them. Every provider
++    /// gets its tightest limit before any gets a second one, and the order
++    /// stays as configured, so rows don't jump between refreshes.
++    ///
++    /// - Parameter limitsOnly: Leaves out providers without a percentage.
++    func rows(fitting limit: Int, limitsOnly: Bool = false) -> [WidgetSummaryRow] {
++        var source = self
++        if limitsOnly {
++            source.state = .providers(providers.filter { $0.mostRelevantWindow != nil })
++        }
++        let shown = source.providers(fitting: limit)
++        let extras = shown
++            .flatMap { provider in
++                provider.windows
++                    .filter { $0.usage != nil && $0.id != provider.mostRelevantWindow?.id }
++                    .map { WidgetSummaryRow(provider: provider, window: $0) }
++            }
++            .enumerated()
++            .sorted { lhs, rhs in
++                guard let left = lhs.element.window?.usage, let right = rhs.element.window?.usage, left != right else {
++                    return lhs.offset < rhs.offset
++                }
++                return left > right
++            }
++            .prefix(max(0, limit - shown.count))
++            .map(\.element)
++        return shown.flatMap { provider -> [WidgetSummaryRow] in
++            guard let tightest = provider.mostRelevantWindow else { return [WidgetSummaryRow(provider: provider)] }
++            let windows = [tightest] + extras.filter { $0.provider.id == provider.id }.compactMap(\.window)
++            return windows.sortedForDisplay().map { WidgetSummaryRow(provider: provider, window: $0) }
++        }
++    }
++
++    /// Tokens used today by every provider that counts them, or `nil` when
++    /// none does. Credits and requests are never mixed in.
++    var tokensToday: Int64? {
++        let counts = providers.compactMap(\.tokensToday)
++        return counts.isEmpty ? nil : counts.reduce(0, +)
++    }
++
++    /// The last two weeks of all providers together, as shares of the
++    /// busiest day. Each provider's own shares are first put back on a
++    /// common scale; a provider without that scale is left out unless it is
++    /// the only one shown.
++    var recentDays: [Double]? {
++        if providers.count == 1 { return providers[0].recentDays }
++        var totals = [Double](repeating: 0, count: WidgetProviderSnapshot.recentDayCount)
++        for provider in providers {
++            guard let days = provider.recentDays, let peak = provider.recentPeakTokens else { continue }
++            // Today is last in every series, so line them up from the end.
++            for (offset, share) in days.reversed().enumerated() where offset < totals.count {
++                totals[totals.count - 1 - offset] += share * Double(peak)
++            }
++        }
++        guard let peak = totals.max(), peak > 0 else { return nil }
++        return totals.map { $0 / peak }
++    }
++
++    /// When the oldest reading was made, once it is too old to pass as current.
++    func staleReadingDate(at date: Date) -> Date? {
++        let oldest = providers.compactMap(\.updatedAt).min() ?? generatedAt
++        return date.timeIntervalSince(oldest) > Self.staleThreshold ? oldest : nil
++    }
++}
+diff --git a/Shared/Widget/WidgetViews.swift b/Shared/Widget/WidgetViews.swift
+index d80805938d14f2a2ce96891ba98d1e13950b1f60..fa6f7547cccc6a80bf510c8b2ab1d6040a3d4763 100644
+--- a/Shared/Widget/WidgetViews.swift
++++ b/Shared/Widget/WidgetViews.swift
+@@ -1,60 +1,263 @@
+ import SwiftUI
++import WidgetKit
+ 
+ /// Shared pieces of the desktop widget. The widget renders a snapshot the
+ /// main app produced and nothing else — no providers, files, credentials,
+ /// or network access live on this side.
+ enum WidgetLayout {
+-    static let contentSpacing: CGFloat = 8
+-    static let barHeight: CGFloat = 4
++    static let title = Font.system(size: 13, weight: .semibold)
++    /// Drawn at 12 pt and allowed to shrink to 11, the smallest size a
++    /// widget should use. Longer text is cut instead of getting smaller.
++    static let caption = Font.system(size: 12)
++    static let captionScale: CGFloat = 11 / 12
++
++    static func number(_ size: CGFloat) -> Font {
++        .system(size: size, weight: .semibold, design: .rounded)
++    }
++}
++
++extension View {
++    func widgetCaption() -> some View {
++        font(WidgetLayout.caption)
++            .foregroundStyle(.secondary)
++            .lineLimit(1)
++            .minimumScaleFactor(WidgetLayout.captionScale)
++            .allowsTightening(true)
++    }
++
++    func widgetNumber(_ size: CGFloat) -> some View {
++        font(WidgetLayout.number(size))
++            .monospacedDigit()
++            .lineLimit(1)
++            .minimumScaleFactor(0.6)
++    }
++}
++
++extension UsageLevel {
++    /// Like the Batteries widget: green until little is left.
++    var widgetTint: Color {
++        switch self {
++        case .normal, .elevated: .green
++        case .high, .critical: tint
++        }
++    }
+ }
+ 
+-/// Small brand line: the symbol plus the name, quieter than the data.
+-struct WidgetHeader: View {
+-    var updatedAt: Date? = nil
+-    var now: Date = .now
+-    var compactNote = false
++// MARK: Limits
++
++/// The percentage, led by a symbol when little is left. The desktop can
++/// draw widgets without color, so the tint is never the only sign.
++struct WidgetPercentage: View {
++    let usage: UsagePercentage
++    let size: CGFloat
++    var showsSymbol = true
++    @Environment(\.usageAmountStyle) private var style
+ 
+     var body: some View {
+-        HStack(spacing: 5) {
+-            LensMark()
+-                .fill(.secondary)
+-                .aspectRatio(LensMark.aspectRatio, contentMode: .fit)
+-                .frame(height: 10)
+-            Text(verbatim: AppInfo.name)
+-                .font(.caption.weight(.semibold))
+-                .foregroundStyle(.secondary)
+-                .fixedSize(horizontal: true, vertical: false)
+-            Spacer(minLength: 4)
+-            if let updatedAt {
+-                WidgetUpdatedLabel(updatedAt: updatedAt, now: now, compact: compactNote)
+-                    .font(.caption2)
+-                    .foregroundStyle(.tertiary)
+-                    .lineLimit(1)
++        HStack(alignment: .firstTextBaseline, spacing: size > 24 ? 4 : 2) {
++            if showsSymbol, let symbol = usage.level.symbolName {
++                Image(systemName: symbol)
++                    .font(.system(size: max(11, size * 0.38), weight: .semibold))
++                    .foregroundStyle(usage.level.widgetTint)
++                    .widgetAccentable()
+             }
++            Text(verbatim: style.percent(usage)).widgetNumber(size)
+         }
+-        .accessibilityElement(children: .combine)
+     }
+ }
+ 
+-/// Keep these labels as localizable Text, so a widget language change
+-/// doesn't depend on restarting the extension's cached Bundle language.
+-struct WidgetUpdatedLabel: View {
+-    let updatedAt: Date
++/// A thick bar for the one limit a small widget shows.
++struct WidgetLimitBar: View {
++    let usage: UsagePercentage
++    var height: CGFloat = 8
++    @Environment(\.usageAmountStyle) private var style
++    @Environment(\.colorSchemeContrast) private var contrast
++
++    var body: some View {
++        GeometryReader { proxy in
++            ZStack(alignment: .leading) {
++                Capsule().fill(contrast == .increased ? Palette.trackHighContrast : Palette.track)
++                if style.displayValue(usage) > 0 {
++                    Capsule()
++                        .fill(usage.level.widgetTint)
++                        .frame(width: max(height, proxy.size.width * style.barFraction(usage)))
++                        .widgetAccentable()
++                }
++            }
++        }
++        .frame(height: height)
++        .accessibilityHidden(true)
++    }
++}
++
++struct WidgetLogo: View {
++    let provider: ProviderID
++    let size: CGFloat
++
++    var body: some View {
++        ProviderLogo(provider: provider)
++            .frame(width: size, height: size)
++            // Some marks sit on a tile of their own; soften its corners.
++            .clipShape(.rect(cornerRadius: size * 0.2, style: .continuous))
++            .accessibilityHidden(true)
++    }
++}
++
++/// A limit as a ring around the provider's logo.
++struct WidgetRing: View {
++    let provider: ProviderID
++    let usage: UsagePercentage
++    /// Outer diameter, the line included.
++    let size: CGFloat
++    var line: CGFloat = 6
++    @Environment(\.usageAmountStyle) private var style
++    @Environment(\.colorSchemeContrast) private var contrast
++
++    var body: some View {
++        ZStack {
++            Circle()
++                .stroke(contrast == .increased ? Palette.trackHighContrast : Palette.track, lineWidth: line)
++            if style.displayValue(usage) > 0 {
++                Circle()
++                    .trim(from: 0, to: style.barFraction(usage))
++                    .stroke(usage.level.widgetTint, style: StrokeStyle(lineWidth: line, lineCap: .round))
++                    .rotationEffect(.degrees(-90))
++                    .widgetAccentable()
++            }
++            WidgetLogo(provider: provider, size: size * 0.32)
++        }
++        .padding(line / 2)
++        .frame(width: size, height: size)
++        .accessibilityHidden(true)
++    }
++}
++
++/// Ring, percentage and window name, stacked. Several stand side by side.
++struct WidgetRingCell: View {
++    let row: WidgetSummaryRow
++    let usage: UsagePercentage
+     let now: Date
+-    var compact = false
++    let size: CGFloat
++    /// For rings that have the widget to themselves: a larger number, the
++    /// reset, and a mark on an old reading.
++    let isDetailed: Bool
++
++    init?(row: WidgetSummaryRow, now: Date, size: CGFloat, isDetailed: Bool = false) {
++        guard let usage = row.window?.usage else { return nil }
++        self.row = row
++        self.usage = usage
++        self.now = now
++        self.size = size
++        self.isDetailed = isDetailed
++    }
+ 
+-    var text: Text {
+-        // WidgetKit advances this text even when it delays a new timeline.
+-        // A string calculated from entry.date would stay "10m ago" indefinitely.
+-        let elapsed = Text(.currentDate, format: Self.ageFormat(since: updatedAt))
+-        return compact ? elapsed : Text("Updated \(elapsed)")
++    var body: some View {
++        VStack(spacing: 0) {
++            WidgetRing(provider: row.provider.provider, usage: usage, size: size, line: max(6, size * 0.09))
++                .padding(.bottom, 4)
++            WidgetPercentage(usage: usage, size: max(17, size * 0.26))
++            if let window = row.window {
++                HStack(spacing: 2) {
++                    if isDetailed, row.isStale(at: now) { WidgetStaleMark() }
++                    Text(window.kind.titleKey).widgetCaption()
++                }
++                if let scope = window.scope {
++                    Text(verbatim: scope).widgetCaption()
++                }
++                if isDetailed, let resetsAt = window.resetsAt {
++                    WidgetResetLine(resetsAt: resetsAt, now: now)
++                }
++            }
++        }
++        .frame(maxWidth: .infinity)
++        .widgetLimitAccessibility(row, now: now)
+     }
++}
+ 
+-    static func ageFormat(since date: Date) -> SystemFormatStyle.DateReference {
+-        .reference(to: date, allowedFields: [.day, .hour, .minute], maxFieldCount: 1)
++/// One line of the large widget. A provider without a percentage shows its
++/// activity and no ring.
++struct WidgetSummaryRowView: View {
++    static let markSize: CGFloat = 36
++
++    let row: WidgetSummaryRow
++    let now: Date
++    @Environment(\.locale) private var locale
++
++    var body: some View {
++        if let window = row.window, let usage = window.usage {
++            HStack(spacing: 10) {
++                WidgetRing(provider: row.provider.provider, usage: usage, size: Self.markSize, line: 5)
++                VStack(alignment: .leading, spacing: 1) {
++                    HStack(alignment: .firstTextBaseline, spacing: 5) {
++                        Text(verbatim: row.provider.displayName)
++                            .font(WidgetLayout.title)
++                            .lineLimit(1)
++                        window.scopedTitle.widgetCaption().layoutPriority(1)
++                        if row.isStale(at: now) { WidgetStaleMark() }
++                    }
++                    if let resetsAt = window.resetsAt {
++                        WidgetResetLine(resetsAt: resetsAt, now: now)
++                    }
++                }
++                Spacer(minLength: 4)
++                WidgetPercentage(usage: usage, size: 20)
++                    .fixedSize()
++            }
++            .widgetLimitAccessibility(row, now: now)
++        } else {
++            HStack(spacing: 10) {
++                WidgetLogo(provider: row.provider.provider, size: 18)
++                    .frame(width: Self.markSize, height: Self.markSize)
++                VStack(alignment: .leading, spacing: 1) {
++                    Text(verbatim: row.provider.displayName)
++                        .font(WidgetLayout.title)
++                        .lineLimit(1)
++                    if row.provider.tokensToday != nil {
++                        Text("tokens today").widgetCaption()
++                    } else {
++                        WidgetProviderStatus(provider: row.provider)
++                    }
++                }
++                Spacer(minLength: 4)
++                if let tokens = row.provider.tokensToday {
++                    Text(verbatim: UsageFormatter.tokens(tokens, locale: locale))
++                        .widgetNumber(20)
++                        .fixedSize()
++                }
++            }
++            .accessibilityElement(children: .combine)
++        }
+     }
++}
+ 
+-    var body: some View { text }
++private struct WidgetLimitAccessibility: ViewModifier {
++    let row: WidgetSummaryRow
++    let now: Date
++    @Environment(\.usageAmountStyle) private var style
++
++    func body(content: Content) -> some View {
++        content
++            .accessibilityElement(children: .ignore)
++            .accessibilityLabel(Text(verbatim: [row.provider.displayName, row.window?.accessibilityTitle]
++                .compactMap(\.self).joined(separator: ", ")))
++            .accessibilityValue(value)
++    }
++
++    private var value: String {
++        guard let window = row.window, let usage = window.usage else { return String(localized: "Unavailable") }
++        var parts = [style.accessibilityDescription(usage)]
++        if let level = usage.level.accessibilityDescription { parts.append(level) }
++        if let resetsAt = window.resetsAt {
++            parts.append(ResetTimeFormatter().accessibleResetDescription(for: resetsAt, now: now))
++        }
++        return parts.joined(separator: ", ")
++    }
++}
++
++extension View {
++    func widgetLimitAccessibility(_ row: WidgetSummaryRow, now: Date) -> some View {
++        modifier(WidgetLimitAccessibility(row: row, now: now))
++    }
+ }
+ 
+ /// "58% left" or "42% used", with a warning glyph when little is left.
+@@ -93,151 +296,154 @@ struct WidgetRemainingLabel: View {
+     }
+ }
+ 
+-/// One quota window: name, bar, remaining, and when it resets.
+-struct WidgetWindowRow: View {
+-    let window: UsageWindow
++// MARK: Activity
++
++/// Today's tokens of every provider in the widget, as one large number.
++struct WidgetTotal: View {
++    let tokens: Int64
++    var size: CGFloat = 30
++    /// The unit beside the number, or below it where the column is narrow.
++    var unitBeside = false
++    /// Off under a provider's name, where the unit says "tokens today".
++    var showsTitle = true
++    var staleSince: Date? = nil
+     let now: Date
+-    var showsResetLine = true
+-
+-    private let formatter = ResetTimeFormatter()
+-    @Environment(\.usageAmountStyle) private var style
++    @Environment(\.locale) private var locale
+ 
+     var body: some View {
+-        VStack(alignment: .leading, spacing: 3) {
+-            HStack(alignment: .firstTextBaseline) {
+-                // "Weekly · Gemini" when a provider has several windows of one length.
+-                HStack(spacing: 0) {
+-                    Text(window.kind.titleKey)
+-                    if let scope = window.scope { Text(verbatim: " · \(scope)") }
++        VStack(alignment: .leading, spacing: 0) {
++            HStack(spacing: 4) {
++                if showsTitle {
++                    Text("Today").font(WidgetLayout.title).foregroundStyle(.secondary).lineLimit(1)
++                }
++                Spacer(minLength: 0)
++                if let staleSince {
++                    if unitBeside {
++                        WidgetUpdatedLine(updatedAt: staleSince, now: now)
++                    } else {
++                        WidgetStaleMark()
++                    }
+                 }
+-                    .font(.caption)
+-                    .foregroundStyle(.secondary)
+-                    .lineLimit(1)
+-                Spacer(minLength: 6)
+-                WidgetRemainingLabel(usage: window.usage, font: .caption)
+             }
+-            UsageProgressView(usage: window.usage, height: WidgetLayout.barHeight)
+-            if showsResetLine, let resetsAt = window.resetsAt {
+-                WidgetResetLabel(resetsAt: resetsAt, now: now)
+-                    .font(.caption2)
+-                    .foregroundStyle(.tertiary)
+-                    .lineLimit(1)
++            if unitBeside {
++                HStack(alignment: .firstTextBaseline, spacing: 5) {
++                    amount
++                    Text("tokens").font(WidgetLayout.title.weight(.regular)).foregroundStyle(.secondary).lineLimit(1)
++                }
++            } else {
++                amount
++                (showsTitle ? Text("tokens") : Text("tokens today")).widgetCaption()
+             }
+         }
+-        .accessibilityElement(children: .ignore)
+-        .accessibilityLabel(window.accessibilityTitle)
+-        .accessibilityValue(accessibilityValue)
++        .accessibilityElement(children: .combine)
+     }
+ 
+-    private var accessibilityValue: String {
+-        guard let usage = window.usage else { return String(localized: "Unavailable") }
+-        var parts = [style.accessibilityDescription(usage)]
+-        if let resetsAt = window.resetsAt {
+-            parts.append(formatter.accessibleResetDescription(for: resetsAt, now: now))
+-        }
+-        return parts.joined(separator: ", ")
++    private var amount: some View {
++        Text(verbatim: UsageFormatter.tokens(tokens, locale: locale)).widgetNumber(size)
+     }
+ }
+ 
+-/// Provider name with its logo, sized for a widget.
+-struct WidgetProviderName: View {
+-    let provider: ProviderID
+-    /// "Codex · Work" for an added account; the provider's name otherwise.
+-    var name: String? = nil
+-    var font: Font = .subheadline
+-    var updatedAt: Date? = nil
+-    var now: Date? = nil
++/// The last two weeks as bars, today in the accent color. Shape only: it
++/// takes whatever height the widget has left.
++struct WidgetActivityChart: View {
++    let days: [Double]
++    var spacing: CGFloat = 3
+ 
+     var body: some View {
+-        HStack(spacing: 5) {
+-            ProviderLogo(provider: provider)
+-                .frame(width: 12, height: 12)
+-            Text(verbatim: name ?? provider.displayName)
+-                .font(font.weight(.semibold))
+-                .lineLimit(1)
+-                .minimumScaleFactor(0.85)
+-            if let updatedAt, let now, now.timeIntervalSince(updatedAt) > WidgetSnapshot.staleThreshold {
+-                let description = WidgetUpdatedLabel(updatedAt: updatedAt, now: now).text
+-                Image(systemName: "clock")
+-                    .font(.caption2)
+-                    .foregroundStyle(.secondary)
+-                    .help(description)
+-                    .accessibilityLabel(description)
++        GeometryReader { proxy in
++            HStack(alignment: .bottom, spacing: spacing) {
++                ForEach(Array(days.enumerated()), id: \.offset) { index, value in
++                    let isToday = index == days.count - 1
++                    UnevenRoundedRectangle(cornerRadii: .init(topLeading: 3, bottomLeading: 1.5, bottomTrailing: 1.5, topTrailing: 3),
++                                           style: .continuous)
++                        .fill(isToday ? Color.accentColor : Color.primary.opacity(value > 0 ? 0.2 : 0.1))
++                        .widgetAccentable(isToday)
++                        .frame(maxWidth: .infinity)
++                        // An idle day stays a thin mark, so the gap reads as a day.
++                        .frame(height: max(3, proxy.size.height * value))
++                }
+             }
++            .frame(maxHeight: .infinity, alignment: .bottom)
+         }
+-        .accessibilityElement(children: .combine)
++        .accessibilityElement()
++        .accessibilityLabel(Text("Activity, last 14 days"))
+     }
+ }
+ 
+-/// One provider on one line: its tightest window, or its activity when it
+-/// reports no limits. Used when several providers share a widget.
+-struct WidgetProviderRow: View {
+-    static let nameWidth: CGFloat = 94
+-    /// Fixed trailing columns keep every row's bar the same length.
+-    static let remainingWidth: CGFloat = 74
+-    static let resetWidth: CGFloat = 50
+-
++/// What a provider without a percentage can still say, on one line.
++struct WidgetProviderStatus: View {
+     let provider: WidgetProviderSnapshot
+-    let now: Date
+-
+-    private let formatter = ResetTimeFormatter()
+-    @Environment(\.usageAmountStyle) private var style
+ 
+     var body: some View {
+-        HStack(alignment: .center, spacing: 10) {
+-            VStack(alignment: .leading, spacing: 1) {
+-                WidgetProviderName(provider: provider.provider, name: provider.displayName, font: .caption, updatedAt: provider.updatedAt, now: now)
+-                WidgetTokenSummary(provider: provider, compact: true)
+-            }
+-            .frame(width: Self.nameWidth, alignment: .leading)
+-            if let window = provider.mostRelevantWindow {
+-                UsageProgressView(usage: window.usage, height: WidgetLayout.barHeight)
+-                WidgetRemainingLabel(usage: window.usage, font: .caption, compact: true)
+-                    .frame(width: Self.remainingWidth, alignment: .trailing)
+-                WidgetCountdown(resetsAt: window.resetsAt, now: now)
+-                    .font(.caption2)
+-                    .monospacedDigit()
+-                    .foregroundStyle(.tertiary)
+-                    .lineLimit(1)
+-                    .minimumScaleFactor(0.7)
+-                    .frame(width: Self.resetWidth, alignment: .trailing)
++        Group {
++            if provider.activityText() != nil {
++                WidgetActivityLabel(provider: provider)
++            } else if !provider.windows.isEmpty {
++                Text("Waiting for update")
+             } else {
+-                // Without limits, the recent days are the most there is to see.
+-                if let days = provider.recentDays {
+-                    WidgetActivityChart(days: days, height: 12)
+-                } else if provider.totals?.isEmpty != false {
+-                    Text("Limits unavailable", comment: "Widget row for a provider that reports no usage limits")
+-                        .font(.caption)
+-                        .foregroundStyle(.secondary)
+-                        .lineLimit(1)
+-                    Spacer(minLength: 4)
+-                }
+-                WidgetActivityLabel(provider: provider, short: true)
+-                    .font(.caption2)
+-                    .monospacedDigit()
+-                    .foregroundStyle(.tertiary)
+-                    .lineLimit(1)
+-                    .fixedSize()
++                Text("Usage limits unavailable")
+             }
+         }
+-        .accessibilityElement(children: .ignore)
+-        .accessibilityLabel(Text(verbatim: provider.displayName))
+-        .accessibilityValue(accessibilityValue)
++        .widgetCaption()
+     }
++}
+ 
+-    private var accessibilityValue: String {
+-        guard let window = provider.mostRelevantWindow, let usage = window.usage else {
+-            return provider.activityText() ?? String(localized: "Usage limits unavailable")
+-        }
+-        var parts = [style.accessibilityDescription(usage)]
+-        if let resetsAt = window.resetsAt {
+-            parts.append(formatter.accessibleResetDescription(for: resetsAt, now: now))
++struct WidgetActivityLabel: View {
++    let provider: WidgetProviderSnapshot
++    @Environment(\.locale) private var locale
++
++    var body: some View {
++        if let tokens = provider.tokensToday {
++            let amount = UsageFormatter.tokens(tokens, locale: locale)
++            Text("\(amount) tokens today")
++        } else if let credits = provider.creditsToday {
++            let amount = UsageFormatter.credits(credits, locale: locale)
++            Text("\(amount) credits today")
++        } else if let total = provider.totals?.first {
++            let amount = UsageFormatter.credits(total.value, locale: locale)
++            switch total.kind {
++            case .creditsUsed: Text("\(amount) credits used")
++            case .creditsRemaining: Text("\(amount) credits remaining")
++            case .charactersUsed: Text("\(amount) characters used")
++            case .charactersRemaining: Text("\(amount) characters remaining")
++            }
+         }
+-        if provider.showsTokenSummary, let activity = provider.activityText() { parts.append(activity) }
+-        return parts.joined(separator: ", ")
+     }
+ }
+ 
++// MARK: Times
++
++/// Marks a reading that is too old to pass as current.
++struct WidgetStaleMark: View {
++    var body: some View {
++        Image(systemName: "clock")
++            .font(.system(size: 11))
++            .foregroundStyle(.secondary)
++            .accessibilityHidden(true)
++    }
++}
++
++/// Keep these labels as localizable Text, so a widget language change
++/// doesn't depend on restarting the extension's cached Bundle language.
++struct WidgetUpdatedLabel: View {
++    let updatedAt: Date
++    let now: Date
++    var compact = false
++
++    var text: Text {
++        // WidgetKit advances this text even when it delays a new timeline.
++        // A string calculated from entry.date would stay "10m ago" indefinitely.
++        let elapsed = Text(.currentDate, format: Self.ageFormat(since: updatedAt))
++        return compact ? elapsed : Text("Updated \(elapsed)")
++    }
++
++    static func ageFormat(since date: Date) -> SystemFormatStyle.DateReference {
++        .reference(to: date, allowedFields: [.day, .hour, .minute], maxFieldCount: 1)
++    }
++
++    var body: some View { text }
++}
++
+ /// WidgetKit renders the timer itself between timeline entries. Unlike a
+ /// formatted string it keeps counting even when the extension is asleep.
+ struct WidgetCountdown: View {
+@@ -274,65 +480,61 @@ struct WidgetResetLabel: View {
+     }
+ }
+ 
+-struct WidgetActivityLabel: View {
+-    let provider: WidgetProviderSnapshot
+-    var short = false
+-    @Environment(\.locale) private var locale
++/// The reset on one line. Languages that need more room than the widget has
++/// get a symbol in place of the words.
++struct WidgetResetLine: View {
++    let resetsAt: Date
++    let now: Date
+ 
+     var body: some View {
+-        if let tokens = provider.tokensToday {
+-            let amount = UsageFormatter.tokens(tokens, locale: locale)
+-            if short { Text("\(amount) tokens") } else { Text("\(amount) tokens today") }
+-        } else if let credits = provider.creditsToday {
+-            let amount = UsageFormatter.credits(credits, locale: locale)
+-            if short { Text("\(amount) credits") } else { Text("\(amount) credits today") }
+-        } else if let total = provider.totals?.first {
+-            let amount = UsageFormatter.credits(total.value, locale: locale)
+-            switch total.kind {
+-            case .creditsUsed: Text("\(amount) credits used")
+-            case .creditsRemaining: Text("\(amount) credits remaining")
+-            case .charactersUsed: Text("\(amount) characters used")
+-            case .charactersRemaining: Text("\(amount) characters remaining")
++        ViewThatFits(in: .horizontal) {
++            WidgetResetLabel(resetsAt: resetsAt, now: now)
++            HStack(spacing: 3) {
++                Image(systemName: "arrow.clockwise")
++                WidgetCountdown(resetsAt: resetsAt, now: now)
+             }
+         }
++        .widgetCaption()
+     }
+ }
+ 
+-/// The last two weeks as bars, today brightest — the popover's 30-day
+-/// chart, shortened to fit a widget. Shape only: amounts stay in the app.
+-struct WidgetActivityChart: View {
+-    let days: [Double]
+-    var height: CGFloat = 16
++/// The age of an old reading, in words where they fit.
++struct WidgetUpdatedLine: View {
++    let updatedAt: Date
++    let now: Date
+ 
+     var body: some View {
+-        HStack(alignment: .bottom, spacing: 1.5) {
+-            ForEach(Array(days.enumerated()), id: \.offset) { index, value in
+-                RoundedRectangle(cornerRadius: 1, style: .continuous)
+-                    .fill(fill(value: value, isToday: index == days.count - 1))
+-                    .frame(maxWidth: .infinity)
+-                    // An idle day stays a thin mark, so the gap reads as a day.
+-                    .frame(height: value > 0 ? max(height * value, 2.5) : 1)
++        ViewThatFits(in: .horizontal) {
++            WidgetUpdatedLabel(updatedAt: updatedAt, now: now)
++            HStack(spacing: 3) {
++                WidgetStaleMark()
++                WidgetUpdatedLabel(updatedAt: updatedAt, now: now, compact: true)
+             }
+         }
+-        .frame(height: height, alignment: .bottom)
+-        .accessibilityElement()
+-        .accessibilityLabel(Text("Activity, last 14 days"))
+-    }
+-
+-    private func fill(value: Double, isToday: Bool) -> Color {
+-        guard value > 0 else { return Palette.track }
+-        return isToday ? Color.accentColor : Color.accentColor.opacity(0.45)
++        .widgetCaption()
+     }
+ }
+ 
+-/// Shown when quota is missing — short, with troubleshooting left to the app.
+-struct WidgetUnavailableLabel: View {
++// MARK: Shared with the planning widgets
++
++/// Provider name with its logo, sized for a widget.
++struct WidgetProviderName: View {
++    let provider: WidgetProviderSnapshot
++    let now: Date
++
+     var body: some View {
+-        Text("Usage limits unavailable")
+-            .font(.caption)
+-            .foregroundStyle(.secondary)
+-            .lineLimit(2)
+-            .minimumScaleFactor(0.9)
++        HStack(spacing: 5) {
++            WidgetLogo(provider: provider.provider, size: 13)
++            Text(verbatim: provider.displayName)
++                .font(WidgetLayout.title)
++                .lineLimit(1)
++            if provider.isStale(at: now), let updatedAt = provider.updatedAt {
++                WidgetStaleMark()
++                    .accessibilityHidden(false)
++                    .accessibilityLabel(WidgetUpdatedLabel(updatedAt: updatedAt, now: now).text)
++            }
++        }
++        .accessibilityElement(children: .combine)
+     }
+ }
+ 
+@@ -342,47 +544,15 @@ struct WidgetMessageView: View {
+     let message: LocalizedStringKey
+ 
+     var body: some View {
+-        VStack(alignment: .leading, spacing: 6) {
+-            WidgetHeader()
+-            Spacer(minLength: 0)
++        VStack(alignment: .leading, spacing: 4) {
+             Text(title)
+-                .font(.callout.weight(.semibold))
++                .font(WidgetLayout.title)
+             Text(message)
+-                .font(.caption)
++                .font(WidgetLayout.caption)
+                 .foregroundStyle(.secondary)
+-                .fixedSize(horizontal: false, vertical: true)
+-            Spacer(minLength: 0)
++                .minimumScaleFactor(WidgetLayout.captionScale)
+         }
+-        .frame(maxWidth: .infinity, alignment: .leading)
++        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+         .accessibilityElement(children: .combine)
+     }
+ }
+-
+-/// Keep the token period visible even when quota windows occupy the row.
+-struct WidgetTokenSummary: View {
+-    let provider: WidgetProviderSnapshot
+-    var compact = false
+-    @Environment(\.locale) private var locale
+-
+-    @ViewBuilder var body: some View {
+-        if provider.showsTokenSummary, let today = provider.tokensToday {
+-            let count = UsageFormatter.tokens(today, locale: locale)
+-            Group {
+-                if let total = provider.tokensLast30Days {
+-                    let month = UsageFormatter.tokens(total, locale: locale)
+-                    if compact {
+-                        Text("\(month) tokens · 30d")
+-                    } else {
+-                        Text("\(count) today · \(month) tokens / 30d")
+-                    }
+-                } else {
+-                    Text("\(count) tokens today")
+-                }
+-            }
+-            .font(.caption2)
+-            .foregroundStyle(.secondary)
+-            .lineLimit(1)
+-            .minimumScaleFactor(0.75)
+-        }
+-    }
+-}
 diff --git a/UsageNow.xcodeproj/project.pbxproj b/UsageNow.xcodeproj/project.pbxproj
-index ccd25da921ca10c3aeac6b9168dafcd953381a39..a8b5500ae33a3349f80d2c806c2795f16cca25f6 100644
+index c1adcd688c7a2d962a02ab001a309f281be56fb6..6d8ed2706f2a498bc3221257acc77a1a4330660c 100644
 --- a/UsageNow.xcodeproj/project.pbxproj
 +++ b/UsageNow.xcodeproj/project.pbxproj
 @@ -405,7 +405,7 @@
@@ -4954,6 +6393,47 @@ index 484b233f6b1c71a2cb217bd858c761be503a4f2f..7cb53eea28d5dfe18ff6b11f0c501171
                  return day
              }
              value.activity.history = history
+diff --git a/UsageNow/Services/WidgetSnapshotWriter.swift b/UsageNow/Services/WidgetSnapshotWriter.swift
+index ac191bb097ab8ee0dc73ee2199155911129ce637..ec8fe7c69373a6dd58276c4e087e9828f03c1950 100644
+--- a/UsageNow/Services/WidgetSnapshotWriter.swift
++++ b/UsageNow/Services/WidgetSnapshotWriter.swift
+@@ -102,8 +102,12 @@ final class WidgetSnapshotWriter {
+                     saved.creditsToday = nil
+                     saved.totals = nil
+                     saved.recentDays = nil
++                    saved.recentPeakTokens = nil
++                }
++                if !includesRecentDays {
++                    saved.recentDays = nil
++                    saved.recentPeakTokens = nil
+                 }
+-                if !includesRecentDays { saved.recentDays = nil }
+                 return saved
+             }
+         return WidgetSnapshot(
+@@ -140,6 +144,7 @@ final class WidgetSnapshotWriter {
+             creditsToday: snapshot.activity.creditsToday,
+             quotaUnavailableReason: snapshot.quotaUnavailableReason,
+             recentDays: includesRecentDays ? snapshot.activity.history.flatMap(recentDays) : nil,
++            recentPeakTokens: includesRecentDays ? snapshot.activity.history.flatMap(recentPeakTokens) : nil,
+             updatedAt: oldest,
+             totals: snapshot.totals.isEmpty ? nil : snapshot.totals
+         )
+@@ -162,6 +167,14 @@ final class WidgetSnapshotWriter {
+         guard let peak = values.max(), peak > 0 else { return nil }
+         return values.map { ($0 / peak * 100).rounded() / 100 }
+     }
++
++    /// Tokens on the busiest of those days, the scale of `recentDays`.
++    static func recentPeakTokens(_ history: ActivityHistory) -> Int64? {
++        guard history.metric == .tokens,
++              let peak = history.days.suffix(WidgetProviderSnapshot.recentDayCount).map(\.tokens).max(), peak > 0
++        else { return nil }
++        return peak
++    }
+ }
+ 
+ extension WidgetSnapshot {
 diff --git a/UsageNowTests/ActivityTotalTests.swift b/UsageNowTests/ActivityTotalTests.swift
 new file mode 100644
 index 0000000000000000000000000000000000000000..0bf9ddc94298070d6c30c709bc7bdf9400ccb349
@@ -5658,6 +7138,36 @@ index de426228a764740aed5c088037282cd2dee4a96f..041b63547581435d5410a69b9fa1e99a
      }
  
      static func user(_ date: Date) -> String {
+diff --git a/UsageNowTests/ThreeProvidersTests.swift b/UsageNowTests/ThreeProvidersTests.swift
+index 85eae139a4429dcc204d1739877518e20f912f19..1e909df4b88aa518bc8a946f7940d482250ef571 100644
+--- a/UsageNowTests/ThreeProvidersTests.swift
++++ b/UsageNowTests/ThreeProvidersTests.swift
+@@ -95,9 +95,9 @@ struct ThreeProvidersTests {
+     }
+ 
+     @Test func widgetLayoutsHaveBoundedRows() {
+-        #expect(SmallUsageWidgetView.maxRows == 3)
+-        #expect(MediumUsageWidgetView.maxColumns == 2)
+-        #expect(MediumUsageWidgetView.maxRows == 4)
++        #expect(SmallUsageWidgetView.maxRows == 2)
++        #expect(MediumUsageWidgetView.maxRows == 3)
++        #expect(LargeUsageWidgetView.maxRows == 4)
+     }
+ 
+     private func widget(_ provider: ProviderID, used: Double?) -> WidgetProviderSnapshot {
+diff --git a/UsageNowTests/VersionFourteenLayoutTests.swift b/UsageNowTests/VersionFourteenLayoutTests.swift
+index e0c88029b311b32b4be8a4a094f652fe0f5b9792..e27b5a5a06e42a1798c363f3a1f0be77038bdfe3 100644
+--- a/UsageNowTests/VersionFourteenLayoutTests.swift
++++ b/UsageNowTests/VersionFourteenLayoutTests.swift
+@@ -34,7 +34,7 @@ struct VersionFourteenLayoutTests {
+                 Divider()
+             }
+         }
+-        let linked = MediumUsageWidgetView(providers: snapshot.providers, snapshot: snapshot, now: now).padding()
++        let linked = MediumUsageWidgetView(snapshot: snapshot, now: now).padding()
+         for language in [AppLanguage.en, .ru, .he] {
+             for dark in [false, true] {
+                 let suffix = language.rawValue + (dark ? "-dark" : "-light") + ".png"
 diff --git a/UsageNowTests/WarpProviderTests.swift b/UsageNowTests/WarpProviderTests.swift
 index 3fda51ebb698af60a7d50803ded2d805109bc755..f0ccba30772f199ea205db88de9baac780f0faca 100644
 --- a/UsageNowTests/WarpProviderTests.swift
@@ -5846,6 +7356,202 @@ index 0000000000000000000000000000000000000000..e2a033f5fbaeb08905936347e0f905ce
 +        let again = AppPreferences(defaults: defaults, languageDomain: nil)
 +        #expect(again.subscriptionPrices == ["codex": Decimal(string: "22.99")!])
 +        #expect(again.sendsWeeklySummary)
++    }
++}
+diff --git a/UsageNowTests/WidgetSnapshotTests.swift b/UsageNowTests/WidgetSnapshotTests.swift
+index 5ab477d9a3adfaa8cc4581134f2776bb341a0161..4b320c735b70f07df1f8ff2cc7647a36b38b2d20 100644
+--- a/UsageNowTests/WidgetSnapshotTests.swift
++++ b/UsageNowTests/WidgetSnapshotTests.swift
+@@ -424,9 +424,12 @@ struct WidgetSnapshotStoreTests {
+         // The 20-day-old peak is outside the two weeks, so yesterday is the busiest.
+         #expect(days?.suffix(2) == [1, 0.4])
+         #expect(days?.dropLast(2).allSatisfy { $0 == 0 } == true)
++        let peak = WidgetSnapshotWriter.makeSnapshot(states: states, enabledProviders: [.gemini], generatedAt: now).providers.first?.recentPeakTokens
++        #expect(peak == 1_000)
+ 
+         let off = WidgetSnapshotWriter.makeSnapshot(states: states, enabledProviders: [.gemini], generatedAt: now, includesRecentDays: false)
+         #expect(off.providers.first?.recentDays == nil)
++        #expect(off.providers.first?.recentPeakTokens == nil)
+     }
+ 
+     /// The snapshot file is the app's only channel to the widget, so its
+@@ -447,7 +450,7 @@ struct WidgetSnapshotStoreTests {
+         let allowed: Set<String> = [
+             "schemaVersion", "generatedAt", "state", "usageAmountStyle", "language", "providers", "_0",
+             "provider", "selectionID", "accountName", "planName", "modelName", "windows", "observedAt", "activityDay", "tokensToday", "tokensLast30Days", "requestsToday", "creditsToday",
+-            "quotaUnavailableReason", "kind", "scope", "usage", "resetsAt", "recentDays", "updatedAt", "totals", "value",
++            "quotaUnavailableReason", "kind", "scope", "usage", "resetsAt", "recentDays", "recentPeakTokens", "updatedAt", "totals", "value",
+         ]
+         #expect(keys.subtracting(allowed).isEmpty, "Unexpected fields: \(keys.subtracting(allowed))")
+ 
+diff --git a/UsageNowTests/WidgetSummaryTests.swift b/UsageNowTests/WidgetSummaryTests.swift
+new file mode 100644
+index 0000000000000000000000000000000000000000..a40cf9b8412a061e774ebaf9fede41359dc36422
+--- /dev/null
++++ b/UsageNowTests/WidgetSummaryTests.swift
+@@ -0,0 +1,164 @@
++import AppKit
++import Foundation
++import SwiftUI
++import Testing
++@testable import UsageNow
++
++struct WidgetSummaryTests {
++    private let now = TestDates.noon
++
++    private func provider(_ id: ProviderID, _ used: [(UsageWindowKind, Double)] = [], tokens: Int64? = nil,
++                          days: [Double]? = nil, peak: Int64? = nil) -> WidgetProviderSnapshot {
++        WidgetProviderSnapshot(
++            provider: id,
++            windows: used.map { UsageWindow(kind: $0.0, usage: UsagePercentage(percent: $0.1), resetsAt: now.addingTimeInterval(3_600)) },
++            tokensToday: tokens, recentDays: days, recentPeakTokens: peak, updatedAt: now
++        )
++    }
++
++    private func snapshot(_ providers: [WidgetProviderSnapshot]) -> WidgetSnapshot {
++        WidgetSnapshot(generatedAt: now, state: .providers(providers))
++    }
++
++    @Test func everyProviderGetsARowBeforeAnyGetsTwo() {
++        let data = snapshot([
++            provider(.codex, [(.fiveHour, 10), (.weekly, 80)]),
++            provider(.claudeCode, [(.fiveHour, 90), (.weekly, 70)]),
++        ])
++        #expect(data.rows(fitting: 2).map(\.window?.kind) == [.weekly, .fiveHour])
++        // The spare slot goes to the tightest limit left, in display order.
++        let three = data.rows(fitting: 3)
++        #expect(three.map(\.provider.provider) == [.codex, .claudeCode, .claudeCode])
++        #expect(three.map(\.window?.kind) == [.weekly, .fiveHour, .weekly])
++        #expect(Set(data.rows(fitting: 4).map(\.id)).count == 4)
++    }
++
++    @Test func aProviderWithoutAPercentageNeverGetsAGauge() {
++        var expired = provider(.windsurf, [(.weekly, 40)])
++        expired.windows[0].usage = nil
++        let data = snapshot([provider(.codex, [(.weekly, 20)]), provider(.claudeCode, tokens: 5), expired])
++        #expect(data.rows(fitting: 3, limitsOnly: true).map(\.provider.provider) == [.codex])
++        let rows = data.rows(fitting: 4)
++        #expect(rows.map(\.provider.provider) == [.codex, .claudeCode, .windsurf])
++        #expect(rows.map { $0.window == nil } == [false, true, true])
++    }
++
++    @Test func totalsAddTokensAndNothingElse() {
++        var credits = provider(.kiro)
++        credits.creditsToday = 12
++        #expect(snapshot([provider(.codex, tokens: 30), provider(.claudeCode, tokens: 12), credits]).tokensToday == 42)
++        #expect(snapshot([credits]).tokensToday == nil)
++    }
++
++    @Test func daysAreAddedOnOneScale() throws {
++        var small = [Double](repeating: 0, count: 14), large = small
++        small[13] = 1
++        large[12] = 1
++        large[13] = 0.5
++        let days = try #require(snapshot([
++            provider(.codex, days: small, peak: 100), provider(.claudeCode, days: large, peak: 1_000),
++        ]).recentDays)
++        #expect(days.count == 14)
++        #expect(days[12] == 1)
++        #expect(abs(days[13] - 0.6) < 0.001)
++        // Shares without a scale can't be added to another provider's.
++        #expect(snapshot([provider(.codex, days: small), provider(.claudeCode, days: large)]).recentDays == nil)
++        #expect(snapshot([provider(.codex, days: small)]).recentDays == small)
++    }
++
++    @Test func aNewDayClearsTheScaleWithTheDays() {
++        let old = snapshot([provider(.codex, tokens: 5, days: [1], peak: 5)]).asOf(now.addingTimeInterval(2 * 86_400))
++        #expect(old.providers.first?.recentPeakTokens == nil)
++        #expect(old.recentDays == nil && old.tokensToday == nil)
++    }
++}
++
++/// Every size with one to four providers, with and without percentages.
++@MainActor
++struct WidgetSummaryLayoutTests {
++    private let now = Date.now
++    private static let days: [Double] = [0.4, 0.62, 0, 0, 0.55, 0.8, 0.47, 0.71, 0.3, 0, 0.66, 1, 0.58, 0.52]
++
++    private func cases() -> [(String, WidgetSnapshot)] {
++        func window(_ kind: UsageWindowKind, _ used: Double, _ hours: Double, scope: String? = nil) -> UsageWindow {
++            UsageWindow(kind: kind, scope: scope, usage: UsagePercentage(percent: used), resetsAt: now.addingTimeInterval(hours * 3_600 + 90))
++        }
++        func provider(_ id: ProviderID, _ windows: [UsageWindow], _ tokens: Int64?, account: String? = nil) -> WidgetProviderSnapshot {
++            WidgetProviderSnapshot(provider: id, accountName: account, windows: windows, tokensToday: tokens,
++                                   recentDays: tokens == nil ? nil : Self.days, recentPeakTokens: tokens, updatedAt: now)
++        }
++        let claude = provider(.claudeCode, [window(.fiveHour, 89, 1), window(.weekly, 34, 72)], 24_100_000)
++        let codex = provider(.codex, [window(.weekly, 43, 96)], 12_800_000)
++        let bare = provider(.claudeCode, [], 24_100_000)
++        let gemini = provider(.gemini, [], 1_200_000)
++        let antigravity = provider(.antigravity, [window(.weekly, 97, 30, scope: "Gemini"), window(.fiveHour, 12, 2, scope: "Gemini")], 3_400_000, account: "Studio")
++        let cursor = provider(.cursor, [window(.monthly, 61, 300)], nil)
++        func make(_ providers: [WidgetProviderSnapshot]) -> WidgetSnapshot { WidgetSnapshot(generatedAt: now, state: .providers(providers)) }
++        var stale = make([claude, codex])
++        stale.state = .providers([claude, codex].map { var old = $0; old.updatedAt = now.addingTimeInterval(-1_500); return old })
++        var noChart = make([claude, codex])
++        noChart.state = .providers([claude, codex].map { var plain = $0; plain.recentDays = nil; return plain })
++        return [
++            ("no-chart", noChart), ("1-limit", make([claude])), ("1-tokens", make([bare])), ("2", make([claude, codex])),
++            ("2-mixed", make([bare, codex])), ("2-tokens", make([bare, gemini])), ("2-stale", stale),
++            ("3", make([claude, codex, antigravity])), ("4", make([claude, codex, antigravity, gemini])),
++            ("limits-only", make([cursor])), ("2-limits-only", make([cursor, provider(.copilot, [window(.monthly, 20, 200)], nil)])), ("nothing", make([provider(.cursor, [], nil), provider(.copilot, [], nil)])),
++        ]
++    }
++
++    private func view(_ snapshot: WidgetSnapshot, _ size: String) -> AnyView {
++        switch size {
++        case "small": AnyView(SmallUsageWidgetView(snapshot: snapshot, now: now))
++        case "medium": AnyView(MediumUsageWidgetView(snapshot: snapshot, now: now))
++        default: AnyView(LargeUsageWidgetView(snapshot: snapshot, now: now))
++        }
++    }
++
++    /// The smallest sizes macOS uses, without the 16 pt margins.
++    private let sizes: [(String, CGFloat, CGFloat)] = [("small", 126, 126), ("medium", 297, 126), ("large", 297, 313)]
++
++    @Test func everySizeFitsEveryLanguage() {
++        for language in AppLanguage.allCases where language != .system {
++            for (name, data) in cases() {
++                for (size, width, height) in sizes {
++                    let host = NSHostingView(rootView: view(data, size).appLanguage(language)
++                        .frame(width: width).fixedSize(horizontal: false, vertical: true))
++                    #expect(host.fittingSize.height <= height, "\(language) \(size) \(name) needs \(host.fittingSize.height) pt")
++                }
++            }
++        }
++    }
++
++    @Test func renderExamples() throws {
++        let folder = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
++            .appending(path: "build/Previews/widget", directoryHint: .isDirectory)
++        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
++        for language in [AppLanguage.en, .tr, .de] {
++            for theme in [NSAppearance.Name.aqua, .darkAqua] {
++                // The usual size on a Mac: 170, 364 × 170 and 364 × 382 with margins.
++                for (size, width, height) in [("small", 138.0, 138.0), ("medium", 332, 138), ("large", 332, 350)] {
++                    let columns = size == "small" ? 5 : 2
++                    let all = cases()
++                    let sheet = Grid(horizontalSpacing: 12, verticalSpacing: 12) {
++                        ForEach(0..<(all.count + columns - 1) / columns, id: \.self) { line in
++                            GridRow {
++                                ForEach(Array(all[(line * columns)..<min(all.count, (line + 1) * columns)]), id: \.0) { item in
++                                    view(item.1, size)
++                                        .frame(width: width, height: height)
++                                        .padding(16)
++                                        .background(Color(nsColor: .windowBackgroundColor), in: .rect(cornerRadius: 22))
++                                }
++                            }
++                        }
++                    }
++                    .padding(12)
++                    .background(.gray)
++                    .appLanguage(language)
++                    let rows = CGFloat((all.count + columns - 1) / columns)
++                    try renderOffscreen(sheet, width: CGFloat(columns) * (width + 44) + 12, height: rows * (height + 44) + 12, appearance: theme,
++                                        to: folder.appending(path: "\(size)-\(language.rawValue)-\(theme == .aqua ? "light" : "dark").png"))
++                }
++            }
++        }
 +    }
 +}
 diff --git a/UsageNowTests/WindsurfProviderTests.swift b/UsageNowTests/WindsurfProviderTests.swift
