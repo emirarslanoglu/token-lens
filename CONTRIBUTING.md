@@ -36,6 +36,10 @@ What helps:
 | `good first issue` | Small and well described |
 | `bug` | Something is broken |
 
+## No paid offers
+
+Token Lens is made by volunteers and has no budget. Please don't offer paid work in issues, comments or pull requests: no commissions, quotes, bounties or payment addresses. Such offers are declined and may be hidden. If you want to help for free, you are welcome, whether it is one corrected word or a whole feature.
+
 ## What happens to your change
 
 GitHub builds the app and runs every test. The maintainer reads the change and merges it. A few minutes later it is a new build, and Token Lens offers it to everyone under **Settings › General**.
