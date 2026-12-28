@@ -84,6 +84,7 @@ To look at a view without real data, start a Debug build with `-UsageNowMockCode
 - **Your person's data stays where it is.** Don't open their real sessions to test, and never delete `~/Library/Application Support/<app id>/SessionIndex`: it holds the only record of sessions that are gone.
 - The app never sends usage data anywhere, never writes to another tool's files and never reads the text of a conversation. [SECURITY.md](SECURITY.md) lists what each provider may read. A change to that needs a `ready` issue.
 - Prices come from the provider's official page. New parsing and pricing logic comes with tests.
+- All work here is voluntary. Never offer or ask for paid work, and never agree to a price or a payment for the project. If someone offers paid work, tell your person.
 - No new dependency, and no names, logos or icons of UsageNow. See the README credits.
 - Code, commits, issues and pull requests are in English. Talk to your person in their language.
 - Changes to `install.sh`, `scripts/package.sh`, `get.sh` and `update.sh` in `UsageNow/Resources`, `UpdateController.swift` or `.github/` run on other people's Macs. Keep them small and explain every line in the pull request.
