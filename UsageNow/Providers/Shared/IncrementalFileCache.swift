@@ -147,7 +147,9 @@ enum SessionFileFinder {
     /// `.jsonl` files under `roots` modified at or after `since`.
     ///
     /// Only reads directory metadata; file contents are left alone.
-    static func jsonlFiles(in roots: [URL], modifiedSince since: Date) -> [SessionFile] {
+    ///
+    /// - Parameter includingCompressed: Also finds `.jsonl.zst` files.
+    static func jsonlFiles(in roots: [URL], modifiedSince since: Date, includingCompressed: Bool = false) -> [SessionFile] {
         let keys: Set<URLResourceKey> = [.isRegularFileKey, .contentModificationDateKey, .fileSizeKey]
         var files: [SessionFile] = []
         for root in roots {
@@ -159,7 +161,8 @@ enum SessionFileFinder {
                     includingPropertiesForKeys: Array(keys),
                     options: [.skipsHiddenFiles, .skipsPackageDescendants]
                 ) else { return }
-                for case let url as URL in enumerator where url.pathExtension == "jsonl" {
+                for case let url as URL in enumerator
+                where url.pathExtension == "jsonl" || (includingCompressed && url.lastPathComponent.hasSuffix(".jsonl.zst")) {
                     guard let values = try? url.resourceValues(forKeys: keys),
                           values.isRegularFile == true,
                           let modified = values.contentModificationDate,
