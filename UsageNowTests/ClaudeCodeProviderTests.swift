@@ -116,6 +116,28 @@ struct ClaudeCodeProviderTests {
         #expect(snapshot.recentModel == "claude-example-2")
     }
 
+    /// Neither a request nor a model that was used, and no reason to miss the
+    /// copy of the same response that does have tokens.
+    @Test func leavesOutResponsesWithoutTokens() async throws {
+        let dir = try TemporaryDirectory()
+        let environment = try environment(dir)
+        func empty(_ seconds: Double, _ id: String, model: String = "claude-example-1") -> String {
+            ClaudeFixture.assistant(noon.addingTimeInterval(seconds), messageID: id, requestID: id, model: model,
+                                    input: 0, cacheCreation: 0, cacheRead: 0, output: 0)
+        }
+        try dir.writeJSONL(".claude/projects/example-project/session-a.jsonl", lines: [
+            empty(-100, "msg-1"),
+            ClaudeFixture.assistant(noon.addingTimeInterval(-99), messageID: "msg-1", requestID: "msg-1"),
+            empty(-50, "msg-2", model: "Example 1"),
+        ], modified: noon)
+
+        let snapshot = try await provider(environment).fetchSnapshot(trigger: .automatic)
+        #expect(snapshot.activity.requestsToday == 1)
+        #expect(snapshot.activity.tokensToday == 100)
+        #expect(snapshot.modelActivity.map(\.id) == ["claude-example-1"])
+        #expect(snapshot.recentModel == "claude-example-1")
+    }
+
     /// How long a cache write is kept changes its price, never the token count.
     @Test(arguments: [
         ("", 0),

@@ -137,8 +137,9 @@ struct ClaudeSessionFileState: Sendable {
 extension ClaudeSessionFileState {
     static let codec = SessionIndexCodec<ClaudeSessionFileState>(
         name: "claude",
-        // 2 added the session and origin of each record.
-        version: 2,
+        // 2 added the session and origin of each record, 3 leaves out
+        // responses without tokens.
+        version: 3,
         folder: { $0.folder },
         records: { $0.records },
         encode: { state, writer in
@@ -169,7 +170,10 @@ extension ClaudeSessionFileState {
                 let window = try JSONDecoder().decode(UsageWindow.self, from: Data(try reader.readString().utf8))
                 state.limitHits[window.id] = ClaudeLimitHit(window: window, observedAt: try reader.readDate())
             }
-            guard reader.version >= 2 else { return state }
+            guard reader.version >= 2 else {
+                state.records.removeAll { $0.tokens <= 0 }
+                return state
+            }
             var position = 0
             while position < state.records.count {
                 let session = try reader.readString(), count = try reader.readCount()
@@ -183,6 +187,7 @@ extension ClaudeSessionFileState {
                 guard let origin = UInt8(exactly: value - 1).flatMap(ActivityOrigin.init(rawValue:)) else { throw SessionIndexReader.Failure() }
                 state.records[index].origin = origin
             }
+            if reader.version < 3 { state.records.removeAll { $0.tokens <= 0 } }
             return state
         }
     )
@@ -219,7 +224,9 @@ enum ClaudeSessionParser {
               timestamp >= since else { return }
 
         let model = record.message?.model
-        guard model != syntheticModel else { return }
+        // A response without any tokens is a failed or placeholder one. Kept,
+        // it would count as a request and hide a later copy that has them.
+        guard model != syntheticModel, usage.totalTokens > 0 else { return }
 
         let identity = [record.message?.id, record.requestId].compactMap { $0 }
         let key = identity.isEmpty ? "\(fileKey)#\(timestamp.timeIntervalSince1970)" : identity.joined(separator: "|")
