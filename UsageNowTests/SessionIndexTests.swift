@@ -196,6 +196,26 @@ struct SessionIndexTests {
         #expect(index.load(file) { _ in "/tmp/example" } == nil)
     }
 
+    /// Version 2 kept responses without tokens. For a deleted session its
+    /// reading is all there is, so they are left out when it is read.
+    @Test func versionTwoReadingsLoseTheirEmptyResponses() async throws {
+        let fixture = try Fixture()
+        let file = fixture.sessions.url.appending(path: "-tmp-example/a.jsonl")
+        var older = ClaudeSessionFileState.codec
+        older.version = 2
+        var state = ClaudeSessionFileState()
+        state.records = [0, 100].map { tokens in
+            ActivityRecord(key: "k-\(tokens)", timestamp: noon.addingTimeInterval(-90), tokens: tokens,
+                           model: "claude-example-1", session: "a", origin: ActivityOrigin(isSubagent: tokens > 0))
+        }
+        try #require(SessionIndex(older, roots: [fixture.sessions.url], base: fixture.index.url))
+            .save(FileReading(state: state), for: file)
+
+        let index = try #require(SessionIndex(ClaudeSessionFileState.codec, roots: [fixture.sessions.url], base: fixture.index.url))
+        #expect(index.deletedSessions().map(\.records) == [[state.records[1]]])
+        #expect(await fixture.claude(allTime).activity.requests == 1)
+    }
+
     @Test func theIndexMovesOutOfCachesOnce() throws {
         let dir = try TemporaryDirectory()
         let old = dir.url.appending(path: "Caches/SessionIndex"), new = dir.url.appending(path: "Support/app/SessionIndex")
