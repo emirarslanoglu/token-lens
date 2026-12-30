@@ -336,6 +336,28 @@ actor CallCounter {
 extension CodexProviderTests {
     // MARK: Models and plans (0.3.0)
 
+    @Test func anOlderSessionsModelIsNotTodays() async throws {
+        let dir = try TemporaryDirectory()
+        try dir.writeJSONL("sessions/2026/09/08/rollout-old.jsonl", lines: [
+            CodexFixture.turnContext(noon.addingTimeInterval(-3 * 86_400), model: "gpt-example-large"),
+            CodexFixture.usageRecord(noon.addingTimeInterval(-3 * 86_400 + 1), responseID: "r1", total: 5_000),
+        ], modified: noon)
+        let snapshot = try await provider(environment(dir, executable: false)).fetchSnapshot(trigger: .automatic)
+        #expect(snapshot.recentModel == nil)
+        #expect(snapshot.activity.history?.tokens == 5_000)
+    }
+
+    /// Current versions write a token count beside each usage record.
+    @Test func keepsNoTokenCountsBesideUsageRecords() {
+        var state = CodexSessionFileState()
+        for line in [CodexFixture.usageRecord(noon, responseID: "r1", total: 100), CodexFixture.tokenCount(noon, cumulative: 100, last: 100),
+                     CodexFixture.usageRecord(noon, responseID: "r2", total: 50), CodexFixture.tokenCount(noon, cumulative: 150, last: 50)] {
+            CodexSessionParser.fold(Data(line.utf8), into: &state, fileKey: "a", since: .distantPast)
+        }
+        #expect(state.countedRecords.map(\.tokens) == [100, 50])
+        #expect(state.legacyRecords.isEmpty)
+    }
+
     @Test func responsesAreAttributedToTheirTurnsModel() async throws {
         let dir = try TemporaryDirectory()
         try dir.writeJSONL("sessions/2026/09/11/rollout-models.jsonl", lines: [

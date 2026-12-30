@@ -125,7 +125,13 @@ actor IncrementalFileCache<State: Sendable> {
     }
 
     /// Forgets files that are no longer relevant, such as yesterday's sessions.
-    func retain(only files: Set<URL>) {
+    /// What the index doesn't have yet is written first: the file may be gone.
+    func retain(only files: Set<URL>, savingTo index: SessionIndex<State>? = nil) {
+        if let index {
+            for file in unsaved.keys where !files.contains(file) {
+                if let reading = entries[file] { index.save(reading, for: file) }
+            }
+        }
         entries = entries.filter { files.contains($0.key) }
         unsaved = unsaved.filter { files.contains($0.key) }
     }
