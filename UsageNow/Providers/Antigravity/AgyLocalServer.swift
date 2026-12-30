@@ -224,7 +224,7 @@ enum AntigravityProcessScan {
     }
 }
 
-/// Runs a read-only tool and returns its stdout, with a watchdog.
+/// Runs a read-only tool and returns what it printed within `timeout`.
 enum Subprocess {
     static func output(executable: String, arguments: [String], timeout: TimeInterval = 5) -> String {
         let process = Process()
@@ -240,11 +240,12 @@ enum Subprocess {
             return ""
         }
         let running = TerminableProcess(process)
-        let watchdog = DispatchWorkItem { running.terminate() }
-        DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: watchdog)
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        watchdog.cancel()
+        let (data, isComplete) = pipe.fileHandleForReading.readToEnd(timeout: timeout)
+        if !isComplete {
+            // Not waited for: every provider's refresh would wait with it.
+            running.terminate()
+            DispatchQueue.global().asyncAfter(deadline: .now() + 1) { running.forceTerminate() }
+        }
         return String(decoding: data, as: UTF8.self)
     }
 }
