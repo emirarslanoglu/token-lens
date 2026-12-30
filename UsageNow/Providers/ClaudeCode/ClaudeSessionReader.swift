@@ -34,7 +34,7 @@ struct ClaudeSessionReader: Sendable {
         let since = period.start
         let files = SessionFileFinder.jsonlFiles(in: roots, modifiedSince: since)
         let index = SessionIndex(ClaudeSessionFileState.codec, roots: roots, base: indexFolder)
-        await cache.retain(only: Set(files.map(\.url)))
+        await cache.retain(only: Set(files.map(\.url)), savingTo: index)
         if let index { await cache.saveQuiet(to: index) }
         if let known = memo.value(files: files, period: period) { return known }
         var isComplete = true
@@ -139,7 +139,7 @@ extension ClaudeSessionFileState {
         name: "claude",
         // 2 added the session and origin of each record, 3 leaves out
         // responses without tokens.
-        version: 3,
+        version: 4,
         folder: { $0.folder },
         records: { $0.records },
         encode: { state, writer in
@@ -230,9 +230,16 @@ enum ClaudeSessionParser {
 
         let identity = [record.message?.id, record.requestId].compactMap { $0 }
         let key = identity.isEmpty ? "\(fileKey)#\(timestamp.timeIntervalSince1970)" : identity.joined(separator: "|")
-        // The copies written per content block follow each other. Only the
-        // first is ever counted, so the others aren't worth keeping.
-        guard state.records.last?.key != key else { return }
+        // The copies written per content block follow each other. Usage grows
+        // while a response is streamed, so the largest copy is the final one.
+        // It stays at the time of the first, as in `CanonicalRecords`.
+        if let last = state.records.indices.last, state.records[last].key == key {
+            if usage.totalTokens > state.records[last].tokens {
+                state.records[last].tokens = usage.totalTokens
+                state.records[last].breakdown = usage.breakdown
+            }
+            return
+        }
         state.observe(folder: record.cwd, directories: directories)
         state.records.append(ActivityRecord(
             key: key,

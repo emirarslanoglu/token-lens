@@ -32,7 +32,7 @@ struct CodexSessionReader: Sendable {
         // Codex compresses sessions within days, so the period holds both kinds.
         let files = SessionFileFinder.jsonlFiles(in: roots, modifiedSince: since, includingCompressed: true)
         let index = SessionIndex(CodexSessionFileState.codec, roots: roots, base: indexFolder)
-        await cache.retain(only: Set(files.map(\.url)))
+        await cache.retain(only: Set(files.map(\.url)), savingTo: index)
         await archives.retain(only: Set(files))
         if let index { await cache.saveQuiet(to: index) }
         if let known = memo.value(files: files, period: period) { return known }
@@ -67,7 +67,10 @@ struct CodexSessionReader: Sendable {
         // Joined rather than copied into one array of a month of records.
         let records = CanonicalRecords(states.map(\.countedRecords).joined(), since: since)
         var activity = ActivitySummary(records: records, since: period.today)
-        if let latest = states.compactMap(\.latestModel).max(by: { $0.date < $1.date }) {
+        // A turn names its model before the first response. Only today's: the
+        // states go back 30 days.
+        if let latest = states.compactMap(\.latestModel).max(by: { $0.date < $1.date }),
+           latest.date >= max(period.today, activity.latestModelAt ?? .distantPast) {
             activity.latestModel = latest.model
             activity.latestModelAt = latest.date
         }
@@ -231,7 +234,9 @@ enum CodexSessionParser {
                   let cumulative = info.total_token_usage?.totalTokens,
                   cumulative != state.lastLegacyTotal else { return }
             state.lastLegacyTotal = cumulative
-            guard timestamp >= since else { return }
+            // Current versions write both, and these are only counted for
+            // sessions without usage records.
+            guard timestamp >= since, state.usageRecords.isEmpty else { return }
             let key = "\(fileKey)#legacy#\(cumulative)"
             state.legacyRecords.append(ActivityRecord(
                 key: key,

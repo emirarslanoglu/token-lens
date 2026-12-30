@@ -116,6 +116,21 @@ struct ClaudeCodeProviderTests {
         #expect(snapshot.recentModel == "claude-example-2")
     }
 
+    /// Usage grows while a response is streamed. The last copy is complete.
+    @Test func countsTheFinalUsageOfAStreamedResponse() async throws {
+        let dir = try TemporaryDirectory()
+        let environment = try environment(dir)
+        try dir.writeJSONL(".claude/projects/example-project/session-a.jsonl", lines: [
+            ClaudeFixture.assistant(noon.addingTimeInterval(-100), messageID: "msg-1", requestID: "req-1", output: 1),
+            ClaudeFixture.assistant(noon.addingTimeInterval(-99), messageID: "msg-1", requestID: "req-1", output: 400),
+        ], modified: noon)
+
+        let snapshot = try await provider(environment).fetchSnapshot(trigger: .automatic)
+        #expect(snapshot.activity.requestsToday == 1)
+        #expect(snapshot.activity.tokensToday == 460)
+        #expect(snapshot.modelActivity.first?.outputTokens == 400)
+    }
+
     /// Neither a request nor a model that was used, and no reason to miss the
     /// copy of the same response that does have tokens.
     @Test func leavesOutResponsesWithoutTokens() async throws {

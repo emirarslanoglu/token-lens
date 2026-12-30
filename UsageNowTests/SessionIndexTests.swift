@@ -158,6 +158,38 @@ struct SessionIndexTests {
         #expect(fixture.files.count == 2)
     }
 
+    /// Deleted right after its last response, before its reading was written.
+    @Test func aSessionDeletedWhileInUseStaysInAllTime() async throws {
+        let fixture = try Fixture()
+        let file = try fixture.sessions.writeJSONL("-tmp-example/a.jsonl", lines: [line(1, -90)], modified: .now)
+        let reader = ClaudeSessionReader(indexFolder: fixture.index.url)
+        #expect(await reader.activity(roots: [fixture.sessions.url], period: period).activity.requests == 1)
+        #expect(fixture.files.isEmpty)
+        try FileManager.default.removeItem(at: file)
+        #expect(await reader.activity(roots: [fixture.sessions.url], period: period).activity.requests == 0)
+        #expect(await fixture.claude(allTime).history.requests == 1)
+    }
+
+    /// A fork repeats its parent's responses later. They stay on the parent's
+    /// day, also once the parent's session is gone.
+    @Test func forkedCodexResponsesStayOnTheirFirstDay() throws {
+        let home = try TemporaryDirectory(), folder = try TemporaryDirectory()
+        let ids = (1...2).map { "0b0d823f-0000-4000-8000-00000000000\($0)" }
+        let first = noon.addingTimeInterval(-3 * 86_400)
+        let parent = try home.writeJSONL("sessions/rollout-\(ids[1]).jsonl", lines: [
+            CodexFixture.usageRecord(first, responseID: "r1", total: 500)], modified: noon)
+        try home.writeJSONL("sessions/rollout-\(ids[0]).jsonl", lines: [
+            CodexFixture.usageRecord(noon.addingTimeInterval(-90), responseID: "r1", total: 500),
+            CodexFixture.usageRecord(noon.addingTimeInterval(-80), responseID: "r2", total: 100)], modified: noon)
+        func load() throws -> [Int64] {
+            try CodexArchive.load(.discover(environment: ["CODEX_HOME": home.url.path]), period: .allTime(now: noon, calendar: TestDates.utc),
+                                  now: noon, indexFolder: folder.url).days.map(\.tokens)
+        }
+        #expect(try load() == [500, 100])
+        try FileManager.default.removeItem(at: parent)
+        #expect(try load() == [500, 100])
+    }
+
     /// Codex compresses old sessions, which gives them another name.
     @Test func deletedCodexSessionsCountOnce() throws {
         let home = try TemporaryDirectory(), folder = try TemporaryDirectory()

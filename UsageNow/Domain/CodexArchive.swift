@@ -93,14 +93,28 @@ enum CodexArchive {
 
     static func load(_ env: CodexEnvironment, period: ActivityPeriod, now: Date, indexFolder: URL? = nil) throws -> ActivityHistory {
         let sessions = SessionIndex(CodexSessionFileState.codec, roots: env.sessionRoots, base: indexFolder)
-        var seen = Set<String>()
+        var known: [String: Int] = [:]
+        var owners: [String?] = []
         var records: [ActivityRecord] = []
         var byThread: [String: Int64] = [:]
         var skipped = 0
         func add(_ batch: [ActivityRecord], from name: String?) {
             let id = name.map { String($0.components(separatedBy: ".jsonl")[0].suffix(36)) }
-            for record in batch where record.timestamp <= now && seen.insert(record.key).inserted {
-                records.append(record)
+            for record in batch where record.timestamp <= now {
+                // Of a response's copies the same one counts as in
+                // `CanonicalRecords`, whichever file is read first.
+                if let position = known[record.key] {
+                    let other = records[position]
+                    guard record.timestamp < other.timestamp
+                        || (record.timestamp == other.timestamp && record.tokens > other.tokens) else { continue }
+                    if let owner = owners[position] { byThread[owner, default: 0] -= max(0, other.tokens) }
+                    records[position] = record
+                    owners[position] = id
+                } else {
+                    known[record.key] = records.count
+                    records.append(record)
+                    owners.append(id)
+                }
                 if let id { byThread[id, default: 0] += max(0, record.tokens) }
             }
         }
