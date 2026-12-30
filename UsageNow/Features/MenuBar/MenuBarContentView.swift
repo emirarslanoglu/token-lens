@@ -29,7 +29,7 @@ struct MenuBarContentView: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: Self.clockInterval)) { context in
+        VisibleClock(interval: Self.clockInterval) { now in
             VStack(spacing: 0) {
                 PopoverHeaderView(
                     isRefreshing: store.isRefreshing,
@@ -43,7 +43,7 @@ struct MenuBarContentView: View {
                         if preferences.notifiesAboutLimits && !privacyMode {
                             SnoozeMenu(preferences: preferences,
                                        states: store.states.filter { store.enabledProviders.contains($0.provider) },
-                                       now: context.date, iconOnly: true)
+                                       now: now, iconOnly: true)
                         }
                         Button { preferences.privacyMode.toggle() } label: {
                             Image(systemName: privacyMode ? "eye.slash.fill" : "eye")
@@ -59,7 +59,7 @@ struct MenuBarContentView: View {
                         .buttonStyle(.borderless)
                 }.padding(.horizontal, 14).padding(.bottom, 8)
                 Divider()
-                content(now: context.date)
+                content(now: now)
                 Divider()
                 if let updates, updates.available != nil {
                     UpdateRow(updates: updates, compact: true)
@@ -72,7 +72,7 @@ struct MenuBarContentView: View {
                 PopoverFooterView(
                     lastRefreshAt: store.lastRefreshAt,
                     hasFailures: store.hasFailures,
-                    now: context.date
+                    now: now
                 )
             }
         }
