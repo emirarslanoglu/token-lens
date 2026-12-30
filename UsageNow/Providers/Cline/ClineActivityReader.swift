@@ -162,7 +162,9 @@ enum ClineTaskParser {
         var tokens: Int64 { breakdown.total }
 
         private static func count(_ value: Double?) -> Int64 {
-            guard let value, value.isFinite, value > 0 else { return 0 }
+            // No request has this many. Converting or adding up numbers
+            // `Int64` can't hold would end the app.
+            guard let value, value > 0, value < 1e15 else { return 0 }
             return Int64(value)
         }
     }

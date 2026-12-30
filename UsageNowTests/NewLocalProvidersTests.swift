@@ -154,6 +154,20 @@ struct ClineActivityReaderTests {
         #expect(result.hasTasks)
     }
 
+    /// A damaged count must not end the app, which would then end again at
+    /// every launch.
+    @Test func leavesOutACountNoRequestCanHave() async throws {
+        let dir = try TemporaryDirectory()
+        let damaged = NewProviderFixture.clineRequest(noon.addingTimeInterval(-700), tokensIn: 300, tokensOut: 50, cacheReads: 0, cacheWrites: 0, cost: 0.01)
+            .replacingOccurrences(of: #"\"tokensIn\":300"#, with: #"\"tokensIn\":1e30"#)
+        #expect(damaged.contains("1e30"))
+        try writeTask(dir, id: "t1", messages: [damaged], modified: noon)
+
+        let result = await ClineActivityReader().activity(environment: environment(dir), period: period)
+        #expect(result.activity.requests == 1)
+        #expect(result.activity.tokens == 50)
+    }
+
     @Test func readsCLISessions() async throws {
         let dir = try TemporaryDirectory()
         let file = """
