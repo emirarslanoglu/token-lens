@@ -1,7 +1,8 @@
 import Foundation
 
 /// Reads local activity and the latest recorded rate limits from
-/// Codex session files (`sessions/**/rollout-*.jsonl`).
+/// Codex session files (`sessions/**/rollout-*.jsonl`), including the older
+/// ones Codex has compressed (`.jsonl.zst`).
 ///
 /// Only token counts, model identifiers, rate-limit fields, and the session's
 /// folder are decoded.
@@ -17,6 +18,7 @@ struct CodexSessionReader: Sendable {
     }
 
     private let cache = IncrementalFileCache<CodexSessionFileState>()
+    private let archives = CodexArchiveCache()
     private let memo = ReadingMemo<Result>()
     private let indexFolder: URL?
 
@@ -27,9 +29,11 @@ struct CodexSessionReader: Sendable {
     /// Activity over `period`, from files modified since it began.
     func activity(roots: [URL], period: ActivityPeriod) async -> Result {
         let since = period.start
-        let files = SessionFileFinder.jsonlFiles(in: roots, modifiedSince: since)
+        // Codex compresses sessions within days, so the period holds both kinds.
+        let files = SessionFileFinder.jsonlFiles(in: roots, modifiedSince: since, includingCompressed: true)
         let index = SessionIndex(CodexSessionFileState.codec, roots: roots, base: indexFolder)
         await cache.retain(only: Set(files.map(\.url)))
+        await archives.retain(only: Set(files))
         if let index { await cache.saveQuiet(to: index) }
         if let known = memo.value(files: files, period: period) { return known }
         var isComplete = true
@@ -38,6 +42,10 @@ struct CodexSessionReader: Sendable {
         for file in files {
             let key = file.url.lastPathComponent
             do {
+                if file.url.pathExtension == "zst" {
+                    if let state = try await archives.state(for: file, index: index) { states.append(state) }
+                    continue
+                }
                 let state = try await cache.state(
                     for: file,
                     index: index,

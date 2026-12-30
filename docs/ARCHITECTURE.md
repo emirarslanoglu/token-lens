@@ -54,7 +54,7 @@ Session files can add up to gigabytes, so speed matters here more than anywhere 
 - The index also keeps the counts of sessions the tool has since deleted. Nothing can bring those back, so a change to its format has to read the old one.
 - The same response can appear in several files, after a resumed or copied session for example. Readers count each response once, by its identifiers.
 - Only timestamps, identifiers, model names and counts are decoded. The text of a conversation never is.
-- Codex compresses old sessions. `LensArchive.c` is Zstandard's decoder plus `scripts/archive-decoder/reader.c`. It is generated: run `build.sh` there instead of editing it.
+- Codex compresses sessions after a few days, so every period holds `.jsonl` and `.jsonl.zst` files and has to read both. `LensArchive.c` is Zstandard's decoder plus `scripts/archive-decoder/reader.c`. It is generated: run `build.sh` there instead of editing it.
 
 ## Model prices
 

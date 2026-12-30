@@ -47,7 +47,7 @@ enum CodexArchive {
         file.removeAllCachedResourceValues()
         let values = try file.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey])
         let session = SessionFile(url: file, size: UInt64(values.fileSize ?? 0), modificationDate: values.contentModificationDate ?? .distantPast)
-        return try file.pathExtension == "zst" ? readCompressed(session, index: index) : readPlain(session, index: index)
+        return try file.pathExtension == "zst" ? readCompressed(session, index: index).countedRecords : readPlain(session, index: index)
     }
 
     private static func readPlain(_ file: SessionFile, index: SessionIndex<CodexSessionFileState>?) throws -> [ActivityRecord] {
@@ -67,16 +67,16 @@ enum CodexArchive {
 
     /// An archive is complete when Codex writes it, so it is known whole or
     /// not at all. Its folder is near the start.
-    private static func readCompressed(_ file: SessionFile, index: SessionIndex<CodexSessionFileState>?) throws -> [ActivityRecord] {
+    static func readCompressed(_ file: SessionFile, index: SessionIndex<CodexSessionFileState>?) throws -> CodexSessionFileState {
         let identity = (try? FileManager.default.attributesOfItem(atPath: file.url.path)[.systemFileNumber] as? NSNumber)?.uint64Value
         if let index, let saved = index.load(file.url, folder: { _ in try? decompress(file.url, untilFolder: true).folder }),
            saved.size == file.size, saved.isContinued(by: file, identity: identity) {
-            return saved.state.countedRecords
+            return saved.state
         }
         let state = try decompress(file.url)
         index?.save(FileReading(identity: identity, offset: file.size, size: file.size, modificationDate: file.modificationDate,
                                 folderLine: state.folder.map { _ in .init(offset: 0, length: 0) }, state: state), for: file.url)
-        return state.countedRecords
+        return state
     }
 
     private static func decompress(_ file: URL, untilFolder: Bool = false) throws -> CodexSessionFileState {
