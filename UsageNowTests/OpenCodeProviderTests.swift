@@ -137,6 +137,33 @@ struct OpenCodeActivityReaderTests {
         #expect(result.activity.tokens == 500)
     }
 
+    /// The older table keeps its messages after an upgrade. They must not
+    /// hide what is only in the newer one.
+    @Test func countsNewAnswersBesideTheOlderTable() throws {
+        let db = try OpenCodeFixtureDatabase()
+        let yesterday = noon.addingTimeInterval(-86_400)
+        try db.assistant("a1", at: yesterday, input: 500)
+        try db.assistantV2("a1", at: yesterday, input: 500)
+        try db.assistantV2("a2", at: noon, input: 300)
+
+        let result = try OpenCodeActivityReader().activity(database: db.url, period: period)
+        #expect(result.activity.tokens == 300)
+        #expect(result.history.tokens == 800)
+        #expect(result.history.requests == 2)
+    }
+
+    /// A fork copies its parent's answers under new identifiers.
+    @Test func countsAForkedSessionsAnswersOnce() throws {
+        let db = try OpenCodeFixtureDatabase()
+        try db.assistantV2("a1", at: noon, input: 500)
+        try db.assistantV2("fork_1", at: noon, input: 500)
+        try db.assistantV2("fork_2", at: noon.addingTimeInterval(60), input: 500)
+
+        let result = try OpenCodeActivityReader().activity(database: db.url, period: period)
+        #expect(result.activity.tokens == 1_000)
+        #expect(result.activity.requests == 2)
+    }
+
     @Test func aDatabaseWithoutMessageTablesIsAQuietDay() throws {
         let dir = try TemporaryDirectory()
         let url = dir.url.appending(path: "opencode.db")

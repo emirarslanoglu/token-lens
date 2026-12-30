@@ -9,8 +9,9 @@ import Foundation
 /// aren't read at all.
 ///
 /// OpenCode has stored messages two ways: the `message` table, and the newer
-/// `session_message`. Both may exist; the first one with activity in the
-/// period is read, so a message recorded in both is never counted twice.
+/// `session_message`. After an upgrade both exist: the older one keeps its
+/// messages, copies of them are in the newer one, and new messages are only
+/// written there. So both are read, and each answer is counted once.
 struct OpenCodeActivityReader: Sendable {
     struct Result: Sendable, Equatable {
         /// Today's activity.
@@ -37,8 +38,7 @@ struct OpenCodeActivityReader: Sendable {
     private func activity(in connection: ReadOnlyDatabase, period: ActivityPeriod) throws -> Result {
         var records: [ActivityRecord] = []
         for source in Self.sources where try connection.hasTable(source.table) {
-            records = try Self.records(from: source, in: connection, since: period.start)
-            if !records.isEmpty { break }
+            records += try Self.records(from: source, in: connection, since: period.start)
         }
         return Result(
             activity: ActivitySummary(records: records, since: period.today),
@@ -49,7 +49,7 @@ struct OpenCodeActivityReader: Sendable {
     private static func records(from source: Source, in connection: ReadOnlyDatabase, since: Date) throws -> [ActivityRecord] {
         // `time_created` is milliseconds since 1970, set from the message's own time.
         let sql = """
-            SELECT id, time_created,
+            SELECT time_created,
                    json_extract(data, '\(source.model)'),
                    json_extract(data, '$.tokens.input'),
                    json_extract(data, '$.tokens.output'),
@@ -61,22 +61,26 @@ struct OpenCodeActivityReader: Sendable {
             """
         let since = Int64((since.timeIntervalSince1970 * 1000).rounded(.down))
         return try connection.rows(sql, values: [.integer(since)]) { row -> ActivityRecord? in
-            guard let id = row.text(0), let created = row.integer(1) else { return nil }
+            guard let created = row.integer(0) else { return nil }
             // OpenCode's `input` excludes cached tokens, and reasoning is
             // counted apart from visible output; both are billed as output.
             let breakdown = TokenBreakdown(
-                input: max(0, row.integer(3) ?? 0),
-                output: max(0, row.integer(4) ?? 0) + max(0, row.integer(5) ?? 0),
-                cacheWrite: max(0, row.integer(7) ?? 0),
-                cacheRead: max(0, row.integer(6) ?? 0)
+                input: max(0, row.integer(2) ?? 0),
+                output: max(0, row.integer(3) ?? 0) + max(0, row.integer(4) ?? 0),
+                cacheWrite: max(0, row.integer(6) ?? 0),
+                cacheRead: max(0, row.integer(5) ?? 0)
             )
             // A message that failed before the model answered has no tokens.
             guard breakdown.total > 0 else { return nil }
+            let model = row.text(1)
             return ActivityRecord(
-                key: id,
+                // A forked session copies its parent's answers under new
+                // identifiers, but with their time, to the millisecond, and
+                // their counts.
+                key: "\(created)|\(model ?? "")|\(breakdown.input)|\(breakdown.output)|\(breakdown.cacheWrite)|\(breakdown.cacheRead)",
                 timestamp: Date(timeIntervalSince1970: TimeInterval(created) / 1000),
                 tokens: breakdown.total,
-                model: row.text(2),
+                model: model,
                 breakdown: breakdown
             )
         }.compactMap { $0 }
