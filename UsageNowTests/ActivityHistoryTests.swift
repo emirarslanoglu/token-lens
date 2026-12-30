@@ -90,6 +90,26 @@ struct ActivityHistoryTests {
         #expect(history.tokens == 1_000)
     }
 
+    /// Whichever copy comes first in the files, today's total and today's bar agree.
+    @Test func aCopyMadeAfterMidnightCountsForTheDayBefore() {
+        let midnight = period.today
+        let original = record("same", midnight.addingTimeInterval(-10), input: 500, output: 500)
+        let copy = record("same", midnight.addingTimeInterval(10), input: 500, output: 500)
+        for records in [[original, copy], [copy, original]] {
+            let history = ActivityHistory(records: records, period: period, prices: prices)
+            #expect(ActivitySummary(records: records, since: midnight, prices: prices).tokens == 0)
+            #expect(history.days[29].tokens == 0)
+            #expect(history.days[28].tokens == 1_000)
+        }
+    }
+
+    /// Of copies with the same time, the most complete one counts everywhere.
+    @Test func todaysTotalPrefersTheMostCompleteCopy() {
+        let records = [record("same", noon, input: 5, output: 0), record("same", noon, input: 100, output: 20)]
+        #expect(ActivitySummary(records: records, since: period.today, prices: prices).tokens == 120)
+        #expect(ActivityHistory(records: records, period: period, prices: prices).days[29].tokens == 120)
+    }
+
     @Test func creditHistoryCountsTurnsAndCredits() {
         let history = ActivityHistory(credits: [
             (noon, Decimal(string: "1.5")!),
