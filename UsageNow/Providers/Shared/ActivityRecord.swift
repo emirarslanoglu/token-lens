@@ -142,13 +142,18 @@ struct ActivitySummary: Sendable, Equatable {
     /// when there was nothing to price.
     var isCostComplete = true
 
-    /// Sums records at or after `since`, counting each key once.
-    init(records: some Sequence<ActivityRecord>, since: Date, prices: ModelPriceTable = .bundled) {
-        var seen = Set<String>()
+    /// Sums records at or after `since`, counting each key once. Which copy
+    /// counts is worked out as in `ActivityHistory`, also from the records
+    /// before `since`: a copy made after midnight isn't activity of that day.
+    init(records: some Collection<ActivityRecord>, since: Date, prices: ModelPriceTable = .bundled) {
+        self.init(records: CanonicalRecords(records), since: since, prices: prices)
+    }
+
+    /// For readers that already worked out which copy of each response counts.
+    init(records: CanonicalRecords<some Collection<ActivityRecord>>, since: Date, prices: ModelPriceTable = .bundled) {
         var reader = ActivityRecordReader(prices: prices)
         var tally = ActivityTally()
         for record in records where record.timestamp >= since {
-            guard seen.insert(record.key).inserted else { continue }
             tally.add(reader.read(record))
         }
         self = tally.summary

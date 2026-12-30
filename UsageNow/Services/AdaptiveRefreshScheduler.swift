@@ -39,6 +39,7 @@ struct AdaptiveRefreshPolicy {
     }
 
     private(set) var records: [SourceKey: Record] = [:]
+    var calendar = Calendar.autoupdatingCurrent
     private static let localOnly: Set<ProviderID> = [
         .gemini, .kiro, .warp, .opencode, .qoder, .qwen, .cline, .grok, .mistral, .windsurf, .jetbrains
     ]
@@ -77,6 +78,8 @@ struct AdaptiveRefreshPolicy {
             // overriding network failures, energy mode or server cooldowns.
             if record.failures == 0 && !conditions.screenLocked && !conditions.lowPower,
                let snapshot = state.snapshot, snapshot.status == .available {
+                // Yesterday's counts are still labelled today's.
+                if !calendar.isDate(record.attemptedAt, inSameDayAs: now) { return true }
                 if snapshot.isStale(at: now) || snapshot.windows.contains(where: {
                     guard let reset = $0.resetsAt else { return false }
                     return reset.timeIntervalSince(now) < 600

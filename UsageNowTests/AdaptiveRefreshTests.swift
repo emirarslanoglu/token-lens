@@ -27,6 +27,18 @@ struct AdaptiveRefreshTests {
         #expect(policy.dueSources(states, enabled: [.codex], at: now, conditions: .init(), afterWake: true).count == 1)
     }
 
+    @Test func aNewDayIsReadRightAwayUnlessTheScreenIsLocked() {
+        var policy = AdaptiveRefreshPolicy()
+        policy.calendar = TestDates.utc
+        let midnight = TestDates.utc.startOfDay(for: now)
+        let date = midnight.addingTimeInterval(-60)
+        let item = ProviderState(provider: .codex, snapshot: Fixtures.snapshot(.codex, at: date), lastAttemptAt: date)
+        policy.observe([item], enabled: [.codex])
+        #expect(policy.dueSources([item], enabled: [.codex], at: midnight.addingTimeInterval(-1), conditions: .init()).isEmpty)
+        #expect(policy.dueSources([item], enabled: [.codex], at: midnight.addingTimeInterval(1), conditions: .init()).count == 1)
+        #expect(policy.dueSources([item], enabled: [.codex], at: midnight.addingTimeInterval(1), conditions: .init(screenLocked: true)).isEmpty)
+    }
+
     @Test func serverCooldownAndFailureBackoffSurviveWake() {
         var item = state(.codex, age: 301)
         item.failure = .init(message: "limited", date: item.lastAttemptAt!, retryAt: now.addingTimeInterval(3600))

@@ -32,6 +32,7 @@ final class AppState {
     private var shortcutPanel: ShortcutPanelController?
     private var wakeObserver: (any NSObjectProtocol)?
     private var timeZoneObserver: (any NSObjectProtocol)?
+    private var dayObserver: (any NSObjectProtocol)?
 
     /// Deliberately never given `store` or snapshots — only which providers
     /// are installed. See `TelemetryClient`.
@@ -241,6 +242,14 @@ final class AppState {
         }
         timeZoneObserver = NotificationCenter.default.addObserver(forName: .NSSystemTimeZoneDidChange, object: nil, queue: .main) { [weak self] _ in
             Task { @MainActor [weak self] in self?.notifyAboutLimits() }
+        }
+        // Without this, yesterday's counts stay up as today's until the next refresh.
+        dayObserver = NotificationCenter.default.addObserver(forName: .NSCalendarDayChanged, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self, !firstRun.needsSetup else { return }
+                if preferences.refreshInterval == .adaptive { await adaptiveScheduler?.tick() }
+                else { await store.refresh() }
+            }
         }
         claudeLimits?.isEnabled.isOn = preferences.fetchClaudeUsageLimits && providerPreferences.isEnabled(.claudeCode)
         if let claudeLimits, !claudeLimits.isEnabled.isOn { Task { await claudeLimits.client.reset() } }
