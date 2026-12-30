@@ -360,10 +360,11 @@ final class AppState {
         let resetClaude = claudeLimits?.isEnabled.isOn == true && !allowsClaude
         claudeLimits?.isEnabled.isOn = allowsClaude
         updateClaudeAccountLimits()
-        Task { [store, claudeLimits, claudeAccountLimits] in
+        Task { [store, claudeLimits, claudeAccountLimits, providerPreferences] in
             if resetClaude { await claudeLimits?.client.reset() }
             await claudeAccountLimits?.resetDisabled()
-            await store.setEnabledProviders(enabled)
+            // The choice may have changed again while waiting.
+            await store.setEnabledProviders(providerPreferences.enabledProviders)
             await MemoryRelief.returnFreedMemory()
         }
     }
